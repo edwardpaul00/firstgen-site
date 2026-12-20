@@ -1,0 +1,58 @@
+[
+    {
+        "id":  "overview",
+        "title":  "Research \u0026 Consultancy Team",
+        "keywords":  [
+                         "research",
+                         "consult",
+                         "consultancy",
+                         "udsm",
+                         "ims",
+                         "meerwissen",
+                         "team"
+                     ],
+        "answer":  "First Gen Research \u0026 Consultancy is led by MSc Marine Biologists connected to UDSM-IMS and MeerWissen."
+    },
+    {
+        "id":  "gis",
+        "title":  "GIS \u0026 Remote Sensing",
+        "keywords":  [
+                         "gis",
+                         "map",
+                         "mapping",
+                         "remote sensing",
+                         "drone",
+                         "bathymetry"
+                     ],
+        "answer":  "Habitat mapping, shoreline change checks, and spatial layers for coastal and marine projects."
+    },
+    {
+        "id":  "fisheries",
+        "title":  "Marine \u0026 Fisheries Monitoring",
+        "keywords":  [
+                         "fish",
+                         "fisheries",
+                         "coral",
+                         "reef",
+                         "mangrove",
+                         "seagrass",
+                         "catch"
+                     ],
+        "answer":  "Reef, mangrove, seagrass, and landing-site assessments to track ecosystem health."
+    },
+    {
+        "id":  "training",
+        "title":  "Data Training \u0026 M\u0026E",
+        "keywords":  [
+                         "data",
+                         "analysis",
+                         "training",
+                         "workshop",
+                         "m\u0026e",
+                         "monitoring",
+                         "quote",
+                         "proposal"
+                     ],
+        "answer":  "Data cleaning, M\u0026E frameworks, and field training. Share site, timeline, and sample size on WhatsApp for a quote."
+    }
+]
