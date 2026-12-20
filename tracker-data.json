@@ -1,0 +1,9 @@
+﻿{
+  "contactEmail": "info@firstgen.co.tz",
+  "whatsapp": "255743303781",
+  "items": [
+    { "id": "FG-101", "division": "Tourism", "title": "Safari Blue & Snorkel Ticket", "channel": "WhatsApp + Email", "status": "Pending", "progress": 35 },
+    { "id": "FG-102", "division": "Research", "title": "Mnemba Reef GIS Baseline", "channel": "Email", "status": "In Progress", "progress": 65 },
+    { "id": "FG-103", "division": "Concierge", "title": "AI Research KB (CSV -> JSON)", "channel": "WhatsApp", "status": "Done", "progress": 100 }
+  ]
+}
