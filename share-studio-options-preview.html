@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Gen - Share Studio Design Options (Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#031618;--panel:#062126;--line:rgba(255,255,255,.14);
+    --teal:#2dd4bf;--gold:#e9b96e;--coral:#f9734b;--ink:#05201c;--muted:#9bc7c2;
+  }
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(60% 55% at 82% 10%,rgba(45,212,191,.18),transparent 65%),linear-gradient(160deg,#031618,#05242a 55%,#062d36);color:#fff;min-height:100vh;padding:20px 14px 50px}
+  .switcher{max-width:1080px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(5,32,28,.72);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;backdrop-filter:blur(14px)}
+  .switcher b{font-family:'Space Grotesk',sans-serif;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .opt-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .opt-tab{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cdeee9;padding:8px 13px;border-radius:999px;font-size:.72rem;font-weight:700;cursor:pointer}
+  .opt-tab.active{background:var(--teal);color:#032226;border-color:transparent}
+  .preview-shell{max-width:1080px;margin:0 auto;background:#062126;border:1px solid rgba(45,212,191,.32);border-radius:28px;padding:22px;box-shadow:0 34px 90px -30px #000;position:relative}
+  .design-pane{display:none}
+  .design-pane.active{display:block}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  /* Poster canvas shared */
+  .poster-frame{background:#031416;border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;place-items:center}
+  #posterCanvas{height:440px;max-width:100%;border-radius:12px;background:#041815}
+  .fmt-row{display:flex;gap:6px;margin-top:8px;justify-content:center}
+  .fmt-btn{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cdeee9;font-size:.66rem;font-weight:700;cursor:pointer}
+  .fmt-btn.active{background:var(--teal);color:#032226;border-color:transparent}
+  /* ============================================================
+     OPTION A - CLEAN SPLIT STUDIO (RECOMMENDED)
+     ============================================================ */
+  .optA{display:grid;grid-template-columns:310px 1fr;gap:26px;align-items:start}
+  .optA-right{display:flex;flex-direction:column;gap:14px}
+  .A-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .A-head h2{font-family:'Fraunces',serif;font-size:1.7rem;line-height:1.04;letter-spacing:-.02em}
+  .A-head p{font-size:.78rem;color:var(--muted);margin-top:3px}
+  .A-price{text-align:right;white-space:nowrap}
+  .A-price b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;color:var(--teal)}
+  .A-price span{font-size:.66rem;color:var(--muted)}
+  .A-editor{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .A-editor-title{font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+  .A-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .A-ctrl label{display:block;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .A-ctrl select{width:100%;background:#062a30;color:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:.72rem;font-weight:700}
+  .A-share-block{display:flex;flex-direction:column;gap:8px}
+  .A-primary{
+    width:100%;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;
+    font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.86rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 14px 30px -14px rgba(249,115,75,.85);
+  }
+  .A-secondary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .A-sec-btn{
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:#eafffb;
+    border-radius:12px;padding:10px 8px;font-size:.7rem;font-weight:700;cursor:pointer;
+    text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .A-sec-btn:hover{background:rgba(255,255,255,.14);border-color:var(--teal)}
+  .A-sec-btn.wa{border-color:rgba(37,211,102,.45);color:#9cf5c1}
+  .A-sec-btn.gm{border-color:rgba(234,67,53,.45);color:#ffb8b1}
+  .A-sec-btn.ig{border-color:rgba(253,29,29,.45);color:#ffd0c2}
+  .A-sec-btn.tt{border-color:rgba(255,255,255,.28);color:#fff}
+  .A-caption{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .A-caption-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .A-caption-top span{font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .A-caption-top button{background:rgba(233,185,110,.18);border:1px solid rgba(233,185,110,.45);color:#f6dfb8;border-radius:999px;padding:4px 10px;font-size:.64rem;font-weight:800;cursor:pointer}
+  .A-caption-text{font-size:.74rem;color:#d7f3ee;line-height:1.48;white-space:pre-line}
+  .A-link-row{display:flex;gap:8px;margin-top:10px}
+  .A-link-row input{flex:1;background:#031416;border:1px solid var(--line);color:#9cf2e6;border-radius:10px;padding:8px 10px;font-size:.68rem;font-family:'Space Grotesk',sans-serif}
+  .A-link-row button{background:#2dd4bf;color:#032226;border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.68rem;cursor:pointer}
+  /* ============================================================
+     OPTION B - CHANNEL-FIRST (MOBILE/STORY FOCUS)
+     ============================================================ */
+  .optB{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:start}
+  .optB-right{display:flex;flex-direction:column;gap:14px}
+  .B-summary{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .B-summary b{font-family:'Fraunces',serif;font-size:1.15rem}
+  .B-summary span{font-family:'Space Grotesk',sans-serif;font-size:.95rem;color:var(--teal);font-weight:700}
+  .B-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .B-tile{
+    border-radius:16px;padding:16px;border:1px solid var(--line);cursor:pointer;
+    display:flex;flex-direction:column;gap:6px;text-align:left;color:#fff;
+    background:rgba(255,255,255,.05);transition:.18s;
+  }
+  .B-tile:hover{transform:translateY(-2px);border-color:var(--teal)}
+  .B-tile .ico{font-size:1.3rem}
+  .B-tile b{font-size:.84rem;font-weight:800}
+  .B-tile small{font-size:.68rem;color:var(--muted);line-height:1.35}
+  .B-tile.wa{background:linear-gradient(135deg,rgba(37,211,102,.22),rgba(18,140,126,.14));border-color:rgba(37,211,102,.45)}
+  .B-tile.ig{background:linear-gradient(135deg,rgba(131,58,180,.25),rgba(253,29,29,.22),rgba(252,176,69,.2));border-color:rgba(253,29,29,.45)}
+  .B-tile.tt{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25)}
+  .B-tile.dl{background:linear-gradient(135deg,rgba(45,212,191,.22),rgba(14,124,123,.14));border-color:rgba(45,212,191,.45)}
+  .B-company-row{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}
+  .B-company-row a{font-size:.7rem;font-weight:700;color:#b9e4de;text-decoration:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  /* ============================================================
+     OPTION C - GROUP DISCUSSION & INQUIRY
+     ============================================================ */
+  .optC{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+  .optC-right{display:flex;flex-direction:column;gap:12px}
+  .C-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .C-card label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .C-card textarea{width:100%;min-height:120px;background:#031416;border:1px solid var(--line);color:#eafffb;border-radius:12px;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.76rem;line-height:1.5;resize:vertical}
+  .C-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .C-btn{border-radius:12px;padding:12px;font-weight:800;font-size:.76rem;cursor:pointer;border:0;text-decoration:none;text-align:center}
+  .C-btn.wa{background:#25D366;color:#04241a}
+  .C-btn.copy{background:var(--teal);color:#032226}
+  .C-btn.team{background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;grid-column:1/-1}
+  .C-btn.mail{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+  .note{font-size:.68rem;color:var(--muted);margin-top:10px}
+  .chosen-badge{display:none;background:#2dd4bf;color:#032226;padding:6px 12px;border-radius:999px;font-size:.7rem;font-weight:800}
+  .chosen-badge.show{display:inline-block}
+  @media(max-width:840px){
+    .optA,.optB,.optC{grid-template-columns:1fr}
+    .A-controls{grid-template-columns:1fr 1fr}
+    .A-secondary-row{grid-template-columns:1fr 1fr}
+    #posterCanvas{height:390px}
+  }
+</style>
+</head>
+<body>
+<div class="switcher">
+  <b>Compare 3 Share Studio Designs</b>
+  <div class="opt-tabs" id="optTabs">
+    <button class="opt-tab active" data-design="A">Option A · Clean Split (Recommended)</button>
+    <button class="opt-tab" data-design="B">Option B · Channel-First Story</button>
+    <button class="opt-tab" data-design="C">Option C · Group &amp; Team Inquiry</button>
+  </div>
+  <button class="opt-tab" id="chooseBtn" style="background:#e9b96e;color:#1a0902;border-color:transparent">✓ Choose Option A</button>
+</div>
+<div class="preview-shell">
+  <!-- ================= OPTION A ================= -->
+  <div class="design-pane active" id="pane-A">
+    <div class="optA">
+      <div>
+        <div class="poster-frame"><canvas id="posterCanvas" width="1080" height="1920"></canvas></div>
+        <div class="fmt-row">
+          <button class="fmt-btn active" data-fmt="story" type="button">9:16 Story</button>
+          <button class="fmt-btn" data-fmt="post" type="button">1:1 Post</button>
+        </div>
+        <p class="note">Single visual preview. No repeated text on the right.</p>
+      </div>
+      <div class="optA-right">
+        <div class="A-head">
+          <div>
+            <span class="eyebrow">Share Studio · Option A</span>
+            <h2 id="aTitle">Drone &amp; Adrenaline</h2>
+            <p id="aTagline">Kayak, jet ski and transparent-water drone film.</p>
+          </div>
+          <div class="A-price">
+            <b id="aPrice">TZS 3,104,700</b>
+            <span id="aPer">≈ $1,185 · TZS 1,552,350 / person</span>
+          </div>
+        </div>
+        <div class="A-editor">
+          <div class="A-editor-title">Tweak before sharing</div>
+          <div class="A-controls">
+            <div class="A-ctrl"><label>Days</label>
+              <select id="aDays"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option></select>
+            </div>
+            <div class="A-ctrl"><label>Guests</label>
+              <select id="aGuests"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select>
+            </div>
+            <div class="A-ctrl"><label>Hotel</label>
+              <select id="aHotel"><option value="none">None</option><option value="3">3★</option><option value="4" selected>4★</option><option value="5">5★</option></select>
+            </div>
+            <div class="A-ctrl"><label>Transfer</label>
+              <select id="aTransfer"><option value="none" selected>None</option><option value="airport">Airport</option><option value="private">Private car</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="A-share-block">
+          <button class="A-primary" id="aShareNative" type="button">📲 Share poster to Story / Status / TikTok</button>
+          <div class="A-secondary-row">
+            <a class="A-sec-btn wa" id="aWa" target="_blank" rel="noopener">💬 WhatsApp First Gen</a>
+            <a class="A-sec-btn gm" id="aGmail" target="_blank" rel="noopener">✉ Gmail</a>
+            <button class="A-sec-btn" id="aDownload" type="button">⬇ Save PNG</button>
+            <button class="A-sec-btn" id="aCopyCap" type="button">📋 Copy caption</button>
+          </div>
+        </div>
+        <div class="A-caption">
+          <div class="A-caption-top">
+            <span>Group / Social Caption</span>
+            <button id="aCopyShort" type="button">Copy message + link</button>
+          </div>
+          <div class="A-caption-text" id="aCaptionText"></div>
+          <div class="A-link-row">
+            <input id="aDeepLink" readonly>
+            <button id="aCopyLink" type="button">Copy link</button>
+          </div>
+        </div>
+        <p class="note">Only 1 primary button. Secondary actions are quiet and grouped. No duplicated card.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ================= OPTION B ================= -->
+  <div class="design-pane" id="pane-B">
+    <div class="optB">
+      <div>
+        <div class="poster-frame"><canvas id="posterCanvasB" width="1080" height="1920"></canvas></div>
+        <p class="note" style="text-align:center">Poster is generated automatically for Instagram Story, WhatsApp Status, and TikTok.</p>
+      </div>
+      <div class="optB-right">
+        <span class="eyebrow">Option B · Channel-First (Fastest on phone)</span>
+        <div class="B-summary">
+          <b id="bTitle">Drone &amp; Adrenaline · 3 Days</b>
+          <span id="bPrice">TZS 3,104,700</span>
+        </div>
+        <div class="B-grid">
+          <button class="B-tile wa" id="bWaStory" type="button">
+            <span class="ico">💬</span>
+            <b>WhatsApp Status / Group</b>
+            <small>Share poster or send direct message to First Gen.</small>
+          </button>
+          <button class="B-tile ig" id="bIgStory" type="button">
+            <span class="ico">📸</span>
+            <b>Instagram Story / DM</b>
+            <small>Open native share sheet to post story with poster.</small>
+          </button>
+          <button class="B-tile tt" id="bTiktok" type="button">
+            <span class="ico">🎵</span>
+            <b>TikTok Post / Story</b>
+            <small>Share image + copy caption with link.</small>
+          </button>
+          <button class="B-tile dl" id="bDownload" type="button">
+            <span class="ico">⬇</span>
+            <b>Download Poster PNG</b>
+            <small>Save 9:16 image for manual posting.</small>
+          </button>
+        </div>
+        <div class="B-company-row">
+          <a id="bWaCompany" target="_blank" rel="noopener">Send to First Gen WhatsApp ↗</a>
+          <a id="bGmailCompany" target="_blank" rel="noopener">Email First Gen ↗</a>
+          <a href="https://www.instagram.com/firstgen_zanzibar" target="_blank" rel="noopener">First Gen Instagram ↗</a>
+          <a href="https://www.tiktok.com/@firstgen_zanzibar" target="_blank" rel="noopener">First Gen TikTok ↗</a>
+        </div>
+        <p class="note">Best if most users are on phones during meetings and want a 1-tap share sheet.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ================= OPTION C ================= -->
+  <div class="design-pane" id="pane-C">
+    <div class="optC">
+      <div>
+        <div class="poster-frame"><canvas id="posterCanvasC" width="1080" height="1920" style="height:360px"></canvas></div>
+        <p class="note" style="text-align:center">Attachment preview.</p>
+      </div>
+      <div class="optC-right">
+        <span class="eyebrow">Option C · Group Discussion &amp; Team Inquiry</span>
+        <h2 style="font-family:'Fraunces',serif;font-size:1.5rem">Share a package for discussion</h2>
+        <div class="C-card">
+          <label>Editable message for WhatsApp Group / Email</label>
+          <textarea id="cMessage"></textarea>
+        </div>
+        <div class="C-actions">
+          <button class="C-btn copy" id="cCopy" type="button">📋 Copy group message + link</button>
+          <button class="C-btn mail" id="cOpenWaGroup" type="button">↗ Open WhatsApp</button>
+          <a class="C-btn team" id="cSendTeam" target="_blank" rel="noopener">Send inquiry to First Gen Team on WhatsApp ↗</a>
+        </div>
+        <p class="note">Best when the director/client wants to paste one clean paragraph with price and link into a group chat, then discuss.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const SITE_BASE = 'https://edwardpaul00.github.io/firstgen-site/';
+const WA = '255743303781';
+const RATE = 2620;
+const HOTEL = { none:0, '3':90, '4':155, '5':310 };
+const TRANSFER = { none:0, airport:35, private:90 };
+const PKG = {
+  id:'drone', name:'Drone & Adrenaline', badge:'Action',
+  tagline:'Kayak, jet ski and transparent-water drone film.',
+  activities:['Kayak drone shot','Jetski run','Floating sandbank'],
+  base:120,
+  img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
+};
+const fmtTZS = n => 'TZS ' + Math.round(n).toLocaleString('en-US');
+const fmtUSD = n => '≈ $' + Math.round(n).toLocaleString('en-US');
+function hotelLabel(k){ return k==='none'?'Stay flexible':(k==='3'?'3★ Beach hotel':k==='4'?'4★ Beachfront':'5★ Suite / Villa'); }
+function transferLabel(k){ return k==='none'?'Transfer on request':k==='airport'?'Airport transfer':'Private car'; }
+const state = { days:3, guests:2, hotel:'4', transfer:'none', fmt:'story' };
+function calc(){
+  const tour = PKG.base * state.days * state.guests;
+  const h = (HOTEL[state.hotel]||0) * state.days;
+  const t = TRANSFER[state.transfer]||0;
+  const totalUSD = tour + h + t;
+  const perUSD = totalUSD / Math.max(1,state.guests);
+  return { totalUSD, perUSD, totalTZS: totalUSD*RATE, perTZS: perUSD*RATE };
+}
+function deepLink(){
+  return SITE_BASE + '?pkg=' + PKG.id + '&days=' + state.days + '&guests=' + state.guests + '&hotel=' + state.hotel + '&transfer=' + state.transfer + '#ready-packages';
+}
+function cleanCaption(){
+  return `${PKG.name} - First Gen Zanzibar\n${PKG.tagline}\n${state.days} Days · ${state.guests} Guest${state.guests>1?'s':''} · ${hotelLabel(state.hotel)}\nFrom ${fmtTZS(calc().totalTZS)} (${fmtUSD(calc().totalUSD)})`;
+}
+function groupMessage(){
+  const c = calc();
+  return `Hello team 👋\n\nProposing this First Gen Zanzibar package for discussion:\n\n• Package: ${PKG.name}\n• Activities: ${PKG.activities.join(', ')}\n• Duration: ${state.days} days\n• Guests: ${state.guests}\n• Accommodation: ${hotelLabel(state.hotel)}\n• Transfer: ${transferLabel(state.transfer)}\n• Estimated total: ${fmtTZS(c.totalTZS)} (${fmtUSD(c.totalUSD)} · ${fmtTZS(c.perTZS)} / person)\n\nView live config: ${deepLink()}`;
+}
+/* Sync all views */
+function syncAll(){
+  const c = calc();
+  document.getElementById('aTitle').textContent = PKG.name;
+  document.getElementById('aTagline').textContent = PKG.tagline;
+  document.getElementById('aPrice').textContent = fmtTZS(c.totalTZS);
+  document.getElementById('aPer').textContent = `${fmtUSD(c.totalUSD)} total · ${fmtTZS(c.perTZS)} / person`;
+  document.getElementById('aCaptionText').textContent = cleanCaption();
+  document.getElementById('aDeepLink').value = deepLink();
+  document.getElementById('aWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(groupMessage());
+  document.getElementById('aGmail').href = 'https://mail.google.com/mail/?view=cm&to=info@firstgen-website.com&su=' + encodeURIComponent('First Gen Package: ' + PKG.name) + '&body=' + encodeURIComponent(groupMessage());
+  document.getElementById('bTitle').textContent = `${PKG.name} · ${state.days} Days`;
+  document.getElementById('bPrice').textContent = fmtTZS(c.totalTZS);
+  document.getElementById('bWaCompany').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(groupMessage());
+  document.getElementById('bGmailCompany').href = 'https://mail.google.com/mail/?view=cm&to=info@firstgen-website.com&su=' + encodeURIComponent('First Gen Package: ' + PKG.name) + '&body=' + encodeURIComponent(groupMessage());
+  document.getElementById('cMessage').value = groupMessage();
+  document.getElementById('cSendTeam').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(groupMessage());
+  drawPoster(document.getElementById('posterCanvas'));
+  drawPoster(document.getElementById('posterCanvasB'));
+  drawPoster(document.getElementById('posterCanvasC'));
+}
+['aDays','aGuests','aHotel','aTransfer'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', () => {
+    state.days = parseInt(document.getElementById('aDays').value,10);
+    state.guests = parseInt(document.getElementById('aGuests').value,10);
+    state.hotel = document.getElementById('aHotel').value;
+    state.transfer = document.getElementById('aTransfer').value;
+    syncAll();
+  });
+});
+/* Canvas poster */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawPoster(canvas){
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const isStory = state.fmt === 'story';
+  canvas.width = 1080;
+  canvas.height = isStory ? 1920 : 1080;
+  const W = canvas.width, H = canvas.height;
+  const c = calc();
+  const finish = (img) => {
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const scale = Math.max(W/img.width, (isStory ? H*0.72 : H)/img.height);
+      const iw = img.width*scale, ih = img.height*scale;
+      ctx.drawImage(img, (W-iw)/2, isStory?0:(H-ih)/2, iw, ih);
+    }
+    const grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'rgba(4,24,21,.2)');
+    grad.addColorStop(isStory?.46:.5,'rgba(4,24,21,.56)');
+    grad.addColorStop(1,'rgba(4,24,21,.97)');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 32px "Space Grotesk",sans-serif';
+    ctx.fillText('FIRST GEN · ZANZIBAR', 60, isStory?104:74);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 24px "Space Grotesk",sans-serif';
+    ctx.fillText('TOURISM MEETS INTELLIGENCE', 60, isStory?142:106);
+    const baseY = isStory ? H - 470 : H - 350;
+    ctx.fillStyle = '#fff'; ctx.font = '700 78px "Fraunces",Georgia,serif';
+    ctx.fillText(PKG.name, 60, baseY);
+    ctx.fillStyle = '#cdeee9'; ctx.font = '500 30px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(PKG.tagline, 60, baseY + 46);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '700 25px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(PKG.activities.join(' · '), 60, baseY + 90);
+    const pills = [`${state.days} Days`, `${state.guests} Guest${state.guests>1?'s':''}`, hotelLabel(state.hotel)];
+    if (state.transfer !== 'none') pills.push(transferLabel(state.transfer));
+    let px = 60, py = baseY + 124;
+    ctx.font = '700 23px "Space Grotesk",sans-serif';
+    pills.forEach(t=>{
+      const w = ctx.measureText(t).width + 34;
+      ctx.fillStyle = 'rgba(255,255,255,.12)';
+      roundRect(ctx, px, py, w, 44, 22); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px+17, py+30);
+      px += w + 10;
+    });
+    ctx.fillStyle = '#2dd4bf'; ctx.font = '700 54px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtTZS(c.totalTZS), 60, py + 112);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 28px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtUSD(c.totalUSD) + ' · ' + fmtTZS(c.perTZS) + ' / person', 60, py + 152);
+    ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '600 22px "Space Grotesk",sans-serif';
+    ctx.fillText('firstgenhub.com · WhatsApp +255 743 303 781', 60, H - 42);
+  };
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => finish(img);
+  img.onerror = () => finish(null);
+  img.src = PKG.img;
+}
+/* Shared actions */
+async function copyText(txt, btn){
+  try {
+    await navigator.clipboard.writeText(txt);
+    const old = btn.textContent; btn.textContent = 'Copied ✓';
+    setTimeout(()=>btn.textContent = old, 1400);
+  } catch { prompt('Copy:', txt); }
+}
+function downloadPng(canvas){
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'firstgen-drone-poster.png';
+    a.click();
+  }, 'image/png');
+}
+async function nativeShare(canvas){
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.92));
+  if (!blob) return;
+  const file = new File([blob], 'firstgen-package.png', { type:'image/png' });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try {
+      await navigator.share({ files:[file], title:PKG.name, text: groupMessage() });
+    } catch(e){}
+  } else {
+    downloadPng(canvas);
+    alert('Desktop: poster PNG downloaded. On phone, this opens the native share sheet.');
+  }
+}
+/* Option A wiring */
+document.getElementById('aShareNative').onclick = () => nativeShare(document.getElementById('posterCanvas'));
+document.getElementById('aDownload').onclick = () => downloadPng(document.getElementById('posterCanvas'));
+document.getElementById('aCopyCap').onclick = e => copyText(cleanCaption() + '\n' + deepLink(), e.target);
+document.getElementById('aCopyLink').onclick = e => copyText(deepLink(), e.target);
+document.getElementById('aCopyShort').onclick = e => copyText(groupMessage(), e.target);
+/* Option B wiring */
+document.getElementById('bWaStory').onclick = () => nativeShare(document.getElementById('posterCanvasB'));
+document.getElementById('bIgStory').onclick = () => nativeShare(document.getElementById('posterCanvasB'));
+document.getElementById('bTiktok').onclick = () => nativeShare(document.getElementById('posterCanvasB'));
+document.getElementById('bDownload').onclick = () => downloadPng(document.getElementById('posterCanvasB'));
+/* Option C wiring */
+document.getElementById('cCopy').onclick = e => copyText(document.getElementById('cMessage').value, e.target);
+document.getElementById('cOpenWaGroup').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(document.getElementById('cMessage').value), '_blank');
+/* Format toggle */
+document.querySelectorAll('.fmt-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.fmt = btn.dataset.fmt;
+    document.querySelectorAll('.fmt-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    syncAll();
+  };
+});
+/* Top design switcher */
+const optTabs = document.getElementById('optTabs');
+const chooseBtn = document.getElementById('chooseBtn');
+optTabs.addEventListener('click', e => {
+  const b = e.target.closest('.opt-tab'); if (!b) return;
+  optTabs.querySelectorAll('.opt-tab').forEach(x=>x.classList.toggle('active', x===b));
+  document.querySelectorAll('.design-pane').forEach(p=>p.classList.toggle('active', p.id === 'pane-' + b.dataset.design));
+  chooseBtn.textContent = '✓ Choose Option ' + b.dataset.design;
+});
+chooseBtn.onclick = () => {
+  const active = document.querySelector('.opt-tab.active')?.dataset.design || 'A';
+  alert('You selected Option ' + active + '. Tell the AI: "Use Option ' + active + ' in the live site."');
+};
+syncAll();
+</script>
+</body>
+</html>

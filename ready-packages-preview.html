@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Gen - Ready-Made Zanzibar Tour Packages (Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#05201c; --ink2:#082e29; --sea:#0f766e; --teal:#2dd4bf;
+    --gold:#e9b96e; --coral:#f9734b; --paper:#fcf9f2; --muted:#7ea6a0;
+    --glass:rgba(7,32,30,.58); --glass-line:rgba(255,255,255,.2);
+  }
+  html,body{background:#031618;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* SECTION BACKDROP */
+  .ready-section{
+    position:relative;
+    padding:72px 0 86px;
+    background:
+      radial-gradient(60% 55% at 82% 12%, rgba(45,212,191,.22), transparent 65%),
+      radial-gradient(48% 50% at 12% 88%, rgba(233,185,110,.18), transparent 68%),
+      linear-gradient(160deg,#031618 0%,#05242a 48%,#062d36 100%);
+    overflow:hidden;
+  }
+  .ready-head{width:min(1280px,100% - 34px);margin:0 auto 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+  .ready-head h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.02;letter-spacing:-.03em;margin-top:8px}
+  .ready-head h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .ready-head p{max-width:430px;font-size:.86rem;color:#a8d0ca;line-height:1.55}
+  .head-nav{display:flex;gap:8px}
+  .nav-arrow{
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;
+    backdrop-filter:blur(10px);transition:.18s;
+  }
+  .nav-arrow:hover{background:var(--teal);color:#032226;border-color:transparent}
+  /* 3D COVERFLOW CAROUSEL */
+  .carousel-stage{
+    position:relative;
+    width:100%;
+    perspective:1400px;
+    padding:12px 0 8px;
+  }
+  .carousel-track{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    padding:26px max(24px, calc((100vw - 380px)/2)) 34px;
+    scrollbar-width:none;
+    perspective:1200px;
+  }
+  .carousel-track::-webkit-scrollbar{display:none}
+  /* GLASS PACKAGE CARD */
+  .pkg-card{
+    position:relative;
+    flex:0 0 360px;
+    height:545px;
+    border-radius:28px;
+    overflow:hidden;
+    scroll-snap-align:center;
+    background:#06262b;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 28px 70px -28px rgba(0,0,0,.85);
+    transform-style:preserve-3d;
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    will-change:transform;
+    cursor:default;
+  }
+  .pkg-card.active{
+    border-color:rgba(45,212,191,.8);
+    box-shadow:0 36px 90px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(45,212,191,.45), 0 0 42px rgba(45,212,191,.22);
+  }
+  .pkg-bg{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    transform:scale(1.04);transition:transform .5s ease;
+  }
+  .pkg-card.active .pkg-bg{transform:scale(1.1)}
+  .pkg-shade{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(3,18,20,.18) 0%,rgba(3,18,20,.28) 34%,rgba(3,18,20,.86) 70%,rgba(3,18,20,.97) 100%);
+  }
+  .pkg-top{
+    position:relative;z-index:3;
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:18px 18px 0;gap:10px;
+  }
+  .pkg-badge{
+    background:rgba(5,32,28,.65);border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:#eafffb;font-family:'Space Grotesk',sans-serif;
+    font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 11px;border-radius:999px;
+  }
+  .pkg-days-tag{
+    background:rgba(45,212,191,.22);border:1px solid rgba(45,212,191,.55);
+    color:#a9fff3;font-family:'Space Grotesk',sans-serif;
+    font-size:.64rem;font-weight:700;padding:6px 10px;border-radius:999px;
+    backdrop-filter:blur(8px);
+  }
+  .pkg-content{
+    position:absolute;left:0;right:0;bottom:0;z-index:3;
+    padding:16px;
+  }
+  .pkg-title{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.48rem;font-weight:700;letter-spacing:-.02em;
+    line-height:1.06;margin-bottom:4px;text-shadow:0 6px 24px rgba(0,0,0,.65);
+  }
+  .pkg-sub{
+    font-size:.76rem;color:#d2efea;line-height:1.42;margin-bottom:12px;
+  }
+  .pkg-acts{
+    font-size:.7rem;color:#9cf2e6;font-weight:600;margin-bottom:12px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  /* GLASS OPTION TRAY */
+  .glass-tray{
+    background:rgba(5,26,28,.62);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-radius:18px;
+    padding:11px 12px;
+    margin-bottom:12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .opt-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  }
+  .opt-cell label{
+    display:block;font-family:'Space Grotesk',sans-serif;
+    font-size:.55rem;letter-spacing:.09em;text-transform:uppercase;
+    color:#8fc5be;font-weight:700;margin-bottom:3px;
+  }
+  .opt-cell select{
+    width:100%;background:rgba(255,255,255,.1);color:#fff;
+    border:1px solid rgba(255,255,255,.22);border-radius:9px;
+    padding:6px 8px;font-size:.72rem;font-weight:700;outline:0;
+  }
+  .opt-cell select option{color:#05201c;background:#fff}
+  .price-row{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
+    margin-bottom:11px;
+  }
+  .price-main{
+    font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:700;color:#2dd4bf;
+    line-height:1.1;
+  }
+  .price-sub{
+    display:block;font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:.64rem;color:#9bc7c2;font-weight:600;margin-top:2px;
+  }
+  .price-pp{
+    font-family:'Space Grotesk',sans-serif;font-size:.68rem;font-weight:700;
+    color:#e9b96e;background:rgba(233,185,110,.14);border:1px solid rgba(233,185,110,.32);
+    padding:5px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn-customize{
+    background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:10px 12px;font-weight:800;font-size:.74rem;cursor:pointer;
+    backdrop-filter:blur(8px);transition:.18s;
+  }
+  .btn-customize:hover{background:#fff;color:#05201c}
+  .btn-send{
+    background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;
+    border:0;border-radius:999px;padding:10px 12px;font-weight:800;font-size:.74rem;
+    cursor:pointer;box-shadow:0 10px 22px -10px rgba(249,115,75,.8);transition:.18s;
+  }
+  .btn-send:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  /* DOTS */
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:4px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.24);border:0;cursor:pointer;transition:.2s}
+  .dot.active{width:24px;border-radius:999px;background:var(--teal)}
+  /* CUSTOM BUILDER BELOW */
+  .builder-section{
+    background:#fcf9f2;color:#05201c;padding:72px 0 90px;
+    border-top:1px solid rgba(5,32,28,.1);
+  }
+  .builder-wrap{width:min(1120px,100% - 34px);margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start}
+  .builder-copy h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.02;margin:8px 0 12px;letter-spacing:-.03em}
+  .builder-copy h2 em{font-style:italic;color:#0f766e;font-weight:400}
+  .builder-copy p{font-size:.88rem;color:#556e67;line-height:1.6;margin-bottom:18px}
+  .prefill-banner{
+    background:#fff;border:1px dashed #0f766e;border-radius:16px;padding:12px 14px;
+    font-size:.78rem;color:#05201c;margin-bottom:14px;display:none;
+  }
+  .prefill-banner.show{display:block}
+  .builder-card{background:#fff;border:1px solid rgba(5,32,28,.12);border-radius:24px;padding:22px;box-shadow:0 24px 60px -28px rgba(5,32,28,.35)}
+  .b-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .b-group label{display:block;font-size:.7rem;font-weight:700;color:#556e67;margin-bottom:4px}
+  .b-group select,.b-group input{width:100%;border:1px solid rgba(5,32,28,.16);background:#fbf8f2;border-radius:11px;padding:10px 12px;font-size:.82rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .b-chip{border:1px solid rgba(5,32,28,.16);background:#fbf8f2;color:#556e67;font-size:.7rem;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer}
+  .b-chip.active{background:#05201c;color:#fff;border-color:#05201c}
+  /* SHARE MODAL */
+  .share-modal{
+    position:fixed;inset:0;z-index:9999;background:rgba(3,16,18,.72);
+    backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;
+  }
+  .share-modal.open{display:flex}
+  .share-box{
+    width:min(510px,100%);background:#fff;color:#05201c;border-radius:26px;
+    padding:24px;position:relative;box-shadow:0 34px 90px -24px rgba(0,0,0,.75);
+  }
+  .share-close{
+    position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+    background:#f6f0e4;border:0;cursor:pointer;font-size:.95rem;
+  }
+  .share-box h3{font-family:'Fraunces',serif;font-size:1.35rem;margin-bottom:4px}
+  .share-sub{font-size:.74rem;color:#556e67;margin-bottom:12px}
+  .share-preview{
+    background:#f6f0e4;border:1px solid rgba(5,32,28,.1);border-radius:14px;
+    padding:11px 12px;font-size:.72rem;line-height:1.48;white-space:pre-line;
+    max-height:140px;overflow-y:auto;margin-bottom:14px;color:#05201c;
+  }
+  .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .share-btn{
+    border:1px solid rgba(5,32,28,.14);border-radius:12px;padding:10px 12px;
+    font-size:.76rem;font-weight:800;cursor:pointer;text-align:center;
+    text-decoration:none;color:#05201c;background:#fcf9f2;transition:.16s;
+  }
+  .share-btn:hover{transform:translateY(-1px)}
+  .share-btn.wa{background:#25D366;color:#fff;border-color:transparent}
+  .share-btn.gmail{background:#EA4335;color:#fff;border-color:transparent}
+  .share-btn.native{background:#05201c;color:#fff;border-color:transparent}
+  .share-btn.insta{background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045);color:#fff;border-color:transparent}
+  .share-btn.tiktok{background:#010101;color:#fff;border-color:transparent}
+  .share-btn.copy{background:#e9b96e;color:#1a0902;border-color:transparent}
+  .share-note{font-size:.66rem;color:#556e67;line-height:1.45}
+  @media(max-width:860px){
+    .builder-wrap{grid-template-columns:1fr}
+    .pkg-card{flex:0 0 84vw;height:525px}
+    .carousel-track{gap:14px;padding:20px 8vw 28px}
+    .head-nav{display:none}
+  }
+</style>
+</head>
+<body>
+<!-- ================= READY-MADE PACKAGES (GLASS 3D CAROUSEL) ================= -->
+<section class="ready-section" id="ready-packages">
+  <div class="ready-head">
+    <div>
+      <span class="eyebrow">Ready-made Zanzibar packages</span>
+      <h2>Curated starting points.<br><em>Adjust hotel &amp; transfer live.</em></h2>
+    </div>
+    <p>Scroll the glass deck. Every package updates total price instantly as you change days, accommodation tier, transfer and guests. Or tap Customize to send it down to the builder.</p>
+    <div class="head-nav">
+      <button class="nav-arrow" id="prevPkg" aria-label="Previous package">‹</button>
+      <button class="nav-arrow" id="nextPkg" aria-label="Next package">›</button>
+    </div>
+  </div>
+  <div class="carousel-stage">
+    <div class="carousel-track" id="pkgTrack"></div>
+    <div class="dots" id="pkgDots"></div>
+  </div>
+</section>
+<!-- ================= CUSTOM PACKAGE BUILDER BELOW ================= -->
+<section class="builder-section" id="custom-builder">
+  <div class="builder-wrap">
+    <div class="builder-copy">
+      <span class="eyebrow" style="color:#f9734b">Custom Package Builder</span>
+      <h2>Prefer to build from scratch?<br><em>Design your own week.</em></h2>
+      <p>Choose your days, hotel tier, transfer, and tap any activities you want. We will assemble a First Gen quote using your real tour prices and shared request platform.</p>
+      <div class="prefill-banner" id="prefillBanner"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn-send" style="text-decoration:none;padding:12px 20px" target="_blank" rel="noopener" href="https://wa.me/255743303781?text=Hello%20First%20Gen%2C%20I%20want%20to%20build%20a%20custom%20Zanzibar%20package.">Send Custom Request on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="builder-card">
+      <div class="b-row">
+        <div class="b-group"><label>Days</label>
+          <select id="cDays"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="7">7 days</option></select>
+        </div>
+        <div class="b-group"><label>Travelers</label>
+          <select id="cGuests"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="6">6</option></select>
+        </div>
+      </div>
+      <div class="b-row">
+        <div class="b-group"><label>Accommodation (optional)</label>
+          <select id="cHotel"><option value="none">None</option><option value="3">3★ Beach hotel</option><option value="4" selected>4★ Beachfront sea view</option><option value="5">5★ Suite / Villa</option></select>
+        </div>
+        <div class="b-group"><label>Transfer (optional)</label>
+          <select id="cTransfer"><option value="none">None</option><option value="airport" selected>Airport pickup &amp; drop</option><option value="private">Private car throughout</option></select>
+        </div>
+      </div>
+      <div class="b-group" style="margin-bottom:14px">
+        <label style="display:block;font-size:.7rem;font-weight:700;color:#556e67;margin-bottom:6px">Pick activities</label>
+        <div class="chips" id="cActivityChips"></div>
+      </div>
+      <div style="background:#f6f0e4;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <span style="display:block;font-family:'Space Grotesk';font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:#556e67">Estimated total</span>
+          <b id="cTotal" style="font-family:'Space Grotesk';font-size:1.15rem;color:#0f766e">TZS 0</b>
+        </div>
+        <span id="cPer" style="font-size:.72rem;font-weight:700;color:#556e67"></span>
+      </div>
+      <button class="btn-send" style="width:100%" id="cSendBtn" type="button">Send Custom Package / Share →</button>
+    </div>
+  </div>
+</section>
+<!-- ================= MULTI-CHANNEL SHARE MODAL ================= -->
+<div class="share-modal" id="shareModal" aria-hidden="true">
+  <div class="share-box">
+    <button class="share-close" id="shareClose" aria-label="Close">✕</button>
+    <h3>Send this package</h3>
+    <p class="share-sub">Pick a channel. Instagram &amp; TikTok use phone share sheet or copy-and-open.</p>
+    <div class="share-preview" id="sharePreview"></div>
+    <div class="share-grid">
+      <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="share-btn gmail" id="shareGmail" target="_blank" rel="noopener">Gmail</a>
+      <button class="share-btn native" id="shareNative" type="button">Share on phone</button>
+      <button class="share-btn copy" id="shareCopy" type="button">Copy message</button>
+      <button class="share-btn insta" id="shareInsta" type="button">Copy &amp; Open Instagram</button>
+      <button class="share-btn tiktok" id="shareTiktok" type="button">Copy &amp; Open TikTok</button>
+    </div>
+    <p class="share-note">On mobile, "Share on phone" opens the native sheet including Instagram, TikTok, Gmail &amp; WhatsApp. On desktop, use Copy &amp; Open.</p>
+  </div>
+</div>
+<script>
+/* ============================================================
+   PACKAGE CATALOG + PRICING MODEL (aligned with First Gen rates)
+   ============================================================ */
+const RATE = 2620; // 1 USD ≈ 2,620 TZS
+const HOTEL_PER_NIGHT_USD = { none:0, '3':90, '4':155, '5':310 }; // room for 2 per night
+const TRANSFER_USD = { none:0, airport:35, private:90 };
+const PACKAGES = [
+  {
+    id:'couple',
+    name:'Couple Getaway',
+    badge:'For couples',
+    tagline:'Slow mornings, sandbank afternoons, dhow sunsets.',
+    activities:['Nakupenda sandbank','Stone Town walk','Sunset dhow'],
+    daysOptions:[2,3,4],
+    basePerPersonDayUSD: 95,
+    maxTravelers: 2,
+    img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
+    localCat:'beach'
+  },
+  {
+    id:'honeymoon',
+    name:'Honeymoon Escape',
+    badge:'Honeymoon',
+    tagline:'Seven nights, two people, one island - hosted.',
+    activities:['Sandbank','Sunset dhow','Couples dinner','Drone film','Stone Town'],
+    daysOptions:[5,7],
+    basePerPersonDayUSD: 80,
+    maxTravelers: 2,
+    defaultTransfer:'private',
+    img:'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85',
+    localCat:'dhow'
+  },
+  {
+    id:'diving',
+    name:'Diving & Reef',
+    badge:'Divers',
+    tagline:'Mnemba drop-offs, turtles and clear-water briefings.',
+    activities:['Mnemba dives','Snorkel reef','Marine briefing'],
+    daysOptions:[3,5],
+    basePerPersonDayUSD: 150,
+    maxTravelers: 4,
+    img:'https://images.unsplash.com/photo-1544552866-d3ed42536cfd?auto=format&fit=crop&w=1200&q=85',
+    localCat:'reef'
+  },
+  {
+    id:'family',
+    name:'Family Island Days',
+    badge:'Family',
+    tagline:'Monkeys, tortoises, kayaks and spice farms.',
+    activities:['Jozani Forest','Prison Island','Kayak from above','Spice farm'],
+    daysOptions:[3,4],
+    basePerPersonDayUSD: 85,
+    maxTravelers: 6,
+    img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85',
+    localCat:'nature'
+  },
+  {
+    id:'culture',
+    name:'Culture & Spice',
+    badge:'Culture',
+    tagline:'Stone Town on foot, spice farms, fish market.',
+    activities:['Stone Town alleys','Spice farm tasting','Fish market'],
+    daysOptions:[2,3],
+    basePerPersonDayUSD: 75,
+    maxTravelers: 6,
+    img:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85',
+    localCat:'culture'
+  },
+  {
+    id:'newyear',
+    name:'New Year on the Water',
+    badge:'Festive',
+    tagline:'Sandbank, dhow, Stone Town, dinner at the turn of the year.',
+    activities:['Sandbank','Sunset dhow','Stone Town','Beach dinner'],
+    daysOptions:[4],
+    basePerPersonDayUSD: 105,
+    maxTravelers: 8,
+    img:'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85',
+    localCat:'dhow'
+  },
+  {
+    id:'drone',
+    name:'Drone & Adrenaline',
+    badge:'Action',
+    tagline:'Kayak, jet ski and transparent-water drone film.',
+    activities:['Kayak drone shot','Jetski run','Floating sandbank'],
+    daysOptions:[2,3],
+    basePerPersonDayUSD: 120,
+    maxTravelers: 4,
+    img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
+    localCat:'drone'
+  }
+];
+const track = document.getElementById('pkgTrack');
+const dotsEl = document.getElementById('pkgDots');
+const fmtTZS = n => 'TZS ' + Math.round(n).toLocaleString('en-US');
+const fmtUSD = n => '≈ $' + Math.round(n).toLocaleString('en-US');
+let activeIndex = Math.floor(PACKAGES.length / 2);
+/* Helper: pick local extracted photo if window.FG_MEDIA exists */
+function resolveImg(pkg){
+  try {
+    const m = window.FG_MEDIA;
+    if (m && m.categories && pkg.localCat && m.categories[pkg.localCat]?.length){
+      return m.categories[pkg.localCat][0].file;
+    }
+  } catch(e){}
+  return pkg.img;
+}
+function calcPackage(pkg, state){
+  const days = state.days;
+  const guests = state.guests;
+  const hotelKey = state.hotel;
+  const transferKey = state.transfer;
+  const tourUSD = pkg.basePerPersonDayUSD * days * guests;
+  const hotelUSD = (HOTEL_PER_NIGHT_USD[hotelKey] || 0) * days;
+  const transferUSD = TRANSFER_USD[transferKey] || 0;
+  const totalUSD = tourUSD + hotelUSD + transferUSD;
+  const perPersonUSD = totalUSD / Math.max(1, guests);
+  return {
+    days, guests, hotelKey, transferKey,
+    totalUSD, perPersonUSD,
+    totalTZS: totalUSD * RATE,
+    perPersonTZS: perPersonUSD * RATE
+  };
+}
+function buildCards(){
+  track.innerHTML = '';
+  dotsEl.innerHTML = '';
+  PACKAGES.forEach((pkg, idx) => {
+    const card = document.createElement('article');
+    card.className = 'pkg-card' + (idx === activeIndex ? ' active' : '');
+    card.dataset.index = idx;
+    const img = resolveImg(pkg);
+    const daysInit = pkg.daysOptions[Math.min(1, pkg.daysOptions.length - 1)] || pkg.daysOptions[0];
+    const guestsInit = Math.min(2, pkg.maxTravelers);
+    const transferInit = pkg.defaultTransfer || 'none';
+    const hotelSelect = ['none','3','4','5'].map(k => {
+      const label = k==='none'?'None':(k+'★');
+      return `<option value="${k}" ${k==='4'?'selected':''}>${label}</option>`;
+    }).join('');
+    const transferSelect = [
+      ['none','None'],
+      ['airport','Airport'],
+      ['private','Private car']
+    ].map(([k,l]) => `<option value="${k}" ${k===transferInit?'selected':''}>${l}</option>`).join('');
+    const guestOpts = Array.from({length: pkg.maxTravelers}, (_,i)=>i+1)
+      .map(n => `<option value="${n}" ${n===guestsInit?'selected':''}>${n} guest${n>1?'s':''}</option>`).join('');
+    const dayOpts = pkg.daysOptions.map(d => `<option value="${d}" ${d===daysInit?'selected':''}>${d} days</option>`).join('');
+    card.innerHTML = `
+      <div class="pkg-bg" style="background-image:url('${img}')"></div>
+      <div class="pkg-shade"></div>
+      <div class="pkg-top">
+        <span class="pkg-badge">${pkg.badge}</span>
+        <span class="pkg-days-tag" data-days-tag>${daysInit} days</span>
+      </div>
+      <div class="pkg-content">
+        <h3 class="pkg-title">${pkg.name}</h3>
+        <p class="pkg-sub">${pkg.tagline}</p>
+        <div class="pkg-acts">${pkg.activities.join(' · ')}</div>
+        <div class="glass-tray">
+          <div class="opt-grid">
+            <div class="opt-cell">
+              <label>Days</label>
+              <select data-opt="days">${dayOpts}</select>
+            </div>
+            <div class="opt-cell">
+              <label>Guests</label>
+              <select data-opt="guests">${guestOpts}</select>
+            </div>
+            <div class="opt-cell">
+              <label>Accommodation</label>
+              <select data-opt="hotel">${hotelSelect}</select>
+            </div>
+            <div class="opt-cell">
+              <label>Transfer</label>
+              <select data-opt="transfer">${transferSelect}</select>
+            </div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div>
+            <span class="price-main" data-price-main>-</span>
+            <span class="price-sub" data-price-sub>≈ $0</span>
+          </div>
+          <span class="price-pp" data-price-pp>- / pp</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-customize" data-customize="${pkg.id}" type="button">Customize</button>
+          <button class="btn-send" data-send="${pkg.id}" type="button">Send / Book</button>
+        </div>
+      </div>
+    `;
+    const selDays = card.querySelector('[data-opt="days"]');
+    const selGuests = card.querySelector('[data-opt="guests"]');
+    const selHotel = card.querySelector('[data-opt="hotel"]');
+    const selTransfer = card.querySelector('[data-opt="transfer"]');
+    const priceMain = card.querySelector('[data-price-main]');
+    const priceSub = card.querySelector('[data-price-sub]');
+    const pricePp = card.querySelector('[data-price-pp]');
+    const daysTag = card.querySelector('[data-days-tag]');
+    function updatePrice(){
+      const state = {
+        days: parseInt(selDays.value,10),
+        guests: parseInt(selGuests.value,10),
+        hotel: selHotel.value,
+        transfer: selTransfer.value
+      };
+      const c = calcPackage(pkg, state);
+      priceMain.textContent = fmtTZS(c.totalTZS);
+      priceSub.textContent = fmtUSD(c.totalUSD) + ' total · ' + state.days + 'd · ' + state.hotel + (state.hotel==='none'?'':'★');
+      pricePp.textContent = fmtTZS(c.perPersonTZS) + ' / pp';
+      daysTag.textContent = state.days + ' days';
+      card.dataset.currentTotal = String(c.totalTZS);
+    }
+    [selDays, selGuests, selHotel, selTransfer].forEach(s => s.addEventListener('change', updatePrice));
+    updatePrice();
+    card.querySelector('[data-customize]').addEventListener('click', () => {
+      prefillBuilder(pkg, {
+        days: parseInt(selDays.value,10),
+        guests: parseInt(selGuests.value,10),
+        hotel: selHotel.value,
+        transfer: selTransfer.value
+      });
+    });
+    card.querySelector('[data-send]').addEventListener('click', () => {
+      const state = {
+        days: parseInt(selDays.value,10),
+        guests: parseInt(selGuests.value,10),
+        hotel: selHotel.value,
+        transfer: selTransfer.value
+      };
+      const c = calcPackage(pkg, state);
+      openShare({
+        title: pkg.name + ' - ' + state.days + ' days',
+        body:
+          `Hello First Gen 👋\n\nI am interested in the "${pkg.name}" package:\n` +
+          `• Days: ${state.days}\n` +
+          `• Guests: ${state.guests}\n` +
+          `• Accommodation: ${state.hotel === 'none' ? 'None' : state.hotel + '★'}\n` +
+          `• Transfer: ${state.transfer}\n` +
+          `• Activities: ${pkg.activities.join(', ')}\n` +
+          `• Estimated total: ${fmtTZS(c.totalTZS)} (${fmtUSD(c.totalUSD)} · ${fmtTZS(c.perPersonTZS)} per person)\n\n` +
+          `Please confirm availability.`
+      });
+    });
+    track.appendChild(card);
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (idx === activeIndex ? ' active' : '');
+    dot.setAttribute('aria-label', 'Package ' + (idx + 1));
+    dot.addEventListener('click', () => scrollToCard(idx));
+    dotsEl.appendChild(dot);
+  });
+  updateCoverflow();
+}
+function scrollToCard(idx){
+  activeIndex = Math.max(0, Math.min(PACKAGES.length - 1, idx));
+  const card = track.children[activeIndex];
+  if (card){
+    card.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+  }
+}
+/* 3D coverflow transform based on distance from center */
+function updateCoverflow(){
+  const rect = track.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  let closestIdx = activeIndex;
+  let minDist = Infinity;
+  Array.from(track.children).forEach((card, i) => {
+    const cr = card.getBoundingClientRect();
+    const cardCenter = cr.left + cr.width / 2;
+    const dist = cardCenter - centerX;
+    const abs = Math.abs(dist);
+    const maxDist = rect.width * 0.55;
+    const norm = Math.max(-1, Math.min(1, dist / Math.max(1, maxDist)));
+    if (abs < minDist){ minDist = abs; closestIdx = i; }
+    const rotateY = norm * -22;
+    const scale = 1 - Math.min(.16, abs / 1400);
+    const translateZ = -Math.abs(norm) * 90;
+    const translateY = Math.abs(norm) * 14;
+    card.style.transform = `perspective(1200px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateZ(${translateZ.toFixed(1)}px) translateY(${translateY.toFixed(1)}px)`;
+    card.style.opacity = (1 - Math.min(.35, Math.abs(norm) * 0.35)).toFixed(2);
+    card.classList.toggle('active', i === closestIdx);
+  });
+  if (closestIdx !== activeIndex){
+    activeIndex = closestIdx;
+    Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === activeIndex));
+  }
+}
+track.addEventListener('scroll', () => { requestAnimationFrame(updateCoverflow); }, { passive:true });
+window.addEventListener('resize', updateCoverflow);
+document.getElementById('prevPkg').addEventListener('click', () => scrollToCard(activeIndex - 1));
+document.getElementById('nextPkg').addEventListener('click', () => scrollToCard(activeIndex + 1));
+/* ============================================================
+   CUSTOM BUILDER + PREFILL
+   ============================================================ */
+const ACTIVITIES = [
+  {id:'mnemba', name:'Mnemba Dive', price:150, tags:['diving','reef']},
+  {id:'dolphin', name:'Mnemba Dolphin', price:65, tags:['dolphin']},
+  {id:'nakupenda', name:'Vanishing Island / Sandbank', price:95, tags:['sandbank','couple']},
+  {id:'dhow', name:'Sunset Dhow (Nungwi)', price:60, tags:['couple','culture']},
+  {id:'kayak', name:'Kayak + Drone', price:70, tags:['drone','action']},
+  {id:'jetski', name:'Jetski + Drone', price:90, tags:['drone','action']},
+  {id:'prison', name:'Prison Island', price:65, tags:['family','tortoise']},
+  {id:'spice', name:'Spice Farm', price:30, tags:['culture']},
+  {id:'jozani', name:'Jozani Forest', price:30, tags:['family','nature']},
+  {id:'cave', name:'Salaam Cave', price:20, tags:['nature','cave']}
+];
+const bState = { activities:['nakupenda','dhow'] };
+const chipsWrap = document.getElementById('cActivityChips');
+function renderBuilderChips(){
+  chipsWrap.innerHTML = ACTIVITIES.map(a =>
+    `<button class="b-chip ${bState.activities.includes(a.id)?'active':''}" type="button" data-act="${a.id}">${a.name} ($${a.price})</button>`
+  ).join('');
+  chipsWrap.querySelectorAll('.b-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.act;
+      const i = bState.activities.indexOf(id);
+      if (i >= 0) bState.activities.splice(i,1);
+      else bState.activities.push(id);
+      renderBuilderChips();
+      recalcBuilder();
+    });
+  });
+}
+function recalcBuilder(){
+  const days = parseInt(document.getElementById('cDays').value,10);
+  const guests = parseInt(document.getElementById('cGuests').value,10);
+  const hotel = document.getElementById('cHotel').value;
+  const transfer = document.getElementById('cTransfer').value;
+  const acts = ACTIVITIES.filter(a => bState.activities.includes(a.id));
+  const actPerPerson = acts.reduce((s,a)=>s+a.price,0);
+  const toursUSD = actPerPerson * guests;
+  const hotelUSD = (HOTEL_PER_NIGHT_USD[hotel]||0) * days;
+  const transferUSD = TRANSFER_USD[transfer]||0;
+  const totalUSD = toursUSD + hotelUSD + transferUSD;
+  const perUSD = totalUSD / Math.max(1,guests);
+  document.getElementById('cTotal').textContent = fmtTZS(totalUSD * RATE);
+  document.getElementById('cPer').textContent = fmtUSD(totalUSD) + ' · ' + fmtTZS(perUSD*RATE) + ' / pp';
+  return { days, guests, hotel, transfer, acts, totalUSD, perUSD };
+}
+['cDays','cGuests','cHotel','cTransfer'].forEach(id => {
+  document.getElementById(id).addEventListener('change', recalcBuilder);
+});
+function prefillBuilder(pkg, state){
+  document.getElementById('cDays').value = String(Math.min(7, state.days));
+  document.getElementById('cGuests').value = String(Math.min(6, state.guests));
+  document.getElementById('cHotel').value = state.hotel;
+  document.getElementById('cTransfer').value = state.transfer;
+  // Map package activities to builder chips loosely
+  const wanted = [];
+  pkg.activities.forEach(txt => {
+    const t = txt.toLowerCase();
+    if (t.includes('mnemba') || t.includes('dive')) wanted.push('mnemba');
+    if (t.includes('dolphin')) wanted.push('dolphin');
+    if (t.includes('sandbank') || t.includes('nakupenda')) wanted.push('nakupenda');
+    if (t.includes('dhow') || t.includes('sunset')) wanted.push('dhow');
+    if (t.includes('kayak') || t.includes('drone')) wanted.push('kayak');
+    if (t.includes('jetski')) wanted.push('jetski');
+    if (t.includes('prison') || t.includes('tortoise')) wanted.push('prison');
+    if (t.includes('spice')) wanted.push('spice');
+    if (t.includes('jozani') || t.includes('forest')) wanted.push('jozani');
+  });
+  if (wanted.length) bState.activities = Array.from(new Set(wanted));
+  renderBuilderChips();
+  recalcBuilder();
+  const banner = document.getElementById('prefillBanner');
+  banner.innerHTML = '<b>Prefilled from ' + pkg.name + '</b> · ' + state.days + ' days · ' + state.guests + ' guests · ' + (state.hotel==='none'?'No hotel':state.hotel+'★') + ' · ' + state.transfer + '. Adjust anything below.';
+  banner.classList.add('show');
+  document.getElementById('custom-builder').scrollIntoView({ behavior:'smooth' });
+}
+document.getElementById('cSendBtn').addEventListener('click', () => {
+  const b = recalcBuilder();
+  openShare({
+    title: 'Custom First Gen Zanzibar Package',
+    body:
+      `Hello First Gen 👋\n\nI built a custom package:\n` +
+      `• Days: ${b.days}\n• Guests: ${b.guests}\n` +
+      `• Accommodation: ${b.hotel==='none'?'None':b.hotel+'★'}\n• Transfer: ${b.transfer}\n` +
+      `• Activities: ${b.acts.map(a=>a.name).join(', ') || 'Open to suggestions'}\n` +
+      `• Estimated total: ${fmtTZS(b.totalUSD * RATE)} (${fmtUSD(b.totalUSD)} · ${fmtTZS(b.perUSD*RATE)} / pp)\n\nPlease confirm availability.`
+  });
+});
+/* ============================================================
+   MULTI-CHANNEL SHARE MODAL
+   ============================================================ */
+const shareModal = document.getElementById('shareModal');
+const sharePreview = document.getElementById('sharePreview');
+const shareWa = document.getElementById('shareWa');
+const shareGmail = document.getElementById('shareGmail');
+const shareNative = document.getElementById('shareNative');
+const shareCopy = document.getElementById('shareCopy');
+const shareInsta = document.getElementById('shareInsta');
+const shareTiktok = document.getElementById('shareTiktok');
+const shareClose = document.getElementById('shareClose');
+let currentShareText = '';
+const SITE_URL = 'https://edwardpaul00.github.io/firstgen-site/';
+function openShare({title, body}){
+  currentShareText = body + '\n\n' + SITE_URL;
+  sharePreview.textContent = currentShareText;
+  shareWa.href = 'https://wa.me/255743303781?text=' + encodeURIComponent(currentShareText);
+  shareGmail.href =
+    'https://mail.google.com/mail/?view=cm&to=&su=' +
+    encodeURIComponent(title) +
+    '&body=' + encodeURIComponent(currentShareText);
+  shareModal.classList.add('open');
+  shareModal.setAttribute('aria-hidden','false');
+}
+function closeShare(){
+  shareModal.classList.remove('open');
+  shareModal.setAttribute('aria-hidden','true');
+}
+shareClose.addEventListener('click', closeShare);
+shareModal.addEventListener('click', e => { if (e.target === shareModal) closeShare(); });
+shareNative.addEventListener('click', async () => {
+  if (navigator.share){
+    try {
+      await navigator.share({ title:'First Gen Zanzibar Package', text: currentShareText, url: SITE_URL });
+    } catch(e){}
+  } else {
+    alert('Native share is available on mobile phones. On desktop use Copy message or WhatsApp / Gmail.');
+  }
+});
+async function copyText(){
+  try { await navigator.clipboard.writeText(currentShareText); return true; }
+  catch(e){ prompt('Copy message:', currentShareText); return false; }
+}
+shareCopy.addEventListener('click', async () => {
+  await copyText();
+  shareCopy.textContent = 'Copied ✓';
+  setTimeout(()=>shareCopy.textContent = 'Copy message', 1500);
+});
+shareInsta.addEventListener('click', async () => {
+  await copyText();
+  window.open('https://www.instagram.com/', '_blank');
+});
+shareTiktok.addEventListener('click', async () => {
+  await copyText();
+  window.open('https://www.tiktok.com/', '_blank');
+});
+/* INIT */
+renderBuilderChips();
+recalcBuilder();
+buildCards();
+setTimeout(() => scrollToCard(Math.floor(PACKAGES.length / 2)), 120);
+</script>
+</body>
+</html>

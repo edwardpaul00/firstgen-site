@@ -1,0 +1,12 @@
+{
+  "name": "First Gen - Tourism Meets Intelligence",
+  "short_name": "First Gen",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05201c",
+  "theme_color": "#05201c",
+  "description": "Zanzibar ethical tours, marine research, and interactive package studio.",
+  "icons": [
+    { "src": "assets/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

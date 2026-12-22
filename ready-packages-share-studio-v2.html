@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Gen - Share Studio v2 (Editorial Caption Card)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--teal:#2dd4bf;--gold:#e9b96e;--coral:#f9734b;--ink:#05201c;--paper:#fcf9f2}
+  html,body{background:#031618;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .ready-section{position:relative;padding:46px 0 68px;background:radial-gradient(60% 55% at 82% 12%,rgba(45,212,191,.22),transparent 65%),radial-gradient(48% 50% at 12% 88%,rgba(233,185,110,.18),transparent 68%),linear-gradient(160deg,#031618 0%,#05242a 48%,#062d36 100%)}
+  .ready-head{width:min(1280px,100% - 34px);margin:0 auto 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+  .ready-head h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.02;letter-spacing:-.03em;margin-top:6px}
+  .ready-head h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .ready-head p{max-width:430px;font-size:.84rem;color:#a8d0ca;line-height:1.55}
+  .head-nav{display:flex;gap:8px}
+  .nav-arrow{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+  .nav-arrow:hover{background:var(--teal);color:#032226}
+  .carousel-stage{position:relative;width:100%;perspective:1400px;padding:8px 0}
+  .carousel-track{display:flex;align-items:center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:22px max(22px,calc((100vw - 365px)/2)) 28px;scrollbar-width:none}
+  .carousel-track::-webkit-scrollbar{display:none}
+  .pkg-card{position:relative;flex:0 0 350px;height:555px;border-radius:28px;overflow:hidden;scroll-snap-align:center;background:#06262b;border:1px solid rgba(255,255,255,.18);box-shadow:0 28px 70px -28px rgba(0,0,0,.85);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;cursor:pointer}
+  .pkg-card.active{border-color:rgba(45,212,191,.85);box-shadow:0 36px 90px -28px rgba(0,0,0,.95),0 0 0 1px rgba(45,212,191,.45),0 0 42px rgba(45,212,191,.22)}
+  .pkg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform .5s}
+  .pkg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,18,20,.15) 0%,rgba(3,18,20,.28) 32%,rgba(3,18,20,.86) 68%,rgba(3,18,20,.97) 100%)}
+  .pkg-top{position:relative;z-index:3;display:flex;justify-content:space-between;padding:16px 16px 0;gap:8px}
+  .pkg-badge{background:rgba(5,32,28,.68);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);color:#eafffb;font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .pkg-days-tag{background:rgba(45,212,191,.22);border:1px solid rgba(45,212,191,.55);color:#a9fff3;font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:700;padding:5px 9px;border-radius:999px}
+  .pkg-content{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px}
+  .pkg-title{font-family:'Fraunces',serif;font-size:1.42rem;line-height:1.06;margin-bottom:4px}
+  .pkg-sub{font-size:.74rem;color:#d2efea;margin-bottom:8px}
+  .pkg-acts{font-size:.68rem;color:#9cf2e6;font-weight:600;margin-bottom:10px}
+  .glass-tray{background:rgba(5,26,28,.66);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);border-radius:16px;padding:10px;margin-bottom:10px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .opt-cell label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:#8fc5be;font-weight:700;margin-bottom:2px}
+  .opt-cell select{width:100%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px;font-size:.7rem;font-weight:700}
+  .opt-cell select option{color:#05201c;background:#fff}
+  .price-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+  .price-main{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;font-weight:700;color:#2dd4bf}
+  .price-sub{display:block;font-size:.62rem;color:#9bc7c2;font-weight:600}
+  .price-pp{font-family:'Space Grotesk',sans-serif;font-size:.64rem;font-weight:700;color:#e9b96e;background:rgba(233,185,110,.14);border:1px solid rgba(233,185,110,.34);padding:4px 8px;border-radius:999px}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .btn-customize,.btn-share,.btn-send{border-radius:999px;padding:9px 8px;font-weight:800;font-size:.68rem;cursor:pointer;white-space:nowrap}
+  .btn-customize{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .btn-share{background:rgba(45,212,191,.18);color:#a9fff3;border:1px solid rgba(45,212,191,.5)}
+  .btn-send{background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;border:0}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.24);border:0;cursor:pointer}
+  .dot.active{width:22px;border-radius:999px;background:var(--teal)}
+  /* SHARE STUDIO MODAL - EDITORIAL CAPTION CARD */
+  .studio-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,16,18,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:14px}
+  .studio-modal.open{display:flex}
+  .studio-box{width:min(1020px,100%);max-height:92vh;overflow:auto;background:#062126;color:#fff;border:1px solid rgba(45,212,191,.34);border-radius:26px;padding:20px;display:grid;grid-template-columns:320px 1fr;gap:22px;box-shadow:0 34px 90px -24px #000;position:relative}
+  .studio-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:0;cursor:pointer;font-size:.9rem}
+  .studio-left{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .canvas-frame{background:#031416;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:8px;display:grid;place-items:center}
+  #posterCanvas{width:auto;height:460px;max-width:100%;border-radius:12px;background:#041815}
+  .format-row{display:flex;gap:6px}
+  .fmt-btn{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cdeee9;font-size:.68rem;font-weight:700;cursor:pointer}
+  .fmt-btn.active{background:var(--teal);color:#032226;border-color:transparent}
+  .studio-right{display:flex;flex-direction:column;gap:12px}
+  .studio-right .eyebrow{color:#2dd4bf}
+  /* ATTRACTIVE SOCIAL CAPTION CARD */
+  .caption-card{
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(45,212,191,.14), transparent 55%),
+      radial-gradient(90% 90% at 0% 100%, rgba(233,185,110,.12), transparent 55%),
+      linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:20px;
+    padding:18px 20px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 18px 40px -24px rgba(0,0,0,.7);
+  }
+  .cc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .cc-brand{font-family:'Space Grotesk',sans-serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .cc-badge{font-family:'Space Grotesk',sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a9fff3;background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.45);padding:4px 9px;border-radius:999px}
+  .caption-card h3{font-family:'Fraunces',Georgia,serif;font-size:1.55rem;line-height:1.06;letter-spacing:-.02em;margin-bottom:5px;color:#fff}
+  .cc-tagline{font-size:.82rem;color:#cfece7;line-height:1.45;margin-bottom:10px}
+  .cc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .cc-act{font-size:.66rem;font-weight:700;color:#dffaf5;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:4px 9px;border-radius:999px}
+  .cc-specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .cc-spec{font-family:'Space Grotesk',sans-serif;font-size:.68rem;font-weight:700;color:#eafffb;background:rgba(5,32,28,.55);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+  .cc-price-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);margin-bottom:12px}
+  .cc-price-label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:#8fc5be;font-weight:700}
+  .cc-price-main{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#2dd4bf;line-height:1.15}
+  .cc-price-sub{display:block;font-size:.68rem;color:#9bc7c2;font-weight:600;margin-top:2px}
+  .cc-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:.68rem;color:#9cf2e6}
+  .cc-link-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Space Grotesk',sans-serif}
+  .cc-link-row button{background:rgba(233,185,110,.18);border:1px solid rgba(233,185,110,.45);color:#f6dfb8;border-radius:999px;padding:5px 10px;font-size:.64rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .cc-link-row button:hover{background:var(--gold);color:#1a0902}
+  .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .s-btn{border-radius:12px;padding:11px 12px;font-size:.74rem;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;border:1px solid rgba(255,255,255,.16);color:#fff;background:rgba(255,255,255,.08)}
+  .s-btn:hover{background:rgba(255,255,255,.16)}
+  .s-btn.primary{background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;border:0;grid-column:1/-1}
+  .s-btn.wa{background:#25D366;border:0;color:#04241a}
+  .s-btn.ig{background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045);border:0}
+  .s-btn.tiktok{background:#010101;border:1px solid rgba(255,255,255,.25)}
+  .s-btn.gmail{background:#EA4335;border:0}
+  .s-btn.teal{background:#2dd4bf;color:#032226;border:0}
+  .studio-note{font-size:.66rem;color:#8fb7b1;line-height:1.45}
+  @media(max-width:860px){.studio-box{grid-template-columns:1fr}.pkg-card{flex:0 0 84vw}.head-nav{display:none}#posterCanvas{height:410px}}
+</style>
+</head>
+<body>
+<section class="ready-section" id="ready-packages">
+  <div class="ready-head">
+    <div>
+      <span class="eyebrow">Ready-made Zanzibar packages</span>
+      <h2>Curated starting points.<br><em>Tap a card to share or repost.</em></h2>
+    </div>
+    <p>Adjust hotel, transfer and days live. Tap any card or Share to open the editorial Share Studio.</p>
+    <div class="head-nav">
+      <button class="nav-arrow" id="prevPkg">‹</button>
+      <button class="nav-arrow" id="nextPkg">›</button>
+    </div>
+  </div>
+  <div class="carousel-stage">
+    <div class="carousel-track" id="pkgTrack"></div>
+    <div class="dots" id="pkgDots"></div>
+  </div>
+</section>
+<!-- SHARE STUDIO -->
+<div class="studio-modal" id="studioModal" aria-hidden="true">
+  <div class="studio-box">
+    <button class="studio-close" id="studioClose">✕</button>
+    <div class="studio-left">
+      <div class="canvas-frame"><canvas id="posterCanvas" width="1080" height="1920"></canvas></div>
+      <div class="format-row">
+        <button class="fmt-btn active" data-fmt="story" type="button">9:16 Story / Status</button>
+        <button class="fmt-btn" data-fmt="post" type="button">1:1 Feed / Post</button>
+      </div>
+    </div>
+    <div class="studio-right">
+      <span class="eyebrow">Package Share Studio</span>
+      <!-- Designed Caption Card -->
+      <div class="caption-card">
+        <div class="cc-top">
+          <span class="cc-brand">FIRST GEN · ZANZIBAR</span>
+          <span class="cc-badge" id="stBadge">ACTION</span>
+        </div>
+        <h3 id="stTitle">Drone & Adrenaline</h3>
+        <p class="cc-tagline" id="stTagline">Kayak, jet ski and transparent-water drone film.</p>
+        <div class="cc-acts" id="stActs"></div>
+        <div class="cc-specs" id="stSpecs"></div>
+        <div class="cc-price-row">
+          <div>
+            <span class="cc-price-label">Estimated total</span>
+            <span class="cc-price-main" id="stPriceMain">TZS 3,104,700</span>
+            <span class="cc-price-sub" id="stPriceSub">≈ $1,185 · TZS 1,552,350 / person</span>
+          </div>
+        </div>
+        <div class="cc-link-row">
+          <span class="cc-link-text" id="stLinkText">firstgen-site/?pkg=drone…</span>
+          <button id="stCopyCaption" type="button">Copy caption</button>
+        </div>
+      </div>
+      <div class="share-grid">
+        <button class="s-btn primary" id="stShareImage" type="button">📲 Repost image to IG Story / WA Status / TikTok</button>
+        <button class="s-btn teal" id="stDownload" type="button">⬇ Download poster PNG</button>
+        <button class="s-btn wa" id="stWaCompany" target="_blank" rel="noopener">Send to First Gen WhatsApp ↗</button>
+        <a class="s-btn ig" id="stIgCompany" target="_blank" rel="noopener">Open First Gen Instagram ↗</a>
+        <a class="s-btn tiktok" id="stTiktokCompany" target="_blank" rel="noopener">Open First Gen TikTok ↗</a>
+        <a class="s-btn gmail" id="stGmailCompany" target="_blank" rel="noopener">Send via Gmail ↗</a>
+      </div>
+      <p class="studio-note">On a phone, <b>Repost image</b> opens the native share sheet (Instagram Story, WhatsApp Status, TikTok, Gmail). On desktop, use Download PNG or Copy caption.</p>
+    </div>
+  </div>
+</div>
+<script>
+const SITE_BASE = 'https://edwardpaul00.github.io/firstgen-site/';
+const COMPANY = {
+  wa: '255743303781',
+  ig: 'https://www.instagram.com/firstgen_zanzibar',
+  tiktok: 'https://www.tiktok.com/@firstgen_zanzibar',
+  email: 'info@firstgen-website.com'
+};
+const RATE = 2620;
+const HOTEL_PER_NIGHT_USD = { none:0, '3':90, '4':155, '5':310 };
+const TRANSFER_USD = { none:0, airport:35, private:90 };
+const PACKAGES = [
+  {id:'couple',name:'Couple Getaway',badge:'For couples',tagline:'Slow mornings, sandbank afternoons, dhow sunsets.',activities:['Sandbank','Stone Town walk','Sunset dhow'],daysOptions:[2,3,4],basePerPersonDayUSD:95,maxTravelers:2,img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'},
+  {id:'honeymoon',name:'Honeymoon Escape',badge:'Honeymoon',tagline:'Seven nights, two people, one island - hosted.',activities:['Sandbank','Sunset dhow','Couples dinner','Drone film','Stone Town'],daysOptions:[5,7],basePerPersonDayUSD:80,maxTravelers:2,defaultTransfer:'private',img:'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85'},
+  {id:'diving',name:'Diving & Reef',badge:'Divers',tagline:'Mnemba drop-offs, turtles and clear-water briefings.',activities:['Mnemba dives','Snorkel reef','Marine briefing'],daysOptions:[3,5],basePerPersonDayUSD:150,maxTravelers:4,img:'https://images.unsplash.com/photo-1544552866-d3ed42536cfd?auto=format&fit=crop&w=1200&q=85'},
+  {id:'family',name:'Family Island Days',badge:'Family',tagline:'Monkeys, tortoises, kayaks and spice farms.',activities:['Jozani Forest','Prison Island','Kayak from above','Spice farm'],daysOptions:[3,4],basePerPersonDayUSD:85,maxTravelers:6,img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85'},
+  {id:'culture',name:'Culture & Spice',badge:'Culture',tagline:'Stone Town on foot, spice farms, fish market.',activities:['Stone Town alleys','Spice farm tasting','Fish market'],daysOptions:[2,3],basePerPersonDayUSD:75,maxTravelers:6,img:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85'},
+  {id:'newyear',name:'New Year on the Water',badge:'Festive',tagline:'Sandbank, dhow, Stone Town, dinner at the turn of the year.',activities:['Sandbank','Sunset dhow','Stone Town','Beach dinner'],daysOptions:[4],basePerPersonDayUSD:105,maxTravelers:8,img:'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85'},
+  {id:'drone',name:'Drone & Adrenaline',badge:'Action',tagline:'Kayak, jet ski and transparent-water drone film.',activities:['Kayak drone shot','Jetski run','Floating sandbank'],daysOptions:[2,3],basePerPersonDayUSD:120,maxTravelers:4,img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'}
+];
+const fmtTZS = n => 'TZS ' + Math.round(n).toLocaleString('en-US');
+const fmtUSD = n => '≈ $' + Math.round(n).toLocaleString('en-US');
+const track = document.getElementById('pkgTrack');
+const dotsEl = document.getElementById('pkgDots');
+let activeIndex = 1;
+function calc(pkg, s){
+  const tour = pkg.basePerPersonDayUSD * s.days * s.guests;
+  const hotel = (HOTEL_PER_NIGHT_USD[s.hotel]||0) * s.days;
+  const transfer = TRANSFER_USD[s.transfer]||0;
+  const totalUSD = tour + hotel + transfer;
+  const perUSD = totalUSD / Math.max(1,s.guests);
+  return { ...s, totalUSD, perUSD, totalTZS: totalUSD*RATE, perTZS: perUSD*RATE };
+}
+function hotelLabel(k){
+  if (k === 'none') return 'Stay flexible';
+  if (k === '3') return '3★ Beach hotel';
+  if (k === '4') return '4★ Beachfront';
+  return '5★ Suite / Villa';
+}
+function transferLabel(k){
+  if (k === 'none') return 'Transfer on request';
+  if (k === 'airport') return 'Airport transfer';
+  return 'Private car';
+}
+function getCardState(card){
+  return {
+    days: parseInt(card.querySelector('[data-opt="days"]').value,10),
+    guests: parseInt(card.querySelector('[data-opt="guests"]').value,10),
+    hotel: card.querySelector('[data-opt="hotel"]').value,
+    transfer: card.querySelector('[data-opt="transfer"]').value
+  };
+}
+function buildCards(){
+  track.innerHTML=''; dotsEl.innerHTML='';
+  PACKAGES.forEach((pkg, idx)=>{
+    const card = document.createElement('article');
+    card.className = 'pkg-card' + (idx===activeIndex?' active':'');
+    card.dataset.id = pkg.id;
+    const dInit = pkg.daysOptions[Math.min(1,pkg.daysOptions.length-1)];
+    const gInit = Math.min(2, pkg.maxTravelers);
+    const trInit = pkg.defaultTransfer || 'none';
+    card.innerHTML = `
+      <div class="pkg-bg" style="background-image:url('${pkg.img}')"></div>
+      <div class="pkg-shade"></div>
+      <div class="pkg-top"><span class="pkg-badge">${pkg.badge}</span><span class="pkg-days-tag" data-days-tag>${dInit} days</span></div>
+      <div class="pkg-content">
+        <h3 class="pkg-title">${pkg.name}</h3>
+        <p class="pkg-sub">${pkg.tagline}</p>
+        <div class="pkg-acts">${pkg.activities.join(' · ')}</div>
+        <div class="glass-tray">
+          <div class="opt-grid">
+            <div class="opt-cell"><label>Days</label><select data-opt="days">${pkg.daysOptions.map(d=>`<option value="${d}" ${d===dInit?'selected':''}>${d} days</option>`).join('')}</select></div>
+            <div class="opt-cell"><label>Guests</label><select data-opt="guests">${Array.from({length:pkg.maxTravelers},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===gInit?'selected':''}>${n} guests</option>`).join('')}</select></div>
+            <div class="opt-cell"><label>Accommodation</label><select data-opt="hotel"><option value="none">None</option><option value="3">3★</option><option value="4" selected>4★</option><option value="5">5★</option></select></div>
+            <div class="opt-cell"><label>Transfer</label><select data-opt="transfer"><option value="none" ${trInit==='none'?'selected':''}>None</option><option value="airport" ${trInit==='airport'?'selected':''}>Airport</option><option value="private" ${trInit==='private'?'selected':''}>Private car</option></select></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div><span class="price-main" data-price>-</span><span class="price-sub" data-sub>-</span></div>
+          <span class="price-pp" data-pp>-</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-customize" data-act="customize" type="button">Customize</button>
+          <button class="btn-share" data-act="share" type="button">Share</button>
+          <button class="btn-send" data-act="send" type="button">Book</button>
+        </div>
+      </div>`;
+    const update = ()=>{
+      const s = getCardState(card);
+      const c = calc(pkg, s);
+      card.querySelector('[data-price]').textContent = fmtTZS(c.totalTZS);
+      card.querySelector('[data-sub]').textContent = fmtUSD(c.totalUSD) + ' total · ' + s.days + 'd · ' + hotelLabel(s.hotel);
+      card.querySelector('[data-pp]').textContent = fmtTZS(c.perTZS) + ' / pp';
+      card.querySelector('[data-days-tag]').textContent = s.days + ' days';
+    };
+    card.querySelectorAll('select').forEach(sel => sel.addEventListener('change', e => { e.stopPropagation(); update(); }));
+    update();
+    card.addEventListener('click', e => { if (e.target.closest('button')) return; openStudio(pkg, getCardState(card)); });
+    card.querySelector('[data-act="share"]').addEventListener('click', e => { e.stopPropagation(); openStudio(pkg, getCardState(card)); });
+    card.querySelector('[data-act="send"]').addEventListener('click', e => {
+      e.stopPropagation();
+      const s = getCardState(card); const c = calc(pkg, s);
+      const msg = buildCleanCopy(pkg, c, false);
+      window.open('https://wa.me/' + COMPANY.wa + '?text=' + encodeURIComponent(msg), '_blank');
+    });
+    card.querySelector('[data-act="customize"]').addEventListener('click', e => {
+      e.stopPropagation(); const s = getCardState(card);
+      window.location.href = SITE_BASE + '?pkg=' + pkg.id + '&days=' + s.days + '&guests=' + s.guests + '&hotel=' + s.hotel + '&transfer=' + s.transfer + '#custom-builder';
+    });
+    track.appendChild(card);
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (idx===activeIndex?' active':'');
+    dot.onclick = ()=> scrollTo(idx);
+    dotsEl.appendChild(dot);
+  });
+  updateCoverflow();
+}
+function updateCoverflow(){
+  const rect = track.getBoundingClientRect();
+  const centerX = rect.left + rect.width/2;
+  let closest = activeIndex, minDist = Infinity;
+  Array.from(track.children).forEach((card,i)=>{
+    const cr = card.getBoundingClientRect();
+    const dist = (cr.left + cr.width/2) - centerX;
+    const abs = Math.abs(dist);
+    if (abs < minDist){ minDist = abs; closest = i; }
+    const norm = Math.max(-1, Math.min(1, dist / (rect.width*0.55)));
+    card.style.transform = `perspective(1200px) rotateY(${(norm*-20).toFixed(1)}deg) scale(${(1-Math.min(.15,abs/1500)).toFixed(3)}) translateZ(${(-Math.abs(norm)*80).toFixed(0)}px)`;
+    card.classList.toggle('active', i===closest);
+  });
+  if (closest !== activeIndex){
+    activeIndex = closest;
+    Array.from(dotsEl.children).forEach((d,i)=>d.classList.toggle('active',i===activeIndex));
+  }
+}
+track.addEventListener('scroll', ()=> requestAnimationFrame(updateCoverflow), {passive:true});
+window.addEventListener('resize', updateCoverflow);
+function scrollTo(i){ activeIndex=Math.max(0,Math.min(PACKAGES.length-1,i)); track.children[activeIndex]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+document.getElementById('prevPkg').onclick=()=>scrollTo(activeIndex-1);
+document.getElementById('nextPkg').onclick=()=>scrollTo(activeIndex+1);
+/* ============================================================
+   SHARE STUDIO
+   ============================================================ */
+const studio = document.getElementById('studioModal');
+const canvas = document.getElementById('posterCanvas');
+const ctx = canvas.getContext('2d');
+let studioPkg = null, studioState = null, studioFmt = 'story';
+function buildCleanCopy(pkg, c, includeLink){
+  const lines = [
+    `${pkg.name} - First Gen Zanzibar`,
+    pkg.tagline,
+    `${c.days} Days · ${c.guests} Guest${c.guests>1?'s':''} · ${hotelLabel(c.hotel)}`,
+    `From ${fmtTZS(c.totalTZS)} (${fmtUSD(c.totalUSD)})`
+  ];
+  if (includeLink) lines.push(deepLink(pkg, c));
+  return lines.join('\n');
+}
+function deepLink(pkg, s){
+  return SITE_BASE + '?pkg=' + pkg.id + '&days=' + s.days + '&guests=' + s.guests + '&hotel=' + s.hotel + '&transfer=' + s.transfer + '#ready-packages';
+}
+function openStudio(pkg, state){
+  studioPkg = pkg; studioState = calc(pkg, state); studioFmt = 'story';
+  document.querySelectorAll('.fmt-btn').forEach(b=>b.classList.toggle('active', b.dataset.fmt==='story'));
+  document.getElementById('stBadge').textContent = pkg.badge;
+  document.getElementById('stTitle').textContent = pkg.name;
+  document.getElementById('stTagline').textContent = pkg.tagline;
+  document.getElementById('stActs').innerHTML = pkg.activities.map(a => `<span class="cc-act">${a}</span>`).join('');
+  const specs = [
+    `${studioState.days} Days`,
+    `${studioState.guests} Guest${studioState.guests>1?'s':''}`,
+    hotelLabel(studioState.hotel)
+  ];
+  if (studioState.transfer !== 'none') specs.push(transferLabel(studioState.transfer));
+  document.getElementById('stSpecs').innerHTML = specs.map(s => `<span class="cc-spec">${s}</span>`).join('');
+  document.getElementById('stPriceMain').textContent = fmtTZS(studioState.totalTZS);
+  document.getElementById('stPriceSub').textContent = `${fmtUSD(studioState.totalUSD)} total · ${fmtTZS(studioState.perTZS)} / person`;
+  const link = deepLink(pkg, studioState);
+  document.getElementById('stLinkText').textContent = 'Share link · ' + pkg.id + ' · ' + studioState.days + ' days';
+  document.getElementById('stWaCompany').href = 'https://wa.me/' + COMPANY.wa + '?text=' + encodeURIComponent(buildCleanCopy(pkg, studioState, true));
+  document.getElementById('stIgCompany').href = COMPANY.ig;
+  document.getElementById('stTiktokCompany').href = COMPANY.tiktok;
+  document.getElementById('stGmailCompany').href = 'https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(COMPANY.email) + '&su=' + encodeURIComponent('First Gen Package: ' + pkg.name) + '&body=' + encodeURIComponent(buildCleanCopy(pkg, studioState, true));
+  drawPoster();
+  studio.classList.add('open');
+  studio.setAttribute('aria-hidden','false');
+}
+function closeStudio(){ studio.classList.remove('open'); studio.setAttribute('aria-hidden','true'); }
+document.getElementById('studioClose').onclick = closeStudio;
+studio.addEventListener('click', e => { if (e.target === studio) closeStudio(); });
+document.getElementById('stCopyCaption').onclick = async () => {
+  const text = buildCleanCopy(studioPkg, studioState, true);
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('stCopyCaption').textContent = 'Copied ✓';
+    setTimeout(()=>document.getElementById('stCopyCaption').textContent='Copy caption', 1500);
+  } catch {
+    prompt('Copy caption:', text);
+  }
+};
+document.querySelectorAll('.fmt-btn').forEach(btn => btn.onclick = () => {
+  studioFmt = btn.dataset.fmt;
+  document.querySelectorAll('.fmt-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  drawPoster();
+});
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawPoster(){
+  if (!studioPkg) return;
+  const pkg = studioPkg, c = studioState;
+  const isStory = studioFmt === 'story';
+  canvas.width = 1080;
+  canvas.height = isStory ? 1920 : 1080;
+  const W = canvas.width, H = canvas.height;
+  const finishDraw = (img) => {
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const scale = Math.max(W / img.width, (isStory ? H*0.72 : H) / img.height);
+      const iw = img.width * scale, ih = img.height * scale;
+      ctx.drawImage(img, (W - iw)/2, isStory ? 0 : (H - ih)/2, iw, ih);
+    }
+    const grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'rgba(4,24,21,.22)');
+    grad.addColorStop(isStory?.44:.48,'rgba(4,24,21,.55)');
+    grad.addColorStop(1,'rgba(4,24,21,.97)');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = '#e9b96e';
+    ctx.font = '700 34px "Space Grotesk", sans-serif';
+    ctx.fillText('FIRST GEN · ZANZIBAR', 64, isStory ? 110 : 78);
+    ctx.fillStyle = '#9cf2e6';
+    ctx.font = '600 26px "Space Grotesk", sans-serif';
+    ctx.fillText('TOURISM MEETS INTELLIGENCE', 64, isStory ? 150 : 112);
+    ctx.fillStyle = 'rgba(5,32,28,.78)';
+    roundRect(ctx, W-300, isStory?82:52, 236, 54, 27); ctx.fill();
+    ctx.strokeStyle = 'rgba(45,212,191,.7)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle = '#a9fff3'; ctx.font = '700 24px "Space Grotesk", sans-serif';
+    ctx.fillText(pkg.badge.toUpperCase(), W-276, isStory?117:87);
+    const baseY = isStory ? H - 500 : H - 370;
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 74px "Fraunces", Georgia, serif';
+    ctx.fillText(pkg.name, 64, baseY);
+    ctx.fillStyle = '#cdeee9';
+    ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(pkg.tagline, 64, baseY + 48);
+    ctx.fillStyle = '#9cf2e6';
+    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(pkg.activities.join(' · '), 64, baseY + 96);
+    const pills = [
+      c.days + ' days',
+      c.guests + ' guest' + (c.guests>1?'s':''),
+      hotelLabel(c.hotel)
+    ];
+    if (c.transfer !== 'none') pills.push(transferLabel(c.transfer));
+    let px = 64, py = baseY + 130;
+    ctx.font = '700 24px "Space Grotesk", sans-serif';
+    pills.forEach(t=>{
+      const w = ctx.measureText(t).width + 36;
+      ctx.fillStyle = 'rgba(255,255,255,.12)';
+      roundRect(ctx, px, py, w, 46, 23); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px+18, py+32);
+      px += w + 12;
+    });
+    ctx.fillStyle = '#2dd4bf';
+    ctx.font = '700 52px "Space Grotesk", sans-serif';
+    ctx.fillText(fmtTZS(c.totalTZS), 64, py + 112);
+    ctx.fillStyle = '#e9b96e';
+    ctx.font = '700 28px "Space Grotesk", sans-serif';
+    ctx.fillText(fmtUSD(c.totalUSD) + ' · ' + fmtTZS(c.perTZS) + ' / person', 64, py + 152);
+    ctx.fillStyle = 'rgba(255,255,255,.78)';
+    ctx.font = '600 24px "Space Grotesk", sans-serif';
+    ctx.fillText('firstgenhub.com · WhatsApp +255 743 303 781', 64, H - 46);
+  };
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => finishDraw(img);
+  img.onerror = () => finishDraw(null);
+  img.src = pkg.img;
+}
+function canvasBlob(){ return new Promise(resolve => canvas.toBlob(b => resolve(b), 'image/png', 0.92)); }
+document.getElementById('stDownload').onclick = () => {
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'firstgen-' + (studioPkg?.id||'package') + '-' + studioFmt + '.png';
+    a.click();
+  }, 'image/png');
+};
+document.getElementById('stShareImage').onclick = async () => {
+  const blob = await canvasBlob();
+  if (!blob) return alert('Poster generation failed');
+  const file = new File([blob], 'firstgen-package.png', { type:'image/png' });
+  const caption = buildCleanCopy(studioPkg, studioState, true);
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try {
+      await navigator.share({ files:[file], title:'First Gen - ' + studioPkg.name, text: caption });
+    } catch(e){}
+  } else {
+    alert('On desktop, download the poster PNG and upload to IG Story / WhatsApp Status / TikTok. On mobile, this button opens the share sheet directly.');
+  }
+};
+function restoreFromUrl(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('pkg');
+  if (!id) return;
+  const idx = PACKAGES.findIndex(p=>p.id===id);
+  if (idx >= 0){
+    const card = track.children[idx];
+    if (card){
+      if (params.get('days')) card.querySelector('[data-opt="days"]').value = params.get('days');
+      if (params.get('guests')) card.querySelector('[data-opt="guests"]').value = params.get('guests');
+      if (params.get('hotel')) card.querySelector('[data-opt="hotel"]').value = params.get('hotel');
+      if (params.get('transfer')) card.querySelector('[data-opt="transfer"]').value = params.get('transfer');
+      card.querySelectorAll('select').forEach(s => s.dispatchEvent(new Event('change')));
+      scrollTo(idx);
+    }
+  }
+}
+buildCards();
+setTimeout(()=>{
+  scrollTo(2);
+  restoreFromUrl();
+  // Auto-open Drone & Adrenaline studio to preview new caption card immediately
+  const droneIdx = PACKAGES.findIndex(p=>p.id==='drone');
+  if (droneIdx >= 0){
+    const card = track.children[droneIdx];
+    openStudio(PACKAGES[droneIdx], { days:3, guests:2, hotel:'4', transfer:'none' });
+  }
+}, 200);
+</script>
+</body>
+</html>

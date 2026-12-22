@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Gen - Option A Modern Share Studio (Editable Custom)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#031618;--panel:#062126;--line:rgba(255,255,255,.14);
+    --teal:#2dd4bf;--gold:#e9b96e;--coral:#f9734b;--ink:#05201c;--muted:#9bc7c2;
+  }
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background:
+      radial-gradient(60% 55% at 82% 10%,rgba(45,212,191,.18),transparent 65%),
+      linear-gradient(160deg,#031618,#05242a 55%,#062d36);
+    color:#fff;min-height:100vh;padding:24px 14px 60px;
+  }
+  .preview-shell{
+    max-width:1120px;margin:0 auto;background:#062126;
+    border:1px solid rgba(45,212,191,.32);border-radius:28px;
+    padding:24px;box-shadow:0 34px 90px -30px #000;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Grotesk',sans-serif;font-size:.64rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  .optA{display:grid;grid-template-columns:310px 1fr;gap:26px;align-items:start}
+  .optA-right{display:flex;flex-direction:column;gap:14px}
+  .poster-frame{background:#031416;border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;place-items:center}
+  #posterCanvas{height:450px;max-width:100%;border-radius:12px;background:#041815}
+  .fmt-row{display:flex;gap:6px;margin-top:10px;justify-content:center}
+  .fmt-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cdeee9;font-size:.66rem;font-weight:700;cursor:pointer;transition:.16s}
+  .fmt-btn.active{background:var(--teal);color:#032226;border-color:transparent}
+  .A-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .A-head h2{font-family:'Fraunces',serif;font-size:1.75rem;line-height:1.04;letter-spacing:-.02em}
+  .A-head p{font-size:.78rem;color:var(--muted);margin-top:3px}
+  .A-price{text-align:right;white-space:nowrap}
+  .A-price b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.25rem;color:var(--teal)}
+  .A-price span{font-size:.66rem;color:var(--muted)}
+  /* MODERN CONTROL SHELL */
+  .A-editor{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px 16px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .A-editor-title{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Space Grotesk',sans-serif;font-size:.58rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;
+  }
+  .A-editor-title small{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:.64rem}
+  .ctrl-row{display:flex;flex-direction:column;gap:5px}
+  .ctrl-label{
+    font-family:'Space Grotesk',sans-serif;font-size:.56rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  }
+  .pill-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .opt-pill{
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);
+    color:#eafffb;
+    padding:7px 13px;border-radius:999px;
+    font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;
+    cursor:pointer;transition:.16s;
+  }
+  .opt-pill:hover{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.12)}
+  .opt-pill.active{
+    background:var(--teal);color:#032226;border-color:transparent;
+    box-shadow:0 6px 16px -6px rgba(45,212,191,.7);
+  }
+  /* Stepper + inline custom inputs */
+  .stepper{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:3px 4px;
+  }
+  .stepper button{
+    width:26px;height:26px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.12);color:#fff;font-weight:800;cursor:pointer;
+  }
+  .stepper input{
+    width:34px;background:transparent;border:0;color:#fff;
+    text-align:center;font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:700;outline:0;
+  }
+  .inline-input{
+    background:rgba(0,0,0,.24);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;
+    padding:7px 12px;
+    color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;
+    outline:0;min-width:130px;
+    transition:.16s;
+  }
+  .inline-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.14)}
+  .inline-input::placeholder{color:#7ca8a2}
+  /* FREE-TEXT "WRITE WHAT YOU WANT" BOX */
+  .wish-box{
+    background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(0,0,0,.22));
+    border:1px solid rgba(45,212,191,.28);
+    border-radius:14px;
+    padding:10px 12px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .wish-box label{
+    font-family:'Space Grotesk',sans-serif;font-size:.58rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .wish-box label span{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:.02em}
+  .wish-box textarea{
+    width:100%;min-height:58px;max-height:130px;resize:vertical;
+    background:rgba(3,20,22,.65);border:1px solid rgba(255,255,255,.14);
+    border-radius:11px;padding:9px 11px;color:#fff;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:.76rem;line-height:1.45;
+    outline:0;
+  }
+  .wish-box textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.12)}
+  /* SHARE BUTTONS */
+  .A-share-block{display:flex;flex-direction:column;gap:8px}
+  .A-primary{
+    width:100%;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;
+    font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.86rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 14px 30px -14px rgba(249,115,75,.85);
+  }
+  .A-secondary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .A-sec-btn{
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:#eafffb;
+    border-radius:12px;padding:10px 8px;font-size:.7rem;font-weight:700;cursor:pointer;
+    text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .A-sec-btn:hover{background:rgba(255,255,255,.14);border-color:var(--teal)}
+  .A-sec-btn.wa{border-color:rgba(37,211,102,.45);color:#9cf5c1}
+  .A-sec-btn.gm{border-color:rgba(234,67,53,.45);color:#ffb8b1}
+  /* CAPTION & LINK */
+  .A-caption{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .A-caption-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .A-caption-top span{font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .A-caption-top button{background:rgba(233,185,110,.18);border:1px solid rgba(233,185,110,.45);color:#f6dfb8;border-radius:999px;padding:4px 10px;font-size:.64rem;font-weight:800;cursor:pointer}
+  .A-caption-text{font-size:.74rem;color:#d7f3ee;line-height:1.5;white-space:pre-line}
+  .A-link-row{display:flex;gap:8px;margin-top:10px}
+  .A-link-row input{flex:1;background:#031416;border:1px solid var(--line);color:#9cf2e6;border-radius:10px;padding:8px 10px;font-size:.68rem;font-family:'Space Grotesk',sans-serif}
+  .A-link-row button{background:#2dd4bf;color:#032226;border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.68rem;cursor:pointer}
+  .note{font-size:.68rem;color:var(--muted);margin-top:4px}
+  @media(max-width:860px){
+    .optA{grid-template-columns:1fr}
+    .A-secondary-row{grid-template-columns:1fr 1fr}
+    #posterCanvas{height:390px}
+  }
+</style>
+</head>
+<body>
+<div class="preview-shell">
+  <div class="optA">
+    <!-- LEFT: POSTER -->
+    <div>
+      <div class="poster-frame"><canvas id="posterCanvas" width="1080" height="1920"></canvas></div>
+      <div class="fmt-row">
+        <button class="fmt-btn active" data-fmt="story" type="button">9:16 Story</button>
+        <button class="fmt-btn" data-fmt="post" type="button">1:1 Post</button>
+      </div>
+      <p class="note" style="text-align:center">Live preview updates as you click pills or type your own wish.</p>
+    </div>
+    <!-- RIGHT: MODERN EDITOR -->
+    <div class="optA-right">
+      <div class="A-head">
+        <div>
+          <span class="eyebrow">Package Share Studio · Modern Option A</span>
+          <h2 id="aTitle">Drone &amp; Adrenaline</h2>
+          <p id="aTagline">Kayak, jet ski and transparent-water drone film.</p>
+        </div>
+        <div class="A-price">
+          <b id="aPrice">TZS 3,104,700</b>
+          <span id="aPer">≈ $1,185 · TZS 1,552,350 / person</span>
+        </div>
+      </div>
+      <!-- MODERN CONTROLS (NO NATIVE SELECT) -->
+      <div class="A-editor">
+        <div class="A-editor-title">
+          <span>Tweak before sharing</span>
+          <small>Tap pills or type custom</small>
+        </div>
+        <!-- Days -->
+        <div class="ctrl-row">
+          <span class="ctrl-label">Days</span>
+          <div class="pill-group" id="daysPills">
+            <button class="opt-pill" type="button" data-days="2">2 days</button>
+            <button class="opt-pill active" type="button" data-days="3">3 days</button>
+            <button class="opt-pill" type="button" data-days="4">4 days</button>
+            <button class="opt-pill" type="button" data-days="7">7 days</button>
+            <input class="inline-input" id="customDays" type="number" min="1" max="30" placeholder="Custom days…" style="width:120px">
+          </div>
+        </div>
+        <!-- Guests + Hotel -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ctrl-row">
+            <span class="ctrl-label">Guests</span>
+            <div class="pill-group">
+              <div class="stepper">
+                <button type="button" id="gMinus">−</button>
+                <input id="gCount" type="number" min="1" max="20" value="2">
+                <button type="button" id="gPlus">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Stay / Accommodation</span>
+            <div class="pill-group" id="hotelPills">
+              <button class="opt-pill" type="button" data-hotel="none">None</button>
+              <button class="opt-pill" type="button" data-hotel="3">3★</button>
+              <button class="opt-pill active" type="button" data-hotel="4">4★</button>
+              <button class="opt-pill" type="button" data-hotel="5">5★</button>
+            </div>
+          </div>
+        </div>
+        <!-- Transfer + Custom hotel note -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ctrl-row">
+            <span class="ctrl-label">Transfer</span>
+            <div class="pill-group" id="transferPills">
+              <button class="opt-pill active" type="button" data-transfer="none">None</button>
+              <button class="opt-pill" type="button" data-transfer="airport">Airport</button>
+              <button class="opt-pill" type="button" data-transfer="private">Private car</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Or type hotel / villa</span>
+            <input class="inline-input" id="customHotel" type="text" placeholder="e.g. boutique villa, my own hotel…">
+          </div>
+        </div>
+        <!-- FREE-TEXT "WRITE WHAT YOU WANT" -->
+        <div class="wish-box">
+          <label for="wishInput">
+            Write what you want
+            <span>e.g. "5 days, 5★ villa, birthday cake, drone film"</span>
+          </label>
+          <textarea id="wishInput" placeholder="Type anything custom you want us to include or change before sharing…"></textarea>
+        </div>
+      </div>
+      <!-- SHARE ACTIONS -->
+      <div class="A-share-block">
+        <button class="A-primary" id="aShareNative" type="button">📲 Share poster to IG Story / WA Status / TikTok</button>
+        <div class="A-secondary-row">
+          <a class="A-sec-btn wa" id="aWa" target="_blank" rel="noopener">💬 WhatsApp First Gen</a>
+          <a class="A-sec-btn gm" id="aGmail" target="_blank" rel="noopener">✉ Gmail</a>
+          <button class="A-sec-btn" id="aDownload" type="button">⬇ Save PNG</button>
+          <button class="A-sec-btn" id="aCopyCap" type="button">📋 Copy caption</button>
+        </div>
+      </div>
+      <!-- CAPTION + DEEP LINK -->
+      <div class="A-caption">
+        <div class="A-caption-top">
+          <span>Group / Social Caption</span>
+          <button id="aCopyShort" type="button">Copy message + link</button>
+        </div>
+        <div class="A-caption-text" id="aCaptionText"></div>
+        <div class="A-link-row">
+          <input id="aDeepLink" readonly>
+          <button id="aCopyLink" type="button">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const SITE_BASE = 'https://edwardpaul00.github.io/firstgen-site/';
+const WA = '255743303781';
+const RATE = 2620;
+const HOTEL = { none:0, '3':90, '4':155, '5':310 };
+const TRANSFER = { none:0, airport:35, private:90 };
+const PKG = {
+  id:'drone', name:'Drone & Adrenaline', badge:'Action',
+  tagline:'Kayak, jet ski and transparent-water drone film.',
+  activities:['Kayak drone shot','Jetski run','Floating sandbank'],
+  base:120,
+  img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
+};
+const fmtTZS = n => 'TZS ' + Math.round(n).toLocaleString('en-US');
+const fmtUSD = n => '≈ $' + Math.round(n).toLocaleString('en-US');
+function hotelLabel(k){
+  if (k === 'none') return 'Stay flexible';
+  if (k === '3') return '3★ Beach hotel';
+  if (k === '4') return '4★ Beachfront';
+  return '5★ Suite / Villa';
+}
+function transferLabel(k){
+  if (k === 'none') return 'Transfer on request';
+  if (k === 'airport') return 'Airport transfer';
+  return 'Private car';
+}
+const state = {
+  days:3, guests:2, hotel:'4', transfer:'none',
+  customDays:'', customHotel:'', wish:'', fmt:'story'
+};
+function calc(){
+  const tour = PKG.base * state.days * state.guests;
+  const h = (HOTEL[state.hotel]||0) * state.days;
+  const t = TRANSFER[state.transfer]||0;
+  const totalUSD = tour + h + t;
+  const perUSD = totalUSD / Math.max(1, state.guests);
+  return { totalUSD, perUSD, totalTZS: totalUSD*RATE, perTZS: perUSD*RATE };
+}
+function deepLink(){
+  const q = new URLSearchParams({
+    pkg: PKG.id,
+    days: state.customDays || state.days,
+    guests: state.guests,
+    hotel: state.customHotel || state.hotel,
+    transfer: state.transfer
+  });
+  if (state.wish.trim()) q.set('wish', state.wish.trim());
+  return SITE_BASE + '?' + q.toString() + '#ready-packages';
+}
+function displayStay(){
+  if (state.customHotel.trim()) return state.customHotel.trim();
+  return hotelLabel(state.hotel);
+}
+function cleanCaption(){
+  const c = calc();
+  const lines = [
+    `${PKG.name} - First Gen Zanzibar`,
+    PKG.tagline,
+    `${state.days} Days · ${state.guests} Guest${state.guests>1?'s':''} · ${displayStay()}`,
+    `From ${fmtTZS(c.totalTZS)} (${fmtUSD(c.totalUSD)})`
+  ];
+  if (state.wish.trim()) lines.push(`Custom wish: ${state.wish.trim()}`);
+  return lines.join('\n');
+}
+function groupMessage(){
+  const c = calc();
+  const extra = state.wish.trim() ? `\n• Custom wish: ${state.wish.trim()}` : '';
+  return `Hello First Gen 👋\n\nI would like to share / discuss this package:\n` +
+    `• Package: ${PKG.name}\n` +
+    `• Activities: ${PKG.activities.join(', ')}\n` +
+    `• Days: ${state.days}\n` +
+    `• Guests: ${state.guests}\n` +
+    `• Stay: ${displayStay()}\n` +
+    `• Transfer: ${transferLabel(state.transfer)}${extra}\n` +
+    `• Estimated total: ${fmtTZS(c.totalTZS)} (${fmtUSD(c.totalUSD)} · ${fmtTZS(c.perTZS)} / person)\n\n` +
+    `Live config: ${deepLink()}`;
+}
+function syncAll(){
+  const c = calc();
+  document.getElementById('aTitle').textContent = PKG.name;
+  document.getElementById('aTagline').textContent = PKG.tagline;
+  document.getElementById('aPrice').textContent = fmtTZS(c.totalTZS);
+  document.getElementById('aPer').textContent = `${fmtUSD(c.totalUSD)} total · ${fmtTZS(c.perTZS)} / person`;
+  document.getElementById('aCaptionText').textContent = cleanCaption();
+  document.getElementById('aDeepLink').value = deepLink();
+  document.getElementById('aWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(groupMessage());
+  document.getElementById('aGmail').href =
+    'https://mail.google.com/mail/?view=cm&to=info@firstgen-website.com&su=' +
+    encodeURIComponent('First Gen Package: ' + PKG.name) +
+    '&body=' + encodeURIComponent(groupMessage());
+  drawPoster();
+}
+/* Days pills + custom input */
+document.querySelectorAll('#daysPills [data-days]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#daysPills [data-days]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.days = parseInt(btn.dataset.days, 10);
+    state.customDays = '';
+    document.getElementById('customDays').value = '';
+    syncAll();
+  };
+});
+document.getElementById('customDays').addEventListener('input', e => {
+  const v = parseInt(e.target.value, 10);
+  if (v > 0){
+    state.customDays = String(v);
+    state.days = Math.min(30, Math.max(1, v));
+    document.querySelectorAll('#daysPills [data-days]').forEach(b => b.classList.remove('active'));
+    syncAll();
+  }
+});
+/* Guests stepper */
+const gCount = document.getElementById('gCount');
+document.getElementById('gMinus').onclick = () => {
+  state.guests = Math.max(1, state.guests - 1);
+  gCount.value = state.guests;
+  syncAll();
+};
+document.getElementById('gPlus').onclick = () => {
+  state.guests = Math.min(20, state.guests + 1);
+  gCount.value = state.guests;
+  syncAll();
+};
+gCount.addEventListener('input', e => {
+  state.guests = Math.min(20, Math.max(1, parseInt(e.target.value,10)||1));
+  syncAll();
+});
+/* Hotel pills + custom text */
+document.querySelectorAll('#hotelPills [data-hotel]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#hotelPills [data-hotel]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.hotel = btn.dataset.hotel;
+    state.customHotel = '';
+    document.getElementById('customHotel').value = '';
+    syncAll();
+  };
+});
+document.getElementById('customHotel').addEventListener('input', e => {
+  state.customHotel = e.target.value;
+  if (state.customHotel.trim()){
+    document.querySelectorAll('#hotelPills [data-hotel]').forEach(b => b.classList.remove('active'));
+  } else {
+    document.querySelector('#hotelPills [data-hotel="'+state.hotel+'"]')?.classList.add('active');
+  }
+  syncAll();
+});
+/* Transfer pills */
+document.querySelectorAll('#transferPills [data-transfer]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#transferPills [data-transfer]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.transfer = btn.dataset.transfer;
+    syncAll();
+  };
+});
+/* Free-text wish box */
+document.getElementById('wishInput').addEventListener('input', e => {
+  state.wish = e.target.value;
+  // Auto-pick numbers if user writes "5 days"
+  const dm = state.wish.match(/(\d+)\s*day/i);
+  if (dm){
+    const d = Math.min(30, Math.max(1, parseInt(dm[1],10)));
+    state.days = d;
+    document.querySelectorAll('#daysPills [data-days]').forEach(b => b.classList.toggle('active', parseInt(b.dataset.days,10)===d));
+    document.getElementById('customDays').value = '';
+  }
+  syncAll();
+});
+/* Format buttons */
+document.querySelectorAll('.fmt-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.fmt = btn.dataset.fmt;
+    document.querySelectorAll('.fmt-btn').forEach(b => b.classList.toggle('active', b===btn));
+    drawPoster();
+  };
+});
+/* Canvas poster */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function drawPoster(){
+  const canvas = document.getElementById('posterCanvas');
+  const ctx = canvas.getContext('2d');
+  const isStory = state.fmt === 'story';
+  canvas.width = 1080;
+  canvas.height = isStory ? 1920 : 1080;
+  const W = canvas.width, H = canvas.height;
+  const c = calc();
+  const finish = (img) => {
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const scale = Math.max(W/img.width, (isStory ? H*0.72 : H)/img.height);
+      const iw = img.width*scale, ih = img.height*scale;
+      ctx.drawImage(img, (W-iw)/2, isStory?0:(H-ih)/2, iw, ih);
+    }
+    const grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'rgba(4,24,21,.2)');
+    grad.addColorStop(isStory?.46:.5,'rgba(4,24,21,.56)');
+    grad.addColorStop(1,'rgba(4,24,21,.97)');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 32px "Space Grotesk",sans-serif';
+    ctx.fillText('FIRST GEN · ZANZIBAR', 60, isStory?104:74);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 24px "Space Grotesk",sans-serif';
+    ctx.fillText('TOURISM MEETS INTELLIGENCE', 60, isStory?142:106);
+    const baseY = isStory ? H - 490 : H - 360;
+    ctx.fillStyle = '#fff'; ctx.font = '700 78px "Fraunces",Georgia,serif';
+    ctx.fillText(PKG.name, 60, baseY);
+    ctx.fillStyle = '#cdeee9'; ctx.font = '500 30px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(PKG.tagline, 60, baseY + 46);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '700 25px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(PKG.activities.join(' · '), 60, baseY + 90);
+    const pills = [`${state.days} Days`, `${state.guests} Guest${state.guests>1?'s':''}`, displayStay()];
+    if (state.transfer !== 'none') pills.push(transferLabel(state.transfer));
+    let px = 60, py = baseY + 122;
+    ctx.font = '700 22px "Space Grotesk",sans-serif';
+    pills.forEach(t=>{
+      const w = ctx.measureText(t).width + 34;
+      ctx.fillStyle = 'rgba(255,255,255,.12)';
+      roundRect(ctx, px, py, w, 44, 22); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px+17, py+30);
+      px += w + 10;
+      if (px > W - 220){ px = 60; py += 54; }
+    });
+    if (state.wish.trim()){
+      ctx.fillStyle = '#e9b96e'; ctx.font = '600 26px "Plus Jakarta Sans",sans-serif';
+      const wishLine = 'Custom: ' + state.wish.trim().slice(0, 72);
+      ctx.fillText(wishLine, 60, py + 86);
+      py += 26;
+    }
+    ctx.fillStyle = '#2dd4bf'; ctx.font = '700 54px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtTZS(c.totalTZS), 60, py + 112);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 28px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtUSD(c.totalUSD) + ' · ' + fmtTZS(c.perTZS) + ' / person', 60, py + 152);
+    ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '600 22px "Space Grotesk",sans-serif';
+    ctx.fillText('firstgenhub.com · WhatsApp +255 743 303 781', 60, H - 42);
+  };
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => finish(img);
+  img.onerror = () => finish(null);
+  img.src = PKG.img;
+}
+/* Copy / download / share */
+async function copyText(txt, btn){
+  try {
+    await navigator.clipboard.writeText(txt);
+    const old = btn.textContent; btn.textContent = 'Copied ✓';
+    setTimeout(()=>btn.textContent = old, 1400);
+  } catch { prompt('Copy:', txt); }
+}
+function downloadPng(){
+  const canvas = document.getElementById('posterCanvas');
+  canvas.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'firstgen-' + PKG.id + '-' + state.fmt + '.png';
+    a.click();
+  }, 'image/png');
+}
+async function nativeShare(){
+  const canvas = document.getElementById('posterCanvas');
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.92));
+  if (!blob) return;
+  const file = new File([blob], 'firstgen-package.png', { type:'image/png' });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], title:PKG.name, text: groupMessage() }); } catch(e){}
+  } else {
+    downloadPng();
+    alert('Desktop: poster PNG downloaded. On phone, this opens the native share sheet.');
+  }
+}
+document.getElementById('aShareNative').onclick = nativeShare;
+document.getElementById('aDownload').onclick = downloadPng;
+document.getElementById('aCopyCap').onclick = e => copyText(cleanCaption() + '\n' + deepLink(), e.target);
+document.getElementById('aCopyLink').onclick = e => copyText(deepLink(), e.target);
+document.getElementById('aCopyShort').onclick = e => copyText(groupMessage(), e.target);
+syncAll();
+</script>
+</body>
+</html>
