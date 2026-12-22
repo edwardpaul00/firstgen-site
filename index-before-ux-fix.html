@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Gen - Tourism Meets Intelligence | Zanzibar Tours & Marine Research</title>
+<meta name="description" content="First Gen Company Limited - ethical Zanzibar tours, 7-night hosted escape, marine research & consultancy, and package studio.">
+<meta property="og:title" content="First Gen - Tourism Meets Intelligence">
+<meta property="og:description" content="Ethical Zanzibar tours, marine research, and custom package studio.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1544552866-d3ed42536cfd?auto=format&fit=crop&w=1200&q=85">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05201c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#05201c;--ink2:#0a352e;--sea:#0f766e;--teal:#2dd4bf;--gold:#e9b96e;--coral:#f9734b;
+    --paper:#fcf9f2;--sand:#f6f0e4;--muted:#556e67;--line:rgba(5,32,28,.12);--max:1280px;--sh:0 24px 60px -28px rgba(5,32,28,.42);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#031618;color:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button,input,select,textarea{font-family:inherit}
+  button{border:0;cursor:pointer;background:none;color:inherit}
+  img{max-width:100%;display:block}
+  .container{width:min(var(--max),100% - 34px);margin-inline:auto}
+  .view{display:none}.view.active{display:block}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+  .display{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  .display em{font-style:italic;font-weight:400;color:var(--gold)}
+  .section{padding:74px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+  .section-head h2{font-family:'Fraunces',serif;font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.03em;line-height:1.04;color:#fff}
+  .section-head p{max-width:620px;color:#9bc7c2;font-size:.86rem}
+  .light-sec{background:var(--paper);color:var(--ink)}
+  .light-sec .section-head h2{color:var(--ink)}
+  .light-sec .section-head p{color:var(--muted)}
+  /* HEADER */
+  .site-header{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(1320px,calc(100% - 22px));z-index:90;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px 8px 15px;border-radius:999px;background:rgba(5,28,26,.88);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 14px 36px -18px rgba(0,0,0,.7);color:#fff}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;letter-spacing:-.02em;flex-shrink:0}
+  .brand img{width:32px;height:32px;border-radius:9px}
+  .brand small{display:block;font-family:'Space Grotesk',sans-serif;font-size:.5rem;letter-spacing:.18em;color:#9fe7dc;margin-top:1px}
+  nav.mainNav{display:flex;align-items:center;gap:1px;overflow-x:auto;scrollbar-width:none}
+  nav.mainNav::-webkit-scrollbar{display:none}
+  .nav-link,.nav-item > button{padding:7px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:#b9d9d3;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+  .nav-link:hover,.nav-item > button:hover,.nav-link.active{background:rgba(255,255,255,.12);color:#fff}
+  .nav-item{position:relative}
+  .dropdown{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:#fff;color:var(--ink);border-radius:16px;padding:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(6px);transition:.16s;z-index:95}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+  .dropdown a{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.75rem;font-weight:700}
+  .dropdown a:hover{background:var(--sand);color:var(--sea)}
+  .dropdown small{display:block;font-size:.62rem;color:var(--muted);font-weight:500}
+  .header-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
+  .curr-switch{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px}
+  .curr-btn{padding:5px 8px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:.64rem;font-weight:800;color:#a9cfc8}
+  .curr-btn.active{background:var(--teal);color:#032226}
+  .btn-admin{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.68rem;font-weight:700;color:#fff}
+  .btn-book{padding:8px 13px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:.72rem;text-decoration:none;white-space:nowrap}
+  /* TRUST STRIP */
+  .trust-strip{background:#021210;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 0;margin-top:58px;position:relative;z-index:10}
+  .trust-inner{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:.7rem;font-weight:700;color:#cdeee9}
+  .trust-badge{display:inline-flex;align-items:center;gap:6px}
+  .trust-badge i{font-style:normal;color:var(--teal)}
+  .trust-badge b{color:#fff}
+  .trust-pledge{color:#e9b96e}
+  /* HERO */
+  .hero{position:relative;min-height:78vh;background:#041a18;overflow:hidden;padding:72px 0 64px}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(95deg,rgba(4,24,21,.96) 0%,rgba(4,24,21,.78) 55%,rgba(4,24,21,.38) 100%)}
+  .hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+  .hero h1{font-family:'Fraunces',serif;font-size:clamp(2.7rem,5.4vw,4.7rem);line-height:.95;letter-spacing:-.04em;margin:12px 0 16px}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lead{color:rgba(255,255,255,.84);font-size:.98rem;max-width:510px;margin-bottom:22px}
+  .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-weight:800;font-size:.8rem;padding:11px 19px;text-decoration:none;cursor:pointer;transition:.18s}
+  .btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 26px -12px rgba(249,115,75,.85)}
+  .btn-teal{background:var(--teal);color:#032226}
+  .btn-cream{background:var(--sand);color:var(--ink)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.06)}
+  .btn-outline{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .hero-card{background:rgba(252,249,242,.96);color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 30px 80px -24px rgba(0,0,0,.75)}
+  .hero-card-img{height:160px;border-radius:16px;background-size:cover;background-position:center;margin-bottom:12px}
+  .hero-card h3{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:4px}
+  .hero-card p{font-size:.78rem;color:var(--muted);margin-bottom:12px}
+  /* DUAL DIVISIONS */
+  .dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .dual-card{border-radius:26px;padding:26px;color:#fff;min-height:280px;display:flex;flex-direction:column}
+  .dual-card.tourism{background:linear-gradient(150deg,#0b3a32,#0f766e 64%,#2dd4bf 140%)}
+  .dual-card.research{background:linear-gradient(150deg,#05201c,#0c333d 58%,#155e75 130%)}
+  .dual-card h3{font-family:'Fraunces',serif;font-size:1.7rem;line-height:1.05;margin:6px 0 8px}
+  .dual-card p{font-size:.84rem;color:rgba(255,255,255,.82);flex:1;margin-bottom:14px}
+  /* READY PACKAGES 3D GLASS CAROUSEL */
+  .ready-section{position:relative;padding:64px 0 78px;background:radial-gradient(60% 55% at 82% 12%,rgba(45,212,191,.2),transparent 65%),radial-gradient(48% 50% at 12% 88%,rgba(233,185,110,.18),transparent 68%),linear-gradient(160deg,#031618 0%,#05242a 48%,#062d36 100%)}
+  .ready-head{width:min(var(--max),100% - 34px);margin:0 auto 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .ready-head h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.02;margin-top:6px;color:#fff}
+  .ready-head h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .ready-head p{max-width:430px;font-size:.84rem;color:#a8d0ca}
+  .head-nav{display:flex;gap:8px}
+  .nav-arrow{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:1.1rem;display:grid;place-items:center}
+  .nav-arrow:hover{background:var(--teal);color:#032226}
+  .carousel-stage{position:relative;width:100%;perspective:1400px}
+  .carousel-track{display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:22px max(20px,calc((100vw - 350px)/2)) 26px;scrollbar-width:none}
+  .carousel-track::-webkit-scrollbar{display:none}
+  .pkg-card{position:relative;flex:0 0 345px;height:550px;border-radius:28px;overflow:hidden;scroll-snap-align:center;background:#06262b;border:1px solid rgba(255,255,255,.18);box-shadow:0 28px 70px -28px rgba(0,0,0,.85);transition:transform .25s,box-shadow .25s,border-color .25s}
+  .pkg-card.active{border-color:rgba(45,212,191,.85);box-shadow:0 36px 90px -28px rgba(0,0,0,.95),0 0 0 1px rgba(45,212,191,.45),0 0 42px rgba(45,212,191,.22)}
+  .pkg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform .5s}
+  .pkg-card.active .pkg-bg{transform:scale(1.1)}
+  .pkg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,18,20,.15) 0%,rgba(3,18,20,.28) 32%,rgba(3,18,20,.86) 68%,rgba(3,18,20,.98) 100%)}
+  .pkg-top{position:relative;z-index:3;display:flex;justify-content:space-between;padding:14px 14px 0;gap:8px;align-items:center}
+  .pkg-badge{background:rgba(5,32,28,.7);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);color:#eafffb;font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .shortlist-btn{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.62rem;font-weight:700;padding:4px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  .shortlist-btn.active{background:var(--teal);color:#032226;border-color:transparent}
+  .pkg-content{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px}
+  .pkg-title{font-family:'Fraunces',serif;font-size:1.38rem;line-height:1.06;margin-bottom:3px}
+  .pkg-sub{font-size:.72rem;color:#d2efea;margin-bottom:7px}
+  .pkg-acts{font-size:.66rem;color:#9cf2e6;font-weight:600;margin-bottom:8px}
+  .glass-tray{background:rgba(5,26,28,.68);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);border-radius:15px;padding:9px;margin-bottom:8px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opt-cell label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:#8fc5be;font-weight:700;margin-bottom:2px}
+  .opt-cell select{width:100%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:5px;font-size:.68rem;font-weight:700}
+  .opt-cell select option{color:#05201c;background:#fff}
+  .price-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+  .price-main{font-family:'Space Grotesk',sans-serif;font-size:1.06rem;font-weight:700;color:#2dd4bf}
+  .price-sub{display:block;font-size:.6rem;color:#9bc7c2;font-weight:600}
+  .price-pp{font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:700;color:#e9b96e;background:rgba(233,185,110,.14);border:1px solid rgba(233,185,110,.34);padding:4px 7px;border-radius:999px}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .btn-customize,.btn-share,.btn-send{border-radius:999px;padding:8px 6px;font-weight:800;font-size:.66rem;cursor:pointer}
+  .btn-customize{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .btn-share{background:rgba(45,212,191,.2);color:#a9fff3;border:1px solid rgba(45,212,191,.5)}
+  .btn-send{background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;border:0}
+  .dots{display:flex;justify-content:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.24);border:0;cursor:pointer}
+  .dot.active{width:22px;border-radius:999px;background:var(--teal)}
+  /* COMPARE TRAY */
+  .compare-tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(120px);z-index:120;background:#05201c;color:#fff;border:1px solid rgba(45,212,191,.55);border-radius:999px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px -16px #000;transition:.25s;max-width:calc(100% - 24px);flex-wrap:wrap}
+  .compare-tray.show{transform:translateX(-50%) translateY(0)}
+  .compare-tray b{font-family:'Space Grotesk',sans-serif;font-size:.78rem;color:var(--teal)}
+  .tray-btn{padding:7px 13px;border-radius:999px;font-weight:800;font-size:.72rem;cursor:pointer}
+  .tray-btn.open{background:var(--teal);color:#032226}
+  .tray-btn.wa{background:#25D366;color:#04241a}
+  .tray-btn.clear{background:rgba(255,255,255,.12);color:#fff}
+  /* SHARE STUDIO MODAL */
+  .studio-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,16,18,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:14px}
+  .studio-modal.open{display:flex}
+  .studio-box{width:min(1040px,100%);max-height:92vh;overflow:auto;background:#062126;color:#fff;border:1px solid rgba(45,212,191,.34);border-radius:26px;padding:20px;display:grid;grid-template-columns:310px 1fr;gap:22px;box-shadow:0 34px 90px -24px #000;position:relative}
+  .studio-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:.9rem}
+  .canvas-frame{background:#031416;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:8px;display:grid;place-items:center}
+  #posterCanvas{height:450px;max-width:100%;border-radius:12px;background:#041815}
+  .fmt-row{display:flex;gap:6px;margin-top:8px;justify-content:center}
+  .fmt-btn{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cdeee9;font-size:.66rem;font-weight:700;cursor:pointer}
+  .fmt-btn.active{background:var(--teal);color:#032226;border-color:transparent}
+  .optA-right{display:flex;flex-direction:column;gap:12px}
+  .A-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .A-head h2{font-family:'Fraunces',serif;font-size:1.7rem;line-height:1.04}
+  .A-head p{font-size:.78rem;color:#9bc7c2;margin-top:3px}
+  .A-price{text-align:right;white-space:nowrap}
+  .A-price b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;color:var(--teal)}
+  .A-price span{font-size:.66rem;color:#9bc7c2}
+  .A-editor{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .A-editor-title{display:flex;justify-content:space-between;font-family:'Space Grotesk',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .ctrl-label{font-family:'Space Grotesk',sans-serif;font-size:.54rem;letter-spacing:.09em;text-transform:uppercase;color:#9bc7c2;font-weight:700;display:block;margin-bottom:4px}
+  .pill-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .opt-pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eafffb;padding:6px 12px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:700;cursor:pointer}
+  .opt-pill.active{background:var(--teal);color:#032226;border-color:transparent}
+  .stepper{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 4px}
+  .stepper button{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-weight:800}
+  .stepper input{width:32px;background:transparent;border:0;color:#fff;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:.74rem;font-weight:700;outline:0}
+  .inline-input{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;color:#fff;font-size:.7rem;outline:0}
+  .wish-box{background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(0,0,0,.22));border:1px solid rgba(45,212,191,.28);border-radius:14px;padding:9px 11px}
+  .wish-box label{font-family:'Space Grotesk',sans-serif;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
+  .wish-box textarea{width:100%;min-height:52px;background:rgba(3,20,22,.65);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;color:#fff;font-size:.74rem;outline:0;resize:vertical}
+  .A-primary{width:100%;padding:13px 18px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:8px}
+  .A-secondary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .A-sec-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#eafffb;border-radius:12px;padding:9px 7px;font-size:.68rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px}
+  .A-caption{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px}
+  .A-caption-text{font-size:.72rem;color:#d7f3ee;line-height:1.45;white-space:pre-line}
+  .A-link-row{display:flex;gap:7px;margin-top:8px}
+  .A-link-row input{flex:1;background:#031416;border:1px solid rgba(255,255,255,.14);color:#9cf2e6;border-radius:10px;padding:7px 9px;font-size:.66rem}
+  .A-link-row button{background:#2dd4bf;color:#032226;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.66rem;cursor:pointer}
+  /* COMPARE MODAL */
+  .compare-modal{position:fixed;inset:0;z-index:9998;background:rgba(3,16,18,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+  .compare-modal.open{display:flex}
+  .compare-box{width:min(980px,100%);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border-radius:24px;padding:22px;position:relative}
+  .compare-table{width:100%;border-collapse:collapse;font-size:.78rem;margin:14px 0}
+  .compare-table th,.compare-table td{border:1px solid rgba(5,32,28,.12);padding:10px;text-align:left;vertical-align:top}
+  .compare-table th{background:#05201c;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.68rem;text-transform:uppercase}
+  /* LIGHT SECTIONS (BUILDER, RESEARCH, ADMIN, CONTACT) */
+  .page-wrap-light{background:var(--paper);color:var(--ink);padding:70px 0 84px}
+  .builder-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}
+  .builder-card,.est-card,.admin-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 50px -26px rgba(5,32,28,.35)}
+  .b-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .b-group label{display:block;font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .b-group select,.b-group input,.est-card input,.est-card select{width:100%;border:1px solid var(--line);background:#fbf8f2;border-radius:10px;padding:9px 11px;font-size:.8rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .b-chip{border:1px solid var(--line);background:#fbf8f2;color:var(--muted);font-size:.68rem;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .b-chip.active{background:#05201c;color:#fff;border-color:#05201c}
+  /* RESEARCH ESTIMATOR */
+  .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+  .r-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+  .r-card h4{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:4px}
+  .r-card p{font-size:.75rem;color:var(--muted)}
+  .est-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+  .est-result{background:#05201c;color:#fff;border-radius:20px;padding:18px}
+  .est-result b{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;color:var(--teal);display:block;margin:4px 0}
+  /* ADMIN */
+  .admin-table{width:100%;border-collapse:collapse;font-size:.76rem}
+  .admin-table th,.admin-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+  .admin-table th{background:#05201c;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.64rem;text-transform:uppercase}
+  .status-pill{padding:3px 8px;border-radius:999px;background:#e9f8f4;color:#0f766e;font-weight:800;font-size:.64rem}
+  /* MODALS + FLOATING */
+  .modal{position:fixed;inset:0;z-index:9997;background:rgba(3,16,18,.74);display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-card{background:#fff;color:var(--ink);width:min(520px,100%);border-radius:22px;padding:22px;position:relative}
+  .board-float{position:fixed;left:14px;bottom:16px;z-index:9990;display:inline-flex;align-items:center;gap:7px;background:#05201c;color:#fff;border:1px solid rgba(45,212,191,.45);padding:10px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;box-shadow:0 14px 30px -12px #000}
+  .ai-float{position:fixed;right:14px;bottom:76px;z-index:9990;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;border:2px solid #fff;padding:10px 15px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:.74rem;font-weight:800;box-shadow:0 14px 30px -10px rgba(249,115,75,.9)}
+  .wa-float{position:fixed;right:14px;bottom:18px;z-index:9990;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:10px 15px;border-radius:999px;font-size:.76rem;font-weight:800;text-decoration:none;box-shadow:0 14px 30px -10px rgba(37,211,102,.8)}
+  .ai-drawer{position:fixed;inset:0;z-index:9995;background:rgba(4,18,16,.65);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;opacity:0;visibility:hidden;transition:.2s}
+  .ai-drawer.open{opacity:1;visibility:visible}
+  .ai-panel{width:min(430px,100%);height:min(680px,90vh);background:#fff;color:var(--ink);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 90px -24px #000}
+  .ai-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#05201c;color:#fff}
+  .ai-messages{flex:1;overflow-y:auto;padding:12px;background:#fcf9f2;display:flex;flex-direction:column;gap:9px}
+  .ai-msg{max-width:90%;padding:9px 12px;border-radius:15px;font-size:.78rem;line-height:1.45;white-space:pre-line}
+  .ai-msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+  .ai-msg.user{background:#05201c;color:#fff;align-self:flex-end}
+  .ai-chips{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:#fff;border-top:1px solid var(--line)}
+  .ai-chip{white-space:nowrap;background:#f6f0e4;border:1px solid var(--line);color:var(--sea);font-size:.66rem;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .ai-form{display:flex;gap:6px;padding:9px 10px;background:#fff;border-top:1px solid var(--line)}
+  .ai-form input{flex:1;border:1px solid var(--line);background:#fbf8f2;border-radius:999px;padding:9px 13px;font-size:.78rem;outline:0}
+  .ai-form button{background:#f9734b;color:#fff;border-radius:999px;padding:0 15px;font-weight:800;font-size:.76rem}
+  footer{background:#021210;color:#9bc7c2;padding:36px 0 96px;border-top:1px solid rgba(255,255,255,.1)}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer h4{color:#fff;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  footer a{display:block;color:#9bc7c2;text-decoration:none;font-size:.76rem;margin-bottom:5px}
+  @media(max-width:1020px){
+    nav.mainNav{display:none}
+    .hero-grid,.dual-grid,.builder-wrap,.est-grid,.studio-box,.footer-grid,.research-grid{grid-template-columns:1fr}
+    #posterCanvas{height:390px}
+    .A-secondary-row{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .pkg-card{flex:0 0 84vw;height:530px}
+    .carousel-track{padding:18px 8vw 24px}
+    .ai-drawer{padding:0;align-items:flex-end}
+    .ai-panel{width:100%;height:88vh;border-radius:22px 22px 0 0}
+    .ai-float{bottom:124px}
+    .board-float{bottom:68px}
+  }
+</style>
+</head>
+<body data-view="home">
+<header class="site-header">
+  <a class="brand" href="#home" data-view="home">
+    <img src="assets/brand/logo-mark.svg" alt="First Gen" onerror="this.style.display='none'">
+    <span>FIRST GEN<small>TOURISM MEETS INTELLIGENCE</small></span>
+  </a>
+  <nav class="mainNav" aria-label="Main navigation">
+    <a class="nav-link active" href="#home" data-view="home">Home</a>
+    <div class="nav-item"><button data-view="tourism">Tourism ▾</button>
+      <div class="dropdown">
+        <a href="#tourism" data-view="tourism" data-tab="tours">Tours &amp; Experiences</a>
+        <a href="#tourism" data-view="tourism" data-tab="hotels">Hotels &amp; Accommodation</a>
+        <a href="#tourism" data-view="tourism" data-tab="packages">7-Night Escape</a>
+        <a href="#tourism" data-view="tourism" data-tab="fleet">Fleet &amp; Transfers</a>
+        <a href="#tourism" data-view="tourism" data-tab="builder">Custom Travel Builder</a>
+      </div>
+    </div>
+    <div class="nav-item"><button data-view="research">Research ▾</button>
+      <div class="dropdown">
+        <a href="#research" data-view="research" data-tab="services">Marine Research &amp; Consultancy</a>
+        <a href="#research" data-view="research" data-tab="estimator">Scope &amp; Budget Estimator</a>
+        <a href="#research" data-view="research" data-tab="capability">Capability Statement (PDF)</a>
+        <a href="#research" data-view="research" data-tab="quote">Request a Quotation</a>
+      </div>
+    </div>
+    <a class="nav-link" href="#projects" data-view="projects">Projects</a>
+    <a class="nav-link" href="#about" data-view="about">About Us</a>
+    <a class="nav-link" href="#contact" data-view="contact">Contact</a>
+    <a class="nav-link" href="#journey" data-view="journey">3D Map <small style="color:var(--gold);font-size:.55rem">Soon</small></a>
+    <a class="nav-link" href="#ai" data-ai-open="1" style="background:linear-gradient(135deg,#f9734b,#e9b96e);color:#1a0902;margin-left:3px">✨ AI Concierge</a>
+  </nav>
+  <div class="header-tools">
+    <div class="curr-switch" id="currSwitch">
+      <button class="curr-btn active" data-curr="TZS" type="button">TZS</button>
+      <button class="curr-btn" data-curr="USD" type="button">USD</button>
+      <button class="curr-btn" data-curr="EUR" type="button">EUR</button>
+    </div>
+    <button class="btn-admin" data-view="admin">Platform</button>
+    <a class="btn-book" href="#contact" data-view="contact">Book Now →</a>
+  </div>
+</header>
+<!-- TRUST STRIP (Real extracted company facts + conservation pledge) -->
+<div class="trust-strip">
+  <div class="container trust-inner">
+    <span class="trust-badge"><i>✓</i> <b>twithstanding</b></span>
+    <span class="trust-badge"><i>✓</i> <b>TIN 148-392-771</b></span>
+    <span class="trust-badge"><i>✓</i> <b>authorise</b></span>
+    <span class="trust-badge"><i>✓</i> UDSM Institute of Marine Sciences (IMS) Linked</span>
+    <span class="trust-badge trust-pledge"><i>🐬</i> Dolphin code · No coral touching · Plastic-free boat days</span>
+    <span class="trust-badge"><i>★</i> 4.9/5 · 2,400+ guests &amp; researchers</span>
+  </div>
+</div>
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">FIRST GEN COMPANY LIMITED · ZANZIBAR</span>
+          <h1>Tourism Meets<br><em>Intelligence.</em></h1>
+          <p class="lead">Connecting meaningful travel experiences with professional marine research and innovative solutions across Zanzibar and Mainland Tanzania.</p>
+          <div class="hero-actions">
+            <button class="btn btn-coral" data-view="tourism">Explore Tourism ↗</button>
+            <button class="btn btn-teal" data-view="research">Explore Research</button>
+            <button class="btn btn-ghost" data-view="journey">3D Map (Coming Soon)</button>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.74rem;color:rgba(255,255,255,.82)">
+            <div><b style="display:block;font-family:'Space Grotesk';font-size:.95rem">2019</b>IMS UDSM first cohort</div>
+            <div><b style="display:block;font-family:'Space Grotesk';font-size:.95rem">4 Scientists</b>MSc Marine Biologists</div>
+            <div><b style="display:block;font-family:'Space Grotesk';font-size:.95rem">2 Equal Arms</b>Tourism + Research</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-img" id="heroCardImg"></div>
+          <h3>7-Night Zanzibar Escape</h3>
+          <p>Seven nights, two people, one island - hosted honeymoon with drone film, shuttle times and three hotel tiers.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="price-val" data-tzs="5000000" style="font-family:'Space Grotesk';font-weight:800;color:var(--sea)">TZS 5,000,000</span>
+            <button class="btn btn-coral" style="padding:8px 13px;font-size:.72rem" data-view="tourism" data-tab="packages">Open →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- REAL CLIENT/BOARD FEEDBACK QUOTE -->
+    <div style="background:#041d1a;border-block:1px solid rgba(255,255,255,.1);padding:14px 0">
+      <div class="container" style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:#cdeee9">
+        <span><b style="color:var(--gold);font-family:'Caveat',cursive;font-size:1.15rem">"The drone film, the spice jar, and the hosted week felt like Zanzibar from the inside - not a tour bus."</b> - Client review (with permission)</span>
+        <span style="font-family:'Space Grotesk';font-size:.68rem;color:var(--teal)">Verified: BRELA · ZCT · UDSM-IMS</span>
+      </div>
+    </div>
+    <!-- DUAL DIVISIONS -->
+    <section class="section" style="background:#041a18">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Two equal divisions</span><h2>One corporate website. Two entry points.</h2></div>
+          <p>Tourism &amp; Experiences and Research &amp; Consultancy carry equal weight, separate journeys, and one shared customer platform.</p>
+        </div>
+        <div class="dual-grid">
+          <article class="dual-card tourism">
+            <span class="eyebrow" style="color:var(--gold)">DIVISION 01 · TOURISM &amp; EXPERIENCES</span>
+            <h3>Days that feel like Zanzibar. Hosted properly.</h3>
+            <p>Ethical tours, marine adventures, cultural walks, hotels, fleet &amp; transfers, and tailored packages.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-cream" data-view="tourism">Explore Tourism ↗</button>
+              <button class="btn btn-ghost" data-view="tourism" data-tab="builder">Custom Builder</button>
+            </div>
+          </article>
+          <article class="dual-card research">
+            <span class="eyebrow" style="color:var(--teal)">DIVISION 02 · RESEARCH &amp; CONSULTANCY</span>
+            <h3>Marine science, data &amp; field capability.</h3>
+            <p>Coral reef &amp; seagrass surveys, dolphin monitoring, fisheries catch &amp; effort, GIS &amp; remote sensing, EIA and student training.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-teal" data-view="research">Explore Research ↗</button>
+              <button class="btn btn-ghost" data-view="research" data-tab="estimator">Scope Estimator</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- READY-MADE PACKAGES 3D GLASS CAROUSEL -->
+    <section class="ready-section" id="ready-packages">
+      <div class="ready-head">
+        <div>
+          <span class="eyebrow">Ready-made Zanzibar packages</span>
+          <h2>Curated starting points.<br><em>Adjust hotel &amp; transfer live.</em></h2>
+        </div>
+        <p>Scroll the glass deck. Tick "Compare" on packages to shortlist for group discussion, or tap Share / Book.</p>
+        <div class="head-nav">
+          <button class="nav-arrow" id="prevPkg" type="button">‹</button>
+          <button class="nav-arrow" id="nextPkg" type="button">›</button>
+        </div>
+      </div>
+      <div class="carousel-stage">
+        <div class="carousel-track" id="pkgTrack"></div>
+        <div class="dots" id="pkgDots"></div>
+      </div>
+    </section>
+    <!-- CUSTOM PACKAGE BUILDER BELOW PACKAGES -->
+    <section class="page-wrap-light" id="custom-builder">
+      <div class="container builder-wrap">
+        <div>
+          <span class="eyebrow" style="color:var(--coral)">Custom Package Builder</span>
+          <h2 class="display" style="font-size:clamp(1.8rem,3vw,2.5rem);margin:8px 0 12px">Prefer to build from scratch?<br><em style="color:var(--sea)">Design your own week.</em></h2>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:16px">Choose days, hotel tier, transfer, and activities. We assemble a First Gen quote and attach it to your shared request record.</p>
+          <div id="prefillBanner" style="display:none;background:#fff;border:1px dashed var(--sea);border-radius:14px;padding:10px 12px;font-size:.76rem;margin-bottom:12px"></div>
+        </div>
+        <div class="builder-card">
+          <div class="b-row">
+            <div class="b-group"><label>Days</label><select id="cDays"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="7">7 days</option></select></div>
+            <div class="b-group"><label>Travelers</label><select id="cGuests"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="6">6</option></select></div>
+          </div>
+          <div class="b-row">
+            <div class="b-group"><label>Accommodation (optional)</label><select id="cHotel"><option value="none">None</option><option value="3">3★ Beach hotel</option><option value="4" selected>4★ Beachfront sea view</option><option value="5">5★ Suite / Villa</option></select></div>
+            <div class="b-group"><label>Transfer (optional)</label><select id="cTransfer"><option value="none">None</option><option value="airport" selected>Airport pickup &amp; drop</option><option value="private">Private car</option></select></div>
+          </div>
+          <div class="b-group" style="margin-bottom:12px"><label>Pick activities</label><div class="chips" id="cActivityChips"></div></div>
+          <div style="background:#f6f0e4;border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div><span style="font-family:'Space Grotesk';font-size:.56rem;text-transform:uppercase;color:var(--muted)">Estimated total</span><b id="cTotal" style="display:block;font-family:'Space Grotesk';font-size:1.15rem;color:var(--sea)">TZS 0</b></div>
+            <span id="cPer" style="font-size:.72rem;font-weight:700;color:var(--muted)"></span>
+          </div>
+          <button class="btn btn-coral" style="width:100%" id="cSendBtn" type="button">Send Custom Package / Share →</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- TOURISM / RESEARCH / PROJECTS / ABOUT / CONTACT / ADMIN / JOURNEY -->
+  <section id="view-tourism" class="view">
+    <div class="page-wrap-light">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--sea)">DIVISION 01 · TOURISM &amp; EXPERIENCES</span>
+        <h1 class="display" style="font-size:2.2rem;margin:6px 0 14px;color:var(--ink)">Tours, Hotels, Fleet &amp; Packages</h1>
+        <div class="research-grid" id="toursListGrid"></div>
+        <h2 class="display" style="font-size:1.6rem;margin:24px 0 12px;color:var(--ink)">Hotel Tiers (7-Night Escape)</h2>
+        <div class="research-grid">
+          <div class="r-card"><h4>3★ Clean Beach Hotel</h4><p>TZS 5,000,000 / 7 nights (~USD 1,900). Breakfast + pool.</p></div>
+          <div class="r-card"><h4>4★ Beachfront Sea View</h4><p>TZS 6,500,000 / 7 nights (~USD 2,500). Half board + sea view.</p></div>
+          <div class="r-card"><h4>5★ Suite / Private Villa</h4><p>TZS 9,700,000 / 7 nights (~USD 3,700). Private deck + hosted dining.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="view-research" class="view">
+    <div class="page-wrap-light">
+      <div class="container">
+        <span class="eyebrow" style="color:var(--sea)">DIVISION 02 · RESEARCH &amp; CONSULTANCY</span>
+        <h1 class="display" style="font-size:2.2rem;margin:6px 0 14px;color:var(--ink)">Marine Research &amp; Scope Estimator</h1>
+        <div class="research-grid">
+          <div class="r-card"><h4>Coral reef &amp; seagrass surveys</h4><p>Line-intercept, quadrats, photo-quadrat analysis, reef health.</p></div>
+          <div class="r-card"><h4>Dolphin monitoring</h4><p>Menai Bay / Kizimkazi photo-ID, behaviour &amp; code of conduct.</p></div>
+          <div class="r-card"><h4>GIS &amp; Remote Sensing</h4><p>Drone &amp; satellite habitat mapping, bathymetry, spatial analysis.</p></div>
+          <div class="r-card"><h4>Fisheries &amp; Aquaculture</h4><p>Catch &amp; effort surveys, gear profiling, community consultation.</p></div>
+          <div class="r-card"><h4>Environmental Monitoring &amp; EIA</h4><p>Water quality, turbidity, baseline &amp; EIA support.</p></div>
+          <div class="r-card"><h4>Training &amp; Capacity Building</h4><p>UDSM-IMS student field courses, survey protocol workshops.</p></div>
+        </div>
+        <!-- RESEARCH SCOPE ESTIMATOR -->
+        <div class="est-grid" id="research-estimator">
+          <div class="est-card">
+            <h3 style="font-family:'Fraunces';font-size:1.3rem;margin-bottom:4px">Research Scope &amp; Budget Estimator</h3>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:12px">Adjust field effort and deliverables for an indicative USD / TZS quotation.</p>
+            <div class="b-row">
+              <div class="b-group"><label>Field days</label><input id="estDays" type="number" min="1" max="60" value="7"></div>
+              <div class="b-group"><label>Scientists / team</label><input id="estSci" type="number" min="1" max="12" value="2"></div>
+            </div>
+            <div class="b-row">
+              <div class="b-group"><label>Boat days</label><input id="estBoat" type="number" min="0" max="40" value="5"></div>
+              <div class="b-group"><label>Lab / water samples</label><input id="estLab" type="number" min="0" max="100" value="12"></div>
+            </div>
+            <div class="chips" id="estDeliverables">
+              <button class="b-chip active" type="button" data-del="gis" data-usd="450">GIS Maps +$450</button>
+              <button class="b-chip active" type="button" data-del="report" data-usd="600">Full Report +$600</button>
+              <button class="b-chip" type="button" data-del="eia" data-usd="1200">EIA Support +$1,200</button>
+              <button class="b-chip" type="button" data-del="training" data-usd="350">Student Training +$350</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-coral" id="estSendWa" type="button">Request Quotation on WhatsApp →</button>
+              <button class="btn btn-outline" id="estCapPdf" type="button">Download Capability Statement (A3/PDF) ⬇</button>
+            </div>
+          </div>
+          <div class="est-result">
+            <span class="eyebrow" style="color:var(--teal)">Indicative budget</span>
+            <b id="estUsdOut">≈ USD 3,690</b>
+            <span id="estTzsOut" style="font-family:'Space Grotesk';font-size:1.05rem;color:var(--gold)">TZS 9,667,800</span>
+            <p style="font-size:.72rem;color:rgba(255,255,255,.75);margin-top:10px;line-height:1.5">Rate basis: lead scientist $180/day, boat $250/day, lab $35/sample, deliverables per selected items. Final quote follows scope confirmation with UDSM-IMS / MeerWissen standards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="view-projects" class="view">
+    <div class="page-wrap-light"><div class="container">
+      <span class="eyebrow" style="color:var(--sea)">Projects</span>
+      <h1 class="display" style="font-size:2rem;margin:6px 0 12px;color:var(--ink)">Coastal &amp; Marine Portfolio</h1>
+      <div class="research-grid">
+        <div class="r-card"><h4>Menai Bay Dolphin Monitoring</h4><p>Menai Bay / Kizimkazi photo-ID and vessel compliance baseline.</p></div>
+        <div class="r-card"><h4>Mnemba Reef Carrying Capacity</h4><p>Benthic cover and visitor-use assessment for low-impact operations.</p></div>
+        <div class="r-card"><h4>Stone Town Marine Heritage Walks</h4><p>Community guide training and ethical coastal storytelling.</p></div>
+      </div>
+    </div></div>
+  </section>
+  <section id="view-about" class="view">
+    <div class="page-wrap-light"><div class="container">
+      <span class="eyebrow" style="color:var(--sea)">About First Gen</span>
+      <h1 class="display" style="font-size:2rem;margin:6px 0 12px;color:var(--ink)">Born from a Shared Vision.<br><em style="color:var(--sea)">Driven by Marine Science.</em></h1>
+      <p style="font-size:.9rem;color:var(--muted);max-width:720px;margin-bottom:16px">Founded by four friends from the first undergraduate cohort of the Bachelor of Marine Sciences at the Institute of Marine Sciences (IMS), University of Dar es Salaam - Mustara Mohammed Millanzi, Ibrahim Emilo Mgata, Edward K. Paul, and Abdulkarim Hassan Hamisi.</p>
+    </div></div>
+  </section>
+  <section id="view-contact" class="view">
+    <div class="page-wrap-light"><div class="container">
+      <span class="eyebrow" style="color:var(--sea)">Contact</span>
+      <h1 class="display" style="font-size:2rem;margin:6px 0 12px;color:var(--ink)">Start the conversation.</h1>
+      <div class="builder-card" style="max-width:560px">
+        <div class="b-row">
+          <div class="b-group"><label>Full Name *</label><input id="ctName" placeholder="Your name"></div>
+          <div class="b-group"><label>Phone / WhatsApp *</label><input id="ctPhone" placeholder="+255…"></div>
+        </div>
+        <div class="b-group" style="margin-bottom:10px"><label>Enquiry Route</label><select id="ctDiv"><option value="tourism">Tourism &amp; Experiences</option><option value="research">Research &amp; Consultancy</option></select></div>
+        <div class="b-group" style="margin-bottom:12px"><label>Message</label><textarea id="ctMsg" style="width:100%;min-height:84px;border:1px solid var(--line);background:#fbf8f2;border-radius:11px;padding:10px"></textarea></div>
+        <button class="btn btn-coral" style="width:100%" id="ctSendBtn" type="button">Send Enquiry →</button>
+      </div>
+    </div></div>
+  </section>
+  <!-- PLATFORM / ADMIN (PASSCODE + CSV EXPORT) -->
+  <section id="view-admin" class="view">
+    <div class="page-wrap-light"><div class="container">
+      <span class="eyebrow" style="color:var(--sea)">Shared Platform &amp; Administration</span>
+      <h1 class="display" style="font-size:2rem;margin:6px 0 10px;color:var(--ink)">Customer &amp; Request Management</h1>
+      <div id="adminLock" class="admin-card" style="max-width:440px">
+        <h3 style="font-family:'Fraunces';font-size:1.25rem;margin-bottom:6px">Enter Team Passcode</h3>
+        <p style="font-size:.78rem;color:var(--muted);margin-bottom:10px">Default demo passcode: <code>FG2026</code> (changeable in app.js / localStorage).</p>
+        <div style="display:flex;gap:8px">
+          <input id="adminPassInput" type="password" placeholder="Passcode" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px">
+          <button class="btn btn-coral" id="adminUnlockBtn" type="button">Unlock</button>
+        </div>
+      </div>
+      <div id="adminPanel" style="display:none">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn btn-outline" id="adminExportCsv" type="button">⬇ Export Requests CSV</button>
+          <button class="btn btn-outline" id="adminReset" type="button">Reset demo data</button>
+        </div>
+        <div class="admin-card" style="overflow:auto">
+          <table class="admin-table">
+            <thead><tr><th>Ref</th><th>Division</th><th>Guest / Org</th><th>Service</th><th>Estimate</th><th>Status</th><th>Contact</th></tr></thead>
+            <tbody id="adminBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <!-- 3D MAP - CLEAN COMING SOON + UNGUJA PICTURE -->
+  <section id="view-journey" class="view">
+    <div class="section" style="padding:96px 0 80px;background:linear-gradient(135deg,#041a17,#082f29 55%,#0c444e)">
+      <div class="container">
+        <div style="background:rgba(5,28,26,.72);border:1px solid rgba(255,255,255,.16);border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch;min-height:480px">
+          <div style="padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center">
+            <span class="eyebrow">FIRST GEN · ZANZIBAR</span>
+            <div style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-family:'Space Grotesk';font-size:.64rem;font-weight:700;color:var(--teal);margin:12px 0 14px">● Coming Soon</div>
+            <h1 class="display" style="font-size:clamp(2.2rem,4.2vw,3.5rem);color:#fff">Fly the island<br><em>before you arrive.</em></h1>
+            <p style="font-size:.92rem;color:rgba(255,255,255,.8);max-width:42ch;margin:12px 0 22px">The interactive 3D visual journey across Unguja - from ZNZ Airport to every reef, sandbank and dhow sunset - is on its way.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-coral" data-view="home">← Back to Home</button>
+              <button class="btn btn-teal" data-view="tourism">Explore Tourism</button>
+            </div>
+          </div>
+          <div style="position:relative;min-height:300px;background:#041815">
+            <img id="soonUngujaImg" src="https://images.unsplash.com/photo-1544552866-d3ed42536cfd?auto=format&fit=crop&w=1600&q=88" alt="Unguja, Zanzibar coast" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+            <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,24,21,.45),transparent 40%)"></div>
+            <span style="position:absolute;left:14px;bottom:14px;background:rgba(4,20,18,.8);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px;font-family:'Space Grotesk';font-size:.64rem;font-weight:700">🛰 Unguja Island · Zanzibar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- COMPARE / SHORTLIST TRAY -->
+<div class="compare-tray" id="compareTray">
+  <b id="compareCount">0 selected</b>
+  <button class="tray-btn open" id="openCompareBtn" type="button">Compare Packages</button>
+  <button class="tray-btn wa" id="shareCompareWa" type="button">Send Group</button>
+  <button class="tray-btn clear" id="clearCompareBtn" type="button">Clear</button>
+</div>
+<!-- COMPARE MODAL -->
+<div class="compare-modal" id="compareModal">
+  <div class="compare-box">
+    <button class="modal-close" id="closeCompareBtn" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:#f6f0e4">✕</button>
+    <h2 class="display" style="font-size:1.5rem">Shortlist Comparison</h2>
+    <div id="compareTableWrap"></div>
+  </div>
+</div>
+<!-- SHARE STUDIO MODAL -->
+<div class="studio-modal" id="studioModal" aria-hidden="true">
+  <div class="studio-box">
+    <button class="studio-close" id="studioClose">✕</button>
+    <div>
+      <div class="canvas-frame"><canvas id="posterCanvas" width="1080" height="1920"></canvas></div>
+      <div class="fmt-row">
+        <button class="fmt-btn active" data-fmt="story" type="button">9:16 Story</button>
+        <button class="fmt-btn" data-fmt="post" type="button">1:1 Post</button>
+        <button class="fmt-btn" data-fmt="card" type="button">💬 WhatsApp Card</button>
+      </div>
+    </div>
+    <div class="optA-right">
+      <div class="A-head">
+        <div>
+          <span class="eyebrow" style="color:var(--teal)">Package Share Studio</span>
+          <h2 id="stTitle">Drone &amp; Adrenaline</h2>
+          <p id="stTagline">Kayak, jet ski and transparent-water drone film.</p>
+        </div>
+        <div class="A-price"><b id="stPriceMain">TZS 3,104,700</b><span id="stPriceSub">≈ $1,185 · TZS 1,552,350 / person</span></div>
+      </div>
+      <!-- MODERN PILL CONTROLS -->
+      <div class="A-editor">
+        <div class="A-editor-title"><span>Tweak before sharing</span><small>Tap pills or type custom</small></div>
+        <div><span class="ctrl-label">Days</span>
+          <div class="pill-group" id="stDaysPills">
+            <button class="opt-pill" data-days="2" type="button">2 days</button>
+            <button class="opt-pill active" data-days="3" type="button">3 days</button>
+            <button class="opt-pill" data-days="4" type="button">4 days</button>
+            <button class="opt-pill" data-days="7" type="button">7 days</button>
+            <input class="inline-input" id="stCustomDays" type="number" min="1" max="30" placeholder="Custom…" style="width:105px">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><span class="ctrl-label">Guests</span>
+            <div class="stepper"><button id="stGMinus" type="button">−</button><input id="stGCount" type="number" min="1" max="20" value="2"><button id="stGPlus" type="button">+</button></div>
+          </div>
+          <div><span class="ctrl-label">Stay / Hotel</span>
+            <div class="pill-group" id="stHotelPills">
+              <button class="opt-pill" data-hotel="none" type="button">None</button>
+              <button class="opt-pill" data-hotel="3" type="button">3★</button>
+              <button class="opt-pill active" data-hotel="4" type="button">4★</button>
+              <button class="opt-pill" data-hotel="5" type="button">5★</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><span class="ctrl-label">Transfer</span>
+            <div class="pill-group" id="stTransferPills">
+              <button class="opt-pill active" data-transfer="none" type="button">None</button>
+              <button class="opt-pill" data-transfer="airport" type="button">Airport</button>
+              <button class="opt-pill" data-transfer="private" type="button">Private car</button>
+            </div>
+          </div>
+          <div><span class="ctrl-label">Or type hotel / villa</span><input class="inline-input" id="stCustomHotel" type="text" placeholder="e.g. boutique villa…" style="width:100%"></div>
+        </div>
+        <div class="wish-box">
+          <label for="stWishInput">Write what you want <span>e.g. 5 days, birthday cake, drone film</span></label>
+          <textarea id="stWishInput" placeholder="Tell us any custom detail before sharing…"></textarea>
+        </div>
+      </div>
+      <button class="A-primary" id="stSendWaCard" type="button">💬 Send WhatsApp Poster / Sticker Card</button>
+      <button class="A-primary" id="stShareNative" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.22)" type="button">📲 Share 9:16 Story to IG / WA Status / TikTok</button>
+      <div class="A-secondary-row">
+        <a class="A-sec-btn" id="stWaCompany" target="_blank" rel="noopener" style="border-color:rgba(37,211,102,.5)">💬 WhatsApp</a>
+        <a class="A-sec-btn" id="stGmailCompany" target="_blank" rel="noopener" style="border-color:rgba(234,67,53,.5)">✉ Gmail</a>
+        <button class="A-sec-btn" id="stDownload" type="button">⬇ Save PNG</button>
+        <button class="A-sec-btn" id="stDownloadA3" type="button">📄 A3 Itinerary PDF</button>
+      </div>
+      <div class="A-caption">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-family:'Space Grotesk';font-size:.56rem;color:#9bc7c2;text-transform:uppercase">Caption Preview</span><button id="stCopyCap" style="background:rgba(233,185,110,.2);border:1px solid rgba(233,185,110,.45);color:#f6dfb8;border-radius:999px;padding:3px 9px;font-size:.62rem;font-weight:800" type="button">Copy caption</button></div>
+        <div class="A-caption-text" id="stCaptionText"></div>
+        <div class="A-link-row"><input id="stDeepLink" readonly><button id="stCopyLink" type="button">Copy link</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- AI CONCIERGE -->
+<button class="ai-float" id="openAiChat" type="button"><span>✨ AI Concierge</span></button>
+<div class="ai-drawer" id="aiDrawer">
+  <div class="ai-panel">
+    <div class="ai-head">
+      <div><b>First Gen AI Concierge</b><div style="font-size:.64rem;color:#9fe7dc" id="aiStatusText">Mood &amp; Hobby Package Builder · Gemini Ready</div></div>
+      <div style="display:flex;gap:5px"><button id="toggleAiKey" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff">⚙</button><button id="closeAiChat" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff">✕</button></div>
+    </div>
+    <div id="aiKeyBar" style="display:none;padding:8px 12px;background:#f6f0e4;font-size:.7rem">
+      <input id="geminiKeyInput" type="password" placeholder="Paste Gemini API key (optional)" style="width:70%;padding:6px;border-radius:8px;border:1px solid #ccc">
+      <button id="saveGeminiKey" style="background:#05201c;color:#fff;padding:6px 10px;border-radius:8px">Save</button>
+    </div>
+    <div style="padding:8px 12px;background:#f6f0e4;display:flex;flex-wrap:wrap;gap:5px;font-size:.66rem" id="aiMoodGrid">
+      <button class="ai-chip" data-mood="romantic" type="button">🌅 Romantic</button>
+      <button class="ai-chip" data-mood="underwater" type="button">🤿 Reef</button>
+      <button class="ai-chip" data-mood="adventure" type="button">🚀 Drone/Action</button>
+      <button class="ai-chip" data-mood="culture" type="button">🏛️ Culture</button>
+      <button class="ai-chip" data-mood="family" type="button">👨‍👩‍👧 Family</button>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-chips" id="aiQuickChips">
+      <button class="ai-chip" data-ai-build="1" type="button" style="background:#05201c;color:#fff">✨ Build Package</button>
+      <button class="ai-chip" data-ai-prompt="Tell me about the 7-Night Zanzibar Escape" type="button">7-Night Escape</button>
+      <button class="ai-chip" data-ai-prompt="What marine research services do you offer?" type="button">Research Services</button>
+    </div>
+    <form class="ai-form" id="aiChatForm"><input id="aiChatInput" placeholder="Ask about tours, prices, research…" autocomplete="off"><button type="submit">Send</button></form>
+  </div>
+</div>
+<button class="board-float" id="openBoardChat" type="button">💬 Board Review &amp; Chat</button>
+<a class="wa-float" href="https://wa.me/255743303781" target="_blank" rel="noopener">WhatsApp ↗</a>
+<!-- BOARD / SHARE MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button id="modalClose" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#f6f0e4">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <b style="color:#fff;font-family:'Fraunces';font-size:1.1rem">FIRST GEN COMPANY LIMITED</b>
+        <p style="font-size:.78rem;margin-top:6px">Zanzibar · Tourism Meets Intelligence · twithstanding · TIN 148-392-771</p>
+      </div>
+      <div><h4>Tourism</h4><a href="#tourism" data-view="tourism">Tours</a><a href="#ready-packages">Packages</a></div>
+      <div><h4>Research</h4><a href="#research" data-view="research">Services</a><a href="#research-estimator" data-view="research">Scope Estimator</a></div>
+      <div><h4>Contact</h4><a href="https://wa.me/255743303781" target="_blank" rel="noopener">+255 743 303 781</a><a href="#admin" data-view="admin">Admin Platform</a></div>
+    </div>
+    <div style="padding-top:14px;font-size:.7rem;color:#7ea6a0;display:flex;justify-content:space-between;flex-wrap:wrap">
+      <span>© 2026 First Gen Company Limited · Zanzibar</span><span>PWA Offline-Ready</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/media/photos.js" onerror="window.FG_MEDIA={photos:[],categories:{}}"></script>
+<script>
+/* ================= CONFIG & CURRENCIES ================= */
+const WA = '255743303781';
+const SITE_BASE = 'https://edwardpaul00.github.io/firstgen-site/';
+const RATES = { TZS:1, USD:1/2620, EUR:1/2850 };
+const SYMBOLS = { TZS:'TZS ', USD:'$', EUR:'€' };
+let currentCurrency = 'TZS';
+function fmtMoney(tzsAmount){
+  const val = tzsAmount * RATES[currentCurrency];
+  if (currentCurrency === 'TZS') return 'TZS ' + Math.round(val).toLocaleString('en-US');
+  return SYMBOLS[currentCurrency] + Math.round(val).toLocaleString('en-US');
+}
+function fmtDual(tzsAmount){
+  const usd = Math.round(tzsAmount / 2620);
+  const eur = Math.round(tzsAmount / 2850);
+  if (currentCurrency === 'TZS') return 'TZS ' + Math.round(tzsAmount).toLocaleString('en-US') + ' · ≈ $' + usd.toLocaleString('en-US');
+  if (currentCurrency === 'USD') return '$' + usd.toLocaleString('en-US') + ' · TZS ' + Math.round(tzsAmount).toLocaleString('en-US');
+  return '€' + eur.toLocaleString('en-US') + ' · TZS ' + Math.round(tzsAmount).toLocaleString('en-US');
+}
+function applyCurrency(){
+  document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('active', b.dataset.curr === currentCurrency));
+  document.querySelectorAll('.price-val[data-tzs]').forEach(el => {
+    el.textContent = fmtMoney(parseFloat(el.dataset.tzs));
+  });
+  if (typeof refreshAllCalculations === 'function') refreshAllCalculations();
+}
+document.getElementById('currSwitch').addEventListener('click', e => {
+  const b = e.target.closest('.curr-btn'); if (!b) return;
+  currentCurrency = b.dataset.curr;
+  applyCurrency();
+});
+/* ================= PWA SERVICE WORKER ================= */
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+/* ================= LOCAL PHOTOS ================= */
+const FALLBACK = {
+  beach:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
+  dhow:'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=85',
+  reef:'https://images.unsplash.com/photo-1544552866-d3ed42536cfd?auto=format&fit=crop&w=1200&q=85',
+  drone:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
+  nature:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85',
+  culture:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85',
+  tortoise:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85'
+};
+function localPhoto(cat){
+  const m = window.FG_MEDIA || {};
+  const c = m.categories || {};
+  if (c[cat] && c[cat].length) return c[cat][0].file;
+  if (c.general && c.general.length) return c.general[0].file;
+  return FALLBACK[cat] || FALLBACK.beach;
+}
+/* ================= SHARED PLATFORM REQUESTS ================= */
+const REQ_KEY = 'fg_shared_requests_v2';
+function loadReqs(){ try { return JSON.parse(localStorage.getItem(REQ_KEY) || '[]'); } catch(e){ return []; } }
+function saveReqs(a){ localStorage.setItem(REQ_KEY, JSON.stringify(a)); }
+function addRequest(rec){
+  const list = loadReqs();
+  const ref = 'FG-2026-' + String(1001 + list.length).padStart(4,'0');
+  const full = Object.assign({ ref, createdAt:new Date().toISOString(), status:'New' }, rec);
+  list.unshift(full); saveReqs(list); renderAdminTable(); return full;
+}
+/* ================= PACKAGES DATA ================= */
+const HOTEL = { none:0, '3':90, '4':155, '5':310 };
+const TRANSFER = { none:0, airport:35, private:90 };
+const PACKAGES = [
+  {id:'couple',name:'Couple Getaway',badge:'For couples',tagline:'Slow mornings, sandbank afternoons, dhow sunsets.',activities:['Sandbank','Stone Town walk','Sunset dhow'],daysOptions:[2,3,4],basePerPersonDayUSD:95,maxTravelers:2,imgCat:'beach'},
+  {id:'honeymoon',name:'Honeymoon Escape',badge:'Honeymoon',tagline:'Seven nights, two people, one island - hosted.',activities:['Sandbank','Sunset dhow','Couples dinner','Drone film','Stone Town'],daysOptions:[5,7],basePerPersonDayUSD:80,maxTravelers:2,defaultTransfer:'private',imgCat:'dhow'},
+  {id:'diving',name:'Diving & Reef',badge:'Divers',tagline:'Mnemba drop-offs, turtles and clear-water briefings.',activities:['Mnemba dives','Snorkel reef','Marine briefing'],daysOptions:[3,5],basePerPersonDayUSD:150,maxTravelers:4,imgCat:'reef'},
+  {id:'family',name:'Family Island Days',badge:'Family',tagline:'Monkeys, tortoises, kayaks and spice farms.',activities:['Jozani Forest','Prison Island','Kayak from above','Spice farm'],daysOptions:[3,4],basePerPersonDayUSD:85,maxTravelers:6,imgCat:'nature'},
+  {id:'culture',name:'Culture & Spice',badge:'Culture',tagline:'Stone Town on foot, spice farms, fish market.',activities:['Stone Town alleys','Spice farm tasting','Fish market'],daysOptions:[2,3],basePerPersonDayUSD:75,maxTravelers:6,imgCat:'culture'},
+  {id:'newyear',name:'New Year on the Water',badge:'Festive',tagline:'Sandbank, dhow, Stone Town, dinner at the turn of the year.',activities:['Sandbank','Sunset dhow','Stone Town','Beach dinner'],daysOptions:[4],basePerPersonDayUSD:105,maxTravelers:8,imgCat:'dhow'},
+  {id:'drone',name:'Drone & Adrenaline',badge:'Action',tagline:'Kayak, jet ski and transparent-water drone film.',activities:['Kayak drone shot','Jetski run','Floating sandbank'],daysOptions:[2,3],basePerPersonDayUSD:120,maxTravelers:4,imgCat:'drone'}
+];
+function calcPkg(pkg, s){
+  const tourUSD = pkg.basePerPersonDayUSD * s.days * s.guests;
+  const hotelUSD = (HOTEL[s.hotel]||0) * s.days;
+  const transferUSD = TRANSFER[s.transfer]||0;
+  const totalUSD = tourUSD + hotelUSD + transferUSD;
+  const perUSD = totalUSD / Math.max(1, s.guests);
+  return { ...s, totalUSD, perUSD, totalTZS: totalUSD * 2620, perTZS: perUSD * 2620 };
+}
+function hotelLabel(k){ return k==='none'?'Stay flexible':(k==='3'?'3★ Beach hotel':k==='4'?'4★ Beachfront':'5★ Suite / Villa'); }
+function transferLabel(k){ return k==='none'?'No transfer':(k==='airport'?'Airport pickup':'Private car'); }
+/* ================= NAVIGATION ================= */
+function setView(name, tab){
+  const valid = ['home','tourism','research','projects','about','contact','admin','journey'];
+  if (!valid.includes(name)) name = 'home';
+  document.body.dataset.view = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('nav.mainNav .nav-link').forEach(a => a.classList.toggle('active', a.dataset.view === name));
+  if (name === 'admin') renderAdminTable();
+  window.scrollTo({top:0, behavior:'smooth'});
+  history.replaceState(null,'','#'+name);
+}
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]');
+  if (v){ e.preventDefault(); setView(v.dataset.view); }
+});
+/* ================= PACKAGE CAROUSEL ================= */
+const track = document.getElementById('pkgTrack');
+const dotsEl = document.getElementById('pkgDots');
+const shortlist = new Set();
+let activeIndex = 1;
+function buildCards(){
+  track.innerHTML=''; dotsEl.innerHTML='';
+  PACKAGES.forEach((pkg, idx)=>{
+    const card = document.createElement('article');
+    card.className = 'pkg-card' + (idx===activeIndex?' active':'');
+    card.dataset.id = pkg.id;
+    const dInit = pkg.daysOptions[Math.min(1, pkg.daysOptions.length-1)] || pkg.daysOptions[0];
+    const gInit = Math.min(2, pkg.maxTravelers);
+    const trInit = pkg.defaultTransfer || 'none';
+    const img = localPhoto(pkg.imgCat);
+    card.innerHTML = `
+      <div class="pkg-bg" style="background-image:url('${img}'),url('${FALLBACK[pkg.imgCat]||FALLBACK.beach}')"></div>
+      <div class="pkg-shade"></div>
+      <div class="pkg-top">
+        <span class="pkg-badge">${pkg.badge}</span>
+        <button class="shortlist-btn" data-shortlist="${pkg.id}" type="button">+ Compare</button>
+      </div>
+      <div class="pkg-content">
+        <h3 class="pkg-title">${pkg.name}</h3>
+        <p class="pkg-sub">${pkg.tagline}</p>
+        <div class="pkg-acts">${pkg.activities.join(' · ')}</div>
+        <div class="glass-tray">
+          <div class="opt-grid">
+            <div class="opt-cell"><label>Days</label><select data-opt="days">${pkg.daysOptions.map(d=>`<option value="${d}" ${d===dInit?'selected':''}>${d} days</option>`).join('')}</select></div>
+            <div class="opt-cell"><label>Guests</label><select data-opt="guests">${Array.from({length:pkg.maxTravelers},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===gInit?'selected':''}>${n} guests</option>`).join('')}</select></div>
+            <div class="opt-cell"><label>Stay</label><select data-opt="hotel"><option value="none">None</option><option value="3">3★</option><option value="4" selected>4★</option><option value="5">5★</option></select></div>
+            <div class="opt-cell"><label>Transfer</label><select data-opt="transfer"><option value="none" ${trInit==='none'?'selected':''}>None</option><option value="airport" ${trInit==='airport'?'selected':''}>Airport</option><option value="private" ${trInit==='private'?'selected':''}>Private car</option></select></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div><span class="price-main" data-price>-</span><span class="price-sub" data-sub>-</span></div>
+          <span class="price-pp" data-pp>-</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-customize" data-act="customize" type="button">Customize</button>
+          <button class="btn-share" data-act="share" type="button">Share</button>
+          <button class="btn-send" data-act="send" type="button">Book</button>
+        </div>
+      </div>`;
+    const update = ()=>{
+      const s = getCardState(card);
+      const c = calcPkg(pkg, s);
+      card.querySelector('[data-price]').textContent = fmtMoney(c.totalTZS);
+      card.querySelector('[data-sub]').textContent = fmtDual(c.totalTZS) + ' · ' + s.days + 'd · ' + hotelLabel(s.hotel);
+      card.querySelector('[data-pp]').textContent = fmtMoney(c.perTZS) + ' / pp';
+    };
+    card.querySelectorAll('select').forEach(sel => sel.addEventListener('change', e => { e.stopPropagation(); update(); }));
+    update();
+    card.querySelector('[data-shortlist]').addEventListener('click', e => {
+      e.stopPropagation();
+      const id = pkg.id;
+      if (shortlist.has(id)) shortlist.delete(id); else shortlist.add(id);
+      card.querySelector('[data-shortlist]').classList.toggle('active', shortlist.has(id));
+      card.querySelector('[data-shortlist]').textContent = shortlist.has(id) ? '✓ Shortlisted' : '+ Compare';
+      updateCompareTray();
+    });
+    card.addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('select')) return; openStudio(pkg, getCardState(card)); });
+    card.querySelector('[data-act="share"]').addEventListener('click', e => { e.stopPropagation(); openStudio(pkg, getCardState(card)); });
+    card.querySelector('[data-act="send"]').addEventListener('click', e => {
+      e.stopPropagation();
+      const s = getCardState(card); const c = calcPkg(pkg, s);
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(buildGroupMsg(pkg, c)), '_blank');
+    });
+    card.querySelector('[data-act="customize"]').addEventListener('click', e => {
+      e.stopPropagation(); const s = getCardState(card);
+      prefillBuilder(pkg, s);
+      document.getElementById('custom-builder').scrollIntoView({behavior:'smooth'});
+    });
+    track.appendChild(card);
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (idx===activeIndex?' active':'');
+    dot.onclick = ()=> scrollTo(idx);
+    dotsEl.appendChild(dot);
+  });
+  updateCoverflow();
+}
+function getCardState(card){
+  return {
+    days: parseInt(card.querySelector('[data-opt="days"]').value,10),
+    guests: parseInt(card.querySelector('[data-opt="guests"]').value,10),
+    hotel: card.querySelector('[data-opt="hotel"]').value,
+    transfer: card.querySelector('[data-opt="transfer"]').value
+  };
+}
+function updateCoverflow(){
+  const rect = track.getBoundingClientRect();
+  const centerX = rect.left + rect.width/2;
+  let closest = activeIndex, minDist = Infinity;
+  Array.from(track.children).forEach((card,i)=>{
+    const cr = card.getBoundingClientRect();
+    const dist = (cr.left + cr.width/2) - centerX;
+    const abs = Math.abs(dist);
+    if (abs < minDist){ minDist = abs; closest = i; }
+    const norm = Math.max(-1, Math.min(1, dist / (rect.width*0.55)));
+    card.style.transform = `perspective(1200px) rotateY(${(norm*-20).toFixed(1)}deg) scale(${(1-Math.min(.15,abs/1500)).toFixed(3)}) translateZ(${(-Math.abs(norm)*80).toFixed(0)}px)`;
+    card.classList.toggle('active', i===closest);
+  });
+  if (closest !== activeIndex){
+    activeIndex = closest;
+    Array.from(dotsEl.children).forEach((d,i)=>d.classList.toggle('active',i===activeIndex));
+  }
+}
+track.addEventListener('scroll', ()=> requestAnimationFrame(updateCoverflow), {passive:true});
+window.addEventListener('resize', updateCoverflow);
+function scrollTo(i){ activeIndex=Math.max(0,Math.min(PACKAGES.length-1,i)); track.children[activeIndex]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+document.getElementById('prevPkg').onclick=()=>scrollTo(activeIndex-1);
+document.getElementById('nextPkg').onclick=()=>scrollTo(activeIndex+1);
+/* ================= COMPARE / SHORTLIST TRAY ================= */
+const compareTray = document.getElementById('compareTray');
+const compareCount = document.getElementById('compareCount');
+function updateCompareTray(){
+  compareCount.textContent = shortlist.size + ' package' + (shortlist.size===1?'':'s') + ' selected';
+  compareTray.classList.toggle('show', shortlist.size > 0);
+}
+function openCompareModal(){
+  if (!shortlist.size){ alert('Shortlist at least 1 package using + Compare.'); return; }
+  const chosen = PACKAGES.filter(p => shortlist.has(p.id)).map(p => {
+    const card = Array.from(track.children).find(c => c.dataset.id === p.id);
+    const s = card ? getCardState(card) : { days:p.daysOptions[0], guests:2, hotel:'4', transfer:'none' };
+    return { pkg:p, calc:calcPkg(p, s) };
+  });
+  let html = '<table class="compare-table"><thead><tr><th>Package</th>';
+  chosen.forEach(x => html += `<th>${x.pkg.name}</th>`);
+  html += '</tr></thead><tbody>';
+  html += '<tr><th>Days</th>' + chosen.map(x=>`<td>${x.calc.days} days</td>`).join('') + '</tr>';
+  html += '<tr><th>Guests</th>' + chosen.map(x=>`<td>${x.calc.guests}</td>`).join('') + '</tr>';
+  html += '<tr><th>Stay</th>' + chosen.map(x=>`<td>${hotelLabel(x.calc.hotel)}</td>`).join('') + '</tr>';
+  html += '<tr><th>Transfer</th>' + chosen.map(x=>`<td>${transferLabel(x.calc.transfer)}</td>`).join('') + '</tr>';
+  html += '<tr><th>Total</th>' + chosen.map(x=>`<td><b>${fmtMoney(x.calc.totalTZS)}</b><br><small>${fmtDual(x.calc.totalTZS)}</small></td>`).join('') + '</tr>';
+  html += '<tr><th>Activities</th>' + chosen.map(x=>`<td>${x.pkg.activities.join(', ')}</td>`).join('') + '</tr>';
+  html += '</tbody></table>';
+  document.getElementById('compareTableWrap').innerHTML = html;
+  document.getElementById('compareModal').classList.add('open');
+}
+document.getElementById('openCompareBtn').onclick = openCompareModal;
+document.getElementById('closeCompareBtn').onclick = () => document.getElementById('compareModal').classList.remove('open');
+document.getElementById('clearCompareBtn').onclick = () => {
+  shortlist.clear();
+  document.querySelectorAll('[data-shortlist]').forEach(b=>{ b.classList.remove('active'); b.textContent='+ Compare'; });
+  updateCompareTray();
+};
+document.getElementById('shareCompareWa').onclick = () => {
+  if (!shortlist.size) return;
+  const lines = PACKAGES.filter(p => shortlist.has(p.id)).map((p,i)=>{
+    const card = Array.from(track.children).find(c => c.dataset.id === p.id);
+    const c = calcPkg(p, getCardState(card));
+    return `${i+1}. ${p.name} - ${c.days} days, ${c.guests} guests, ${hotelLabel(c.hotel)} · ${fmtMoney(c.totalTZS)}`;
+  }).join('\n');
+  const msg = `Hello First Gen team 👋\n\nShortlisted packages for discussion:\n\n${lines}\n\nLive comparison: ${SITE_BASE}#ready-packages`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+};
+/* ================= SHARE STUDIO (OPTION A MODERN) ================= */
+const studio = document.getElementById('studioModal');
+const canvas = document.getElementById('posterCanvas');
+const ctx = canvas.getContext('2d');
+let studioPkg = PACKAGES[6], studioState = { days:3, guests:2, hotel:'4', transfer:'none', customDays:'', customHotel:'', wish:'', fmt:'story' };
+function openStudio(pkg, s){
+  studioPkg = pkg;
+  studioState = Object.assign({}, studioState, s, { fmt:studioState.fmt||'story' });
+  syncStudioUI();
+  drawPoster();
+  studio.classList.add('open');
+}
+function closeStudio(){ studio.classList.remove('open'); }
+document.getElementById('studioClose').onclick = closeStudio;
+studio.addEventListener('click', e => { if (e.target === studio) closeStudio(); });
+function displayStay(){
+  if (studioState.customHotel.trim()) return studioState.customHotel.trim();
+  return hotelLabel(studioState.hotel);
+}
+function buildGroupMsg(pkg, c){
+  const stay = displayStay();
+  const tr = c.transfer && c.transfer !== 'none' ? ' · ' + transferLabel(c.transfer) : '';
+  const wish = studioState.wish && studioState.wish.trim() ? `\n📝 Note: ${studioState.wish.trim()}` : '';
+  const link = SITE_BASE + 'packages/' + pkg.id + '.html';
+  return `Hello First Gen 👋\n\n✨ ${pkg.name}\n${c.days} Days · ${c.guests} Guests · ${stay}${tr}\n${fmtMoney(c.totalTZS)} (${fmtDual(c.totalTZS)})\n\n🌅 ${pkg.activities.join(' · ')}${wish}\n\nPlease check availability for our dates.\n🔗 ${link}`;
+}
+function syncStudioUI(){
+  const c = calcPkg(studioPkg, studioState);
+  document.getElementById('stTitle').textContent = studioPkg.name;
+  document.getElementById('stTagline').textContent = studioPkg.tagline;
+  document.getElementById('stPriceMain').textContent = fmtMoney(c.totalTZS);
+  document.getElementById('stPriceSub').textContent = fmtDual(c.totalTZS) + ' · ' + fmtMoney(c.perTZS) + ' / person';
+  document.getElementById('stCaptionText').textContent = `${studioPkg.name} - First Gen Zanzibar\n${studioPkg.tagline}\n${c.days} Days · ${c.guests} Guests · ${displayStay()}\nFrom ${fmtMoney(c.totalTZS)} (${fmtDual(c.totalTZS)})`;
+  document.getElementById('stDeepLink').value = `${SITE_BASE}?pkg=${studioPkg.id}&days=${c.days}&guests=${c.guests}&hotel=${studioState.hotel}&transfer=${studioState.transfer}#ready-packages`;
+  document.getElementById('stWaCompany').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(buildGroupMsg(studioPkg, c));
+  document.getElementById('stGmailCompany').href = 'https://mail.google.com/mail/?view=cm&to=info@firstgen-website.com&su=' + encodeURIComponent('First Gen Package: ' + studioPkg.name) + '&body=' + encodeURIComponent(buildGroupMsg(studioPkg, c));
+}
+document.querySelectorAll('#stDaysPills [data-days]').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('#stDaysPills [data-days]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); studioState.days = parseInt(btn.dataset.days,10); studioState.customDays = '';
+  syncStudioUI(); drawPoster();
+});
+document.getElementById('stCustomDays').addEventListener('input', e => {
+  const v = parseInt(e.target.value,10);
+  if (v>0){ studioState.days = Math.min(30,v); studioState.customDays = String(v); document.querySelectorAll('#stDaysPills [data-days]').forEach(b=>b.classList.remove('active')); syncStudioUI(); drawPoster(); }
+});
+document.getElementById('stGMinus').onclick = () => { studioState.guests = Math.max(1, studioState.guests-1); document.getElementById('stGCount').value = studioState.guests; syncStudioUI(); drawPoster(); };
+document.getElementById('stGPlus').onclick = () => { studioState.guests = Math.min(20, studioState.guests+1); document.getElementById('stGCount').value = studioState.guests; syncStudioUI(); drawPoster(); };
+document.querySelectorAll('#stHotelPills [data-hotel]').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('#stHotelPills [data-hotel]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); studioState.hotel = btn.dataset.hotel; studioState.customHotel = '';
+  syncStudioUI(); drawPoster();
+});
+document.getElementById('stCustomHotel').addEventListener('input', e => { studioState.customHotel = e.target.value; syncStudioUI(); drawPoster(); });
+document.querySelectorAll('#stTransferPills [data-transfer]').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('#stTransferPills [data-transfer]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); studioState.transfer = btn.dataset.transfer; syncStudioUI(); drawPoster();
+});
+document.getElementById('stWishInput').addEventListener('input', e => {
+  studioState.wish = e.target.value;
+  const dm = studioState.wish.match(/(\d+)\s*day/i);
+  if (dm){ studioState.days = Math.min(30, Math.max(1, parseInt(dm[1],10))); }
+  syncStudioUI(); drawPoster();
+});
+function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function drawPoster(){
+  const isStory = studioState.fmt === 'story';
+  canvas.width = 1080; canvas.height = isStory ? 1920 : 1080;
+  const W = canvas.width, H = canvas.height;
+  const c = calcPkg(studioPkg, studioState);
+  const finish = (img) => {
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const sc = Math.max(W/img.width, (isStory ? H*0.72 : H)/img.height);
+      ctx.drawImage(img, (W-img.width*sc)/2, isStory?0:(H-img.height*sc)/2, img.width*sc, img.height*sc);
+    }
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(4,24,21,.2)'); g.addColorStop(isStory?.46:.5,'rgba(4,24,21,.56)'); g.addColorStop(1,'rgba(4,24,21,.97)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 32px "Space Grotesk",sans-serif'; ctx.fillText('FIRST GEN · ZANZIBAR', 60, isStory?104:74);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 24px "Space Grotesk",sans-serif'; ctx.fillText('TOURISM MEETS INTELLIGENCE', 60, isStory?142:106);
+    const baseY = isStory ? H - 490 : H - 360;
+    ctx.fillStyle = '#fff'; ctx.font = '700 78px "Fraunces",Georgia,serif'; ctx.fillText(studioPkg.name, 60, baseY);
+    ctx.fillStyle = '#cdeee9'; ctx.font = '500 30px "Plus Jakarta Sans",sans-serif'; ctx.fillText(studioPkg.tagline, 60, baseY + 46);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '700 25px "Plus Jakarta Sans",sans-serif'; ctx.fillText(studioPkg.activities.join(' · '), 60, baseY + 90);
+    const pills = [`${c.days} Days`, `${c.guests} Guests`, displayStay()];
+    if (studioState.transfer !== 'none') pills.push(transferLabel(studioState.transfer));
+    let px = 60, py = baseY + 122;
+    ctx.font = '700 22px "Space Grotesk",sans-serif';
+    pills.forEach(t=>{
+      const w = ctx.measureText(t).width + 34;
+      ctx.fillStyle = 'rgba(255,255,255,.12)'; roundRect(ctx, px, py, w, 44, 22); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px+17, py+30); px += w + 10;
+      if (px > W - 220){ px = 60; py += 54; }
+    });
+    if (studioState.wish.trim()){
+      ctx.fillStyle = '#e9b96e'; ctx.font = '600 26px "Plus Jakarta Sans",sans-serif';
+      ctx.fillText('Custom: ' + studioState.wish.trim().slice(0,70), 60, py + 86); py += 26;
+    }
+    ctx.fillStyle = '#2dd4bf'; ctx.font = '700 54px "Space Grotesk",sans-serif'; ctx.fillText(fmtMoney(c.totalTZS), 60, py + 112);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 28px "Space Grotesk",sans-serif'; ctx.fillText(fmtDual(c.totalTZS) + ' · ' + fmtMoney(c.perTZS) + ' / pp', 60, py + 152);
+    ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '600 22px "Space Grotesk",sans-serif'; ctx.fillText('firstgenhub.com · WhatsApp +255 743 303 781', 60, H - 42);
+  };
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => finish(img); img.onerror = () => finish(null);
+  img.src = localPhoto(studioPkg.imgCat);
+}
+document.querySelectorAll('.fmt-btn').forEach(b => b.onclick = () => {
+  studioState.fmt = b.dataset.fmt;
+  document.querySelectorAll('.fmt-btn').forEach(x=>x.classList.toggle('active', x===b));
+  drawPoster();
+});
+document.getElementById('stDownload').onclick = () => canvas.toBlob(blob => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'firstgen-' + studioPkg.id + '.png'; a.click();
+}, 'image/png');
+document.getElementById('stShareNative').onclick = async () => {
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.92));
+  if (!blob) return;
+  const file = new File([blob], 'firstgen-package.png', {type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({ files:[file], title:studioPkg.name, text:buildGroupMsg(studioPkg, calcPkg(studioPkg, studioState)) }); } catch(e){}
+  } else { document.getElementById('stDownload').click(); alert('Poster PNG downloaded. On phone, native share sheet opens directly.'); }
+};
+document.getElementById('stCopyCap').onclick = async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('stCaptionText').textContent + '\n' + document.getElementById('stDeepLink').value); e.target.textContent='Copied ✓'; setTimeout(()=>e.target.textContent='Copy caption',1400); } catch {}
+};
+document.getElementById('stCopyLink').onclick = async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('stDeepLink').value); e.target.textContent='Copied ✓'; setTimeout(()=>e.target.textContent='Copy link',1400); } catch {}
+};
+/* ================= A3 / PDF ITINERARY GENERATOR ================= */
+function openPrintWindow(title, bodyHtml){
+  const w = window.open('', '_blank');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
+  <style>
+    @page { size: A3 portrait; margin: 12mm; }
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#05201c;margin:0;padding:16px}
+    h1{font-family:'Fraunces',serif;font-size:28px;margin:0 0 6px}
+    .brand{color:#0f766e;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
+    th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+    th{background:#05201c;color:#fff}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#e9f8f4;color:#0f766e;font-size:11px;font-weight:700;margin:2px}
+    .foot{margin-top:18px;border-top:2px solid #05201c;padding-top:10px;font-size:11px;color:#556e67}
+    @media print{ .no-print{display:none} }
+  </style></head><body>
+  <div class="brand">FIRST GEN COMPANY LIMITED · ZANZIBAR · twithstanding · TIN 148-392-771</div>
+  ${bodyHtml}
+  <div class="foot">firstgenhub.com · WhatsApp +255 743 303 781 · Dolphin code of conduct · No coral touching · Plastic-free boat days</div>
+  <button class="no-print" onclick="window.print()" style="margin-top:14px;padding:10px 18px;border-radius:999px;background:#f9734b;color:#fff;border:0;font-weight:800">Print / Save as PDF (A3)</button>
+  </body></html>`);
+  w.document.close();
+}
+document.getElementById('stDownloadA3').onclick = () => {
+  const c = calcPkg(studioPkg, studioState);
+  const body = `
+    <h1>${studioPkg.name} - A3 Itinerary</h1>
+    <p><b>${studioPkg.tagline}</b></p>
+    <div>${studioPkg.activities.map(a=>`<span class="pill">${a}</span>`).join('')}</div>
+    <table>
+      <tr><th>Days</th><th>Guests</th><th>Stay</th><th>Transfer</th><th>Estimated Total</th></tr>
+      <tr><td>${c.days}</td><td>${c.guests}</td><td>${displayStay()}</td><td>${transferLabel(studioState.transfer)}</td><td><b>${fmtMoney(c.totalTZS)}</b> (${fmtDual(c.totalTZS)})</td></tr>
+    </table>
+    <h3>Hosting &amp; Highlights</h3>
+    <ul>
+      <li>Airport pickup, shuttles, and ZNZ arrival support</li>
+      <li>Drone film, spice jar labelled with your names, taarab sunset dhow</li>
+      <li>Sealed letter, kangas, coffee, henna, rooftop dinner (for 7-night escape)</li>
+    </ul>
+    ${studioState.wish.trim() ? `<p><b>Custom wish:</b> ${studioState.wish.trim()}</p>` : ''}`;
+  openPrintWindow('First Gen A3 Itinerary - ' + studioPkg.name, body);
+};
+/* ================= RESEARCH SCOPE ESTIMATOR + CAPABILITY PDF ================= */
+let selectedDeliverables = { gis:true, report:true };
+function calcEstimator(){
+  const days = parseInt(document.getElementById('estDays').value,10)||7;
+  const sci = parseInt(document.getElementById('estSci').value,10)||2;
+  const boat = parseInt(document.getElementById('estBoat').value,10)||5;
+  const lab = parseInt(document.getElementById('estLab').value,10)||12;
+  const delUSD = Object.entries(selectedDeliverables).reduce((sum,[k,on])=>{
+    if (!on) return sum;
+    const map = { gis:450, report:600, eia:1200, training:350 };
+    return sum + (map[k]||0);
+  },0);
+  const totalUSD = (days * sci * 180) + (boat * 250) + (lab * 35) + delUSD;
+  const totalTZS = totalUSD * 2620;
+  document.getElementById('estUsdOut').textContent = fmtDual(totalTZS);
+  document.getElementById('estTzsOut').textContent = fmtMoney(totalTZS);
+  return { days, sci, boat, lab, totalUSD, totalTZS };
+}
+['estDays','estSci','estBoat','estLab'].forEach(id => document.getElementById(id).addEventListener('input', calcEstimator));
+document.querySelectorAll('#estDeliverables .b-chip').forEach(btn => {
+  btn.onclick = () => {
+    const k = btn.dataset.del;
+    selectedDeliverables[k] = !selectedDeliverables[k];
+    btn.classList.toggle('active', selectedDeliverables[k]);
+    calcEstimator();
+  };
+});
+document.getElementById('estSendWa').onclick = () => {
+  const e = calcEstimator();
+  const msg = `Hello First Gen Research Team 👋\n\nI would like a quotation for a marine research scope:\n• Field days: ${e.days}\n• Scientists: ${e.sci}\n• Boat days: ${e.boat}\n• Lab samples: ${e.lab}\n• Indicative budget: ${fmtMoney(e.totalTZS)} (${fmtDual(e.totalTZS)})\n\nPlease send your capability statement and proposal.`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+};
+document.getElementById('estCapPdf').onclick = () => {
+  const body = `
+    <h1>First Gen Marine Research &amp; Consultancy - Capability Statement</h1>
+    <p>Four MSc Marine Biologists linked to the UDSM Institute of Marine Sciences (IMS). MeerWissen 3rd Call (University of Oldenburg / HIFMB) proposal track.</p>
+    <h3>Core Services</h3>
+    <ul>
+      <li>Coral reef &amp; seagrass surveys (line-intercept, quadrats, photo-quadrat)</li>
+      <li>Dolphin population &amp; behaviour monitoring (Menai Bay / Kizimkazi)</li>
+      <li>Fisheries catch &amp; effort surveys, gear &amp; value-chain profiling</li>
+      <li>GIS &amp; Remote Sensing (drone &amp; satellite habitat mapping)</li>
+      <li>Water quality sampling, baseline &amp; EIA support</li>
+      <li>Student field courses &amp; capacity building (UDSM-IMS)</li>
+    </ul>
+    <h3>Team</h3>
+    <p>Mustara Mohammed Millanzi · Ibrahim Emilo Mgata · Edward K. Paul · Abdulkarim Hassan Hamisi</p>`;
+  openPrintWindow('First Gen Capability Statement', body);
+};
+/* ================= CUSTOM BUILDER ================= */
+const ACTIVITIES = [
+  {id:'mnemba', name:'Mnemba Dive', price:150},
+  {id:'dolphin', name:'Mnemba Dolphin', price:65},
+  {id:'nakupenda', name:'Vanishing Island / Sandbank', price:95},
+  {id:'dhow', name:'Sunset Dhow', price:60},
+  {id:'kayak', name:'Kayak + Drone', price:70},
+  {id:'jetski', name:'Jetski + Drone', price:90},
+  {id:'prison', name:'Prison Island', price:65},
+  {id:'spice', name:'Spice Farm', price:30},
+  {id:'jozani', name:'Jozani Forest', price:30},
+  {id:'cave', name:'Salaam Cave', price:20}
+];
+let builderActs = ['nakupenda','dhow'];
+function renderBuilderChips(){
+  const wrap = document.getElementById('cActivityChips');
+  wrap.innerHTML = ACTIVITIES.map(a => `<button class="b-chip ${builderActs.includes(a.id)?'active':''}" data-act="${a.id}" type="button">${a.name} ($${a.price})</button>`).join('');
+  wrap.querySelectorAll('.b-chip').forEach(b => b.onclick = () => {
+    const id = b.dataset.act, i = builderActs.indexOf(id);
+    if (i>=0) builderActs.splice(i,1); else builderActs.push(id);
+    renderBuilderChips(); recalcBuilder();
+  });
+}
+function recalcBuilder(){
+  const days = parseInt(document.getElementById('cDays').value,10);
+  const guests = parseInt(document.getElementById('cGuests').value,10);
+  const hotel = document.getElementById('cHotel').value;
+  const transfer = document.getElementById('cTransfer').value;
+  const acts = ACTIVITIES.filter(a => builderActs.includes(a.id));
+  const toursUSD = acts.reduce((s,a)=>s+a.price,0) * guests;
+  const totalUSD = toursUSD + (HOTEL[hotel]||0)*days + (TRANSFER[transfer]||0);
+  const totalTZS = totalUSD * 2620;
+  document.getElementById('cTotal').textContent = fmtMoney(totalTZS);
+  document.getElementById('cPer').textContent = fmtDual(totalTZS) + ' · ' + fmtMoney(totalTZS/Math.max(1,guests)) + ' / pp';
+  return { days, guests, hotel, transfer, acts, totalTZS };
+}
+['cDays','cGuests','cHotel','cTransfer'].forEach(id => document.getElementById(id).addEventListener('change', recalcBuilder));
+function prefillBuilder(pkg, s){
+  document.getElementById('cDays').value = String(Math.min(7, s.days));
+  document.getElementById('cGuests').value = String(Math.min(6, s.guests));
+  document.getElementById('cHotel').value = s.hotel;
+  document.getElementById('cTransfer').value = s.transfer;
+  const banner = document.getElementById('prefillBanner');
+  banner.textContent = 'Prefilled from ' + pkg.name + ' · ' + s.days + ' days · ' + s.guests + ' guests · ' + hotelLabel(s.hotel);
+  banner.style.display = 'block';
+  recalcBuilder();
+}
+document.getElementById('cSendBtn').onclick = () => {
+  const b = recalcBuilder();
+  const msg = `Hello First Gen 👋\n\nI built a custom package:\n• Days: ${b.days}\n• Guests: ${b.guests}\n• Stay: ${hotelLabel(b.hotel)}\n• Transfer: ${transferLabel(b.transfer)}\n• Activities: ${b.acts.map(a=>a.name).join(', ')}\n• Total: ${fmtMoney(b.totalTZS)}`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+};
+/* ================= TOURS LIST (TOURISM VIEW) ================= */
+function renderToursList(){
+  const grid = document.getElementById('toursListGrid');
+  if (!grid) return;
+  grid.innerHTML = ACTIVITIES.map(a => `<div class="r-card"><h4>${a.name}</h4><p>From $${a.price} / person · Guided by First Gen local crew.</p></div>`).join('');
+}
+/* ================= ADMIN (PASSCODE + CSV EXPORT) ================= */
+let adminUnlocked = false;
+function renderAdminTable(){
+  const body = document.getElementById('adminBody'); if (!body) return;
+  const list = loadReqs();
+  if (!list.length){
+    body.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No requests yet. Submit a package, custom builder, or research quotation to see shared records here.</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map(r => `<tr>
+    <td><b>${r.ref}</b></td>
+    <td>${r.division||'tourism'}</td>
+    <td>${r.name||r.org||'Guest'}</td>
+    <td>${r.service||r.itemName||'Enquiry'}</td>
+    <td>${r.estimate||'-'}</td>
+    <td><span class="status-pill">${r.status||'New'}</span></td>
+    <td>${r.phone||r.email||'-'}</td>
+  </tr>`).join('');
+}
+document.getElementById('adminUnlockBtn').onclick = () => {
+  const val = (document.getElementById('adminPassInput').value || '').trim();
+  const pass = localStorage.getItem('fg_admin_pass') || 'FG2026';
+  if (val === pass){
+    adminUnlocked = true;
+    document.getElementById('adminLock').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    renderAdminTable();
+  } else {
+    alert('Wrong passcode. Default demo passcode is FG2026');
+  }
+};
+document.getElementById('adminExportCsv').onclick = () => {
+  const list = loadReqs();
+  const rows = [['Ref','Division','Name/Org','Phone','Email','Service','Estimate','Status','Details']];
+  list.forEach(r => rows.push([r.ref||'', r.division||'', r.name||r.org||'', r.phone||'', r.email||'', r.service||r.itemName||'', r.estimate||'', r.status||'', (r.details||'').replace(/\n/g,' ')]));
+  const csv = rows.map(row => row.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'firstgen-requests.csv'; a.click();
+};
+document.getElementById('adminReset').onclick = () => { localStorage.removeItem(REQ_KEY); renderAdminTable(); };
+/* ================= CONTACT FORM ================= */
+document.getElementById('ctSendBtn').onclick = () => {
+  const name = document.getElementById('ctName').value.trim() || 'Guest';
+  const phone = document.getElementById('ctPhone').value.trim();
+  const div = document.getElementById('ctDiv').value;
+  const msg = document.getElementById('ctMsg').value.trim();
+  const rec = addRequest({ division:div, name, phone, service:'Contact Enquiry', itemName:'General Enquiry', details:msg });
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(`Hello First Gen (${rec.ref}): ${msg}`), '_blank');
+};
+/* ================= AI CONCIERGE ================= */
+const aiDrawer = document.getElementById('aiDrawer');
+const aiMessages = document.getElementById('aiMessages');
+let aiMood = 'romantic';
+document.getElementById('openAiChat').onclick = () => {
+  aiDrawer.classList.add('open');
+  if (!aiMessages.children.length){
+    addAiMsg('bot', 'Karibu First Gen 🌊 Ask me about tours, 7-Night Escape, Marine Research, or tap ✨ Build Package.', 'First Gen AI Concierge');
+  }
+};
+document.getElementById('closeAiChat').onclick = () => aiDrawer.classList.remove('open');
+document.querySelectorAll('[data-ai-open="1"]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); document.getElementById('openAiChat').click(); }));
+document.querySelectorAll('#aiMoodGrid [data-mood]').forEach(b => b.onclick = () => { aiMood = b.dataset.mood; document.querySelectorAll('#aiMoodGrid [data-mood]').forEach(x=>x.classList.toggle('active', x===b)); });
+function addAiMsg(role, text, meta){
+  const d = document.createElement('div');
+  d.className = 'ai-msg ' + (role==='user'?'user':'bot');
+  if (meta) d.innerHTML = `<div style="font-size:.54rem;color:#0f766e;font-weight:800;text-transform:uppercase">${meta}</div>` + text.replace(/</g,'&lt;');
+  else d.textContent = text;
+  aiMessages.appendChild(d); aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+function buildAiPackage(){
+  const pkg = PACKAGES.find(p => p.id === (aiMood==='romantic'?'couple':aiMood==='underwater'?'diving':aiMood==='adventure'?'drone':aiMood==='culture'?'culture':'family')) || PACKAGES[0];
+  const c = calcPkg(pkg, { days:pkg.daysOptions[0], guests:2, hotel:'4', transfer:'none' });
+  addAiMsg('user', 'Build a ' + aiMood + ' package for 2 people');
+  addAiMsg('bot', `Suggested: ${pkg.name} (${c.days} days, 2 guests, 4★ beachfront).\nActivities: ${pkg.activities.join(', ')}\nEstimated: ${fmtMoney(c.totalTZS)} (${fmtDual(c.totalTZS)}).\n\nTap "Open in Share Studio" or WhatsApp to book.`, 'First Gen Local Brain');
+}
+document.querySelectorAll('[data-ai-build="1"]').forEach(b => b.onclick = buildAiPackage);
+document.getElementById('aiChatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = document.getElementById('aiChatInput');
+  const q = inp.value.trim(); if (!q) return;
+  inp.value = '';
+  addAiMsg('user', q);
+  if (/package|plan|day|romantic|dive|snorkel|drone|dolphin|family|luxury|budget/i.test(q)){
+    buildAiPackage();
+  } else if (/research|gis|survey|quote/i.test(q)){
+    addAiMsg('bot', 'First Gen Research & Consultancy offers 9 services (reef/seagrass surveys, dolphin monitoring, GIS/remote sensing, fisheries, fieldwork, data, training, M&E). Use the Scope Estimator in the Research tab for an instant budget range.', 'First Gen Local Brain');
+  } else if (/7-night|honeymoon|escape/i.test(q)){
+    addAiMsg('bot', '7-Night Zanzibar Escape for 2: 3★ TZS 5,000,000 (~USD 1,900) · 4★ TZS 6,500,000 (~USD 2,500) · 5★ TZS 9,700,000 (~USD 3,700). Includes airport pickup, shuttles, drone film, spice jar, taarab sunset dhow, sealed letter, kangas, coffee, henna, rooftop dinner.', 'First Gen Local Brain');
+  } else {
+    addAiMsg('bot', 'Ask me about Zanzibar tours, hotel tiers (3★/4★/5★), 7-Night Escape, or Marine Research quotations. Or tap ✨ Build Package above.', 'First Gen Local Brain');
+  }
+});
+document.getElementById('toggleAiKey').onclick = () => {
+  const bar = document.getElementById('aiKeyBar');
+  bar.style.display = bar.style.display === 'none' ? 'block' : 'none';
+};
+document.getElementById('saveGeminiKey').onclick = () => {
+  const v = document.getElementById('geminiKeyInput').value.trim();
+  if (v) localStorage.setItem('fg_gemini_api_key_v3', v);
+  document.getElementById('aiKeyBar').style.display = 'none';
+  document.getElementById('aiStatusText').textContent = v ? 'Gemini key saved ✓' : 'Local brain active';
+};
+/* ================= BOARD CHAT ================= */
+document.getElementById('openBoardChat').onclick = () => {
+  const link = location.href.split('#')[0];
+  document.getElementById('modalContent').innerHTML = `
+    <h3 style="font-family:'Fraunces';font-size:1.3rem;margin-bottom:6px">Board Review &amp; Chat</h3>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Share this live prototype link or send notes straight to First Gen WhatsApp.</p>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <input id="bLinkInp" value="${link}" readonly style="flex:1;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:.74rem">
+      <button id="bCopyBtn" style="background:#05201c;color:#fff;padding:8px 12px;border-radius:9px;font-weight:700">Copy</button>
+    </div>
+    <textarea id="bNoteInp" placeholder="Write a review note for the board or Edward…" style="width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:10px"></textarea>
+    <button id="bSendWa" style="width:100%;background:#25D366;color:#04241a;font-weight:800;padding:11px;border-radius:999px">Send note on WhatsApp →</button>`;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('bCopyBtn').onclick = async () => {
+    await navigator.clipboard.writeText(link);
+    document.getElementById('bCopyBtn').textContent = 'Copied ✓';
+  };
+  document.getElementById('bSendWa').onclick = () => {
+    const note = document.getElementById('bNoteInp').value.trim() || 'Reviewed the prototype.';
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(`Board review note:\n${note}\n\nLink: ${link}`), '_blank');
+  };
+};
+document.getElementById('modalClose').onclick = () => document.getElementById('modal').classList.remove('open');
+/* ================= INIT & RESTORE DEEP LINK ================= */
+function refreshAllCalculations(){
+  document.querySelectorAll('.pkg-card').forEach(card => {
+    const pkg = PACKAGES.find(p=>p.id===card.dataset.id);
+    if (!pkg) return;
+    const s = getCardState(card);
+    const c = calcPkg(pkg, s);
+    card.querySelector('[data-price]').textContent = fmtMoney(c.totalTZS);
+    card.querySelector('[data-sub]').textContent = fmtDual(c.totalTZS) + ' · ' + s.days + 'd · ' + hotelLabel(s.hotel);
+    card.querySelector('[data-pp]').textContent = fmtMoney(c.perTZS) + ' / pp';
+  });
+  recalcBuilder();
+  calcEstimator();
+  syncStudioUI();
+}
+function restoreFromUrl(){
+  const p = new URLSearchParams(location.search);
+  const id = p.get('pkg');
+  if (!id) return;
+  const idx = PACKAGES.findIndex(x => x.id === id);
+  if (idx >= 0){
+    const card = track.children[idx];
+    if (card){
+      if (p.get('days')) card.querySelector('[data-opt="days"]').value = p.get('days');
+      if (p.get('guests')) card.querySelector('[data-opt="guests"]').value = p.get('guests');
+      card.querySelectorAll('select').forEach(s=>s.dispatchEvent(new Event('change')));
+      scrollTo(idx);
+    }
+  }
+}
+// Hero images from local photo library
+document.getElementById('heroBg').style.backgroundImage = `url('${localPhoto('beach')}'),url('${FALLBACK.beach}')`;
+document.getElementById('heroCardImg').style.backgroundImage = `url('${localPhoto('dhow')}'),url('${FALLBACK.dhow}')`;
+document.getElementById('soonUngujaImg').src = localPhoto('beach');
+buildCards();
+renderBuilderChips();
+renderToursList();
+recalcBuilder();
+calcEstimator();
+applyCurrency();
+setTimeout(()=>{ scrollTo(2); restoreFromUrl(); }, 180);
+/* ================= COMPACT WHATSAPP CARD / STICKER RENDERER ================= */
+function drawWhatsAppCard(){
+  const W = 1080, H = 1350; // 4:5 WhatsApp-friendly poster card
+  canvas.width = W; canvas.height = H;
+  const c = calcPkg(studioPkg, studioState);
+  const finish = (img) => {
+    // Rounded card frame background
+    ctx.clearRect(0,0,W,H);
+    roundRect(ctx, 0, 0, W, H, 48);
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const sc = Math.max(W / img.width, (H * 0.66) / img.height);
+      const iw = img.width * sc, ih = img.height * sc;
+      ctx.drawImage(img, (W - iw)/2, 0, iw, ih);
+    }
+    // Soft gradient
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0,'rgba(4,24,21,.18)');
+    g.addColorStop(.42,'rgba(4,24,21,.38)');
+    g.addColorStop(.68,'rgba(4,24,21,.94)');
+    g.addColorStop(1,'#041815');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    // Top brand bar
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 30px "Space Grotesk",sans-serif';
+    ctx.fillText('FIRST GEN · ZANZIBAR', 54, 78);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 22px "Space Grotesk",sans-serif';
+    ctx.fillText('TOURISM MEETS INTELLIGENCE', 54, 112);
+    // Badge
+    ctx.fillStyle = 'rgba(5,32,28,.78)';
+    roundRect(ctx, W - 280, 54, 226, 48, 24); ctx.fill();
+    ctx.strokeStyle = 'rgba(45,212,191,.75)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#a9fff3'; ctx.font = '700 22px "Space Grotesk",sans-serif';
+    ctx.fillText(studioPkg.badge.toUpperCase(), W - 260, 85);
+    // Main title
+    const ty = H - 520;
+    ctx.fillStyle = '#fff'; ctx.font = '700 80px "Fraunces", Georgia, serif';
+    ctx.fillText(studioPkg.name, 54, ty);
+    ctx.fillStyle = '#cdeee9'; ctx.font = '500 28px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(studioPkg.tagline, 54, ty + 44);
+    // Pills
+    const pills = [`${c.days} Days`, `${c.guests} Guests`, displayStay()];
+    if (studioState.transfer !== 'none') pills.push(transferLabel(studioState.transfer));
+    let px = 54, py = ty + 78;
+    ctx.font = '700 24px "Space Grotesk",sans-serif';
+    pills.forEach(t => {
+      const w = ctx.measureText(t).width + 34;
+      if (px + w > W - 40){ px = 54; py += 56; }
+      ctx.fillStyle = 'rgba(255,255,255,.14)';
+      roundRect(ctx, px, py, w, 44, 22); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px + 17, py + 30);
+      px += w + 10;
+    });
+    // Activities
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 24px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(studioPkg.activities.join(' · '), 54, py + 76);
+    if (studioState.wish && studioState.wish.trim()){
+      ctx.fillStyle = '#e9b96e'; ctx.font = '600 24px "Plus Jakarta Sans",sans-serif';
+      ctx.fillText('✨ ' + studioState.wish.trim().slice(0, 68), 54, py + 114);
+    }
+    // Price row
+    ctx.fillStyle = '#2dd4bf'; ctx.font = '700 60px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtMoney(c.totalTZS), 54, H - 150);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 28px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtDual(c.totalTZS) + ' · per person ' + fmtMoney(c.perTZS), 54, H - 106);
+    // WhatsApp hello footer
+    ctx.fillStyle = '#f9734b';
+    roundRect(ctx, 54, H - 78, W - 108, 50, 25); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 24px "Space Grotesk",sans-serif';
+    ctx.fillText('Hello First Gen 👋 WhatsApp +255 743 303 781 · firstgenhub.com', 76, H - 45);
+    ctx.restore();
+  };
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => finish(img);
+  img.onerror = () => finish(null);
+  img.src = localPhoto(studioPkg.imgCat);
+}
+/* Override drawPoster to route card mode */
+const _origDrawPoster = drawPoster;
+drawPoster = function(){
+  if (studioState.fmt === 'card'){
+    drawWhatsAppCard();
+  } else {
+    _origDrawPoster();
+  }
+};
+/* Send Compact WhatsApp Card / Sticker via native share or download */
+document.getElementById('stSendWaCard')?.addEventListener('click', async () => {
+  const prevFmt = studioState.fmt;
+  studioState.fmt = 'card';
+  drawWhatsAppCard();
+  const msg = buildGroupMsg(studioPkg, calcPkg(studioPkg, studioState));
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.94));
+  const file = blob ? new File([blob], 'firstgen-' + studioPkg.id + '-card.png', { type:'image/png' }) : null;
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+    try {
+      await navigator.share({ files: [file], title: studioPkg.name, text: msg });
+      studioState.fmt = prevFmt;
+      return;
+    } catch(e){}
+  }
+  // Desktop fallback: download card + copy caption + open WhatsApp with clean hello
+  if (blob){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'firstgen-' + studioPkg.id + '-whatsapp-card.png';
+    a.click();
+  }
+  try { await navigator.clipboard.writeText(msg); } catch(e){}
+  window.open('https://wa.me/255743303781?text=' + encodeURIComponent(msg), '_blank');
+  studioState.fmt = prevFmt;
+});
+/* Refresh studio when currency changes */
+const _origApplyCurrency = applyCurrency;
+applyCurrency = function(){ _origApplyCurrency(); syncStudioUI(); if (studioState.fmt==='card') drawWhatsAppCard(); };
+const hash = location.hash.replace('#','');
+if (hash) setView(hash);
+</script>
+</body>
+</html>

@@ -249,6 +249,26 @@
     .ai-float{bottom:124px}
     .board-float{bottom:68px}
   }
+/* ================= UX POLISH PATCH ================= */
+.studio-box{padding-top:54px !important}
+.studio-close{top:12px !important;right:12px !important;z-index:20 !important;background:rgba(255,255,255,.18) !important}
+.A-head{padding-right:46px;align-items:flex-start}
+.A-head .A-price span{max-width:260px;white-space:normal;line-height:1.35}
+.A-story-secondary{
+  width:100%;padding:11px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);
+  color:#eafffb;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.78rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.A-story-secondary:hover{background:rgba(255,255,255,.14);border-color:var(--teal)}
+.wish-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wish-chip{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  color:#cdeee9;font-size:.64rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;
+}
+.wish-chip:hover{background:var(--teal);color:#032226;border-color:transparent}
+.wish-box label{text-transform:none !important;letter-spacing:0 !important;font-size:.68rem !important;color:#eafffb !important}
+.wish-box label span{display:block;color:#9bc7c2;font-weight:500;margin-top:2px}
 </style>
 </head>
 <body data-view="home">
@@ -638,12 +658,19 @@
           <div><span class="ctrl-label">Or type hotel / villa</span><input class="inline-input" id="stCustomHotel" type="text" placeholder="e.g. boutique villa…" style="width:100%"></div>
         </div>
         <div class="wish-box">
-          <label for="stWishInput">Write what you want <span>e.g. 5 days, birthday cake, drone film</span></label>
-          <textarea id="stWishInput" placeholder="Tell us any custom detail before sharing…"></textarea>
+          <label for="stWishInput">Custom wish (optional) <span>Tap a chip or type your own request</span></label>
+          <textarea id="stWishInput" placeholder="e.g. 5 days, 5★ villa, birthday cake, private drone film…"></textarea>
+          <div class="wish-chips" id="stWishChips">
+            <button class="wish-chip" type="button" data-wish="Birthday cake & decoration">🎂 Birthday cake</button>
+            <button class="wish-chip" type="button" data-wish="Drone film included">📸 Drone film</button>
+            <button class="wish-chip" type="button" data-wish="Private beach dinner">🍾 Beach dinner</button>
+            <button class="wish-chip" type="button" data-wish="5★ Villa with private deck">🛏 5★ Villa deck</button>
+            <button class="wish-chip" type="button" data-wish="Honeymoon room setup">🌹 Honeymoon setup</button>
+          </div>
         </div>
       </div>
       <button class="A-primary" id="stSendWaCard" type="button">💬 Send WhatsApp Poster / Sticker Card</button>
-      <button class="A-primary" id="stShareNative" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.22)" type="button">📲 Share 9:16 Story to IG / WA Status / TikTok</button>
+      <button class="A-story-secondary" id="stShareNative" type="button">📲 Share 9:16 Story / IG / WA Status / TikTok</button>
       <div class="A-secondary-row">
         <a class="A-sec-btn" id="stWaCompany" target="_blank" rel="noopener" style="border-color:rgba(37,211,102,.5)">💬 WhatsApp</a>
         <a class="A-sec-btn" id="stGmailCompany" target="_blank" rel="noopener" style="border-color:rgba(234,67,53,.5)">✉ Gmail</a>
@@ -872,7 +899,7 @@ function buildCards(){
       card.querySelector('[data-shortlist]').textContent = shortlist.has(id) ? '✓ Shortlisted' : '+ Compare';
       updateCompareTray();
     });
-    card.addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('select')) return; openStudio(pkg, getCardState(card)); });
+    card.addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('select')) return; const st = getCardState(card); if(pkg.id==='honeymoon' && st.days < 5) st.days = 7; openStudio(pkg, st); });
     card.querySelector('[data-act="share"]').addEventListener('click', e => { e.stopPropagation(); openStudio(pkg, getCardState(card)); });
     card.querySelector('[data-act="send"]').addEventListener('click', e => {
       e.stopPropagation();
@@ -1111,7 +1138,27 @@ function openPrintWindow(title, bodyHtml){
     .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#e9f8f4;color:#0f766e;font-size:11px;font-weight:700;margin:2px}
     .foot{margin-top:18px;border-top:2px solid #05201c;padding-top:10px;font-size:11px;color:#556e67}
     @media print{ .no-print{display:none} }
-  </style></head><body>
+  /* ================= UX POLISH PATCH ================= */
+.studio-box{padding-top:54px !important}
+.studio-close{top:12px !important;right:12px !important;z-index:20 !important;background:rgba(255,255,255,.18) !important}
+.A-head{padding-right:46px;align-items:flex-start}
+.A-head .A-price span{max-width:260px;white-space:normal;line-height:1.35}
+.A-story-secondary{
+  width:100%;padding:11px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);
+  color:#eafffb;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.78rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.A-story-secondary:hover{background:rgba(255,255,255,.14);border-color:var(--teal)}
+.wish-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wish-chip{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  color:#cdeee9;font-size:.64rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;
+}
+.wish-chip:hover{background:var(--teal);color:#032226;border-color:transparent}
+.wish-box label{text-transform:none !important;letter-spacing:0 !important;font-size:.68rem !important;color:#eafffb !important}
+.wish-box label span{display:block;color:#9bc7c2;font-weight:500;margin-top:2px}
+</style></head><body>
   <div class="brand">FIRST GEN COMPANY LIMITED · ZANZIBAR · twithstanding · TIN 148-392-771</div>
   ${bodyHtml}
   <div class="foot">firstgenhub.com · WhatsApp +255 743 303 781 · Dolphin code of conduct · No coral touching · Plastic-free boat days</div>
@@ -1526,6 +1573,80 @@ document.getElementById('stSendWaCard')?.addEventListener('click', async () => {
 /* Refresh studio when currency changes */
 const _origApplyCurrency = applyCurrency;
 applyCurrency = function(){ _origApplyCurrency(); syncStudioUI(); if (studioState.fmt==='card') drawWhatsAppCard(); };
+/* ================= UX POLISH LOGIC (DYNAMIC DAYS + NO DUP PRICE + WISH CHIPS) ================= */
+function renderStudioDayPills(pkg){
+  const wrap = document.getElementById('stDaysPills');
+  if (!wrap || !pkg) return;
+  const opts = pkg.daysOptions || [2,3,4,7];
+  const customInput = document.getElementById('stCustomDays');
+  wrap.querySelectorAll('[data-days]').forEach(b => b.remove());
+  opts.forEach(d => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-pill' + (d === studioState.days ? ' active' : '');
+    btn.type = 'button';
+    btn.dataset.days = d;
+    btn.textContent = d + ' days';
+    btn.onclick = () => {
+      document.querySelectorAll('#stDaysPills [data-days]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      studioState.days = d;
+      studioState.customDays = '';
+      if (customInput) customInput.value = '';
+      syncStudioUI(); drawPoster();
+    };
+    wrap.insertBefore(btn, customInput);
+  });
+}
+/* Override openStudio to enforce valid package days + render pills */
+const _baseOpenStudio = openStudio;
+openStudio = function(pkg, s){
+  const validDays = pkg.daysOptions || [2,3,4,7];
+  let initialDays = (s && s.days) ? s.days : validDays[validDays.length - 1];
+  if (!validDays.includes(initialDays)){
+    initialDays = validDays[validDays.length - 1];
+  }
+  studioPkg = pkg;
+  studioState = Object.assign({}, studioState, s || {}, {
+    days: initialDays,
+    customDays: '',
+    customHotel: '',
+    wish: ''
+  });
+  const wishEl = document.getElementById('stWishInput');
+  if (wishEl) wishEl.value = '';
+  renderStudioDayPills(pkg);
+  syncStudioUI();
+  drawPoster();
+  studio.classList.add('open');
+};
+/* Clean subtitle: do not repeat TZS if already shown in big price */
+const _baseSyncStudioUI = syncStudioUI;
+syncStudioUI = function(){
+  _baseSyncStudioUI();
+  const c = calcPkg(studioPkg, studioState);
+  const sub = document.getElementById('stPriceSub');
+  if (sub){
+    const usd = Math.round(c.totalTZS / 2620);
+    const eur = Math.round(c.totalTZS / 2850);
+    const curDual = currentCurrency === 'USD' ? '$' + usd.toLocaleString() : currentCurrency === 'EUR' ? '€' + eur.toLocaleString() : '≈ $' + usd.toLocaleString();
+    sub.textContent = curDual + ' · ' + fmtMoney(c.perTZS) + ' / person';
+  }
+};
+/* Wish chips click handler */
+document.getElementById('stWishChips')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-wish]'); if (!b) return;
+  const inp = document.getElementById('stWishInput');
+  if (!inp) return;
+  const v = b.dataset.wish;
+  inp.value = inp.value.trim() ? (inp.value.trim() + ', ' + v) : v;
+  studioState.wish = inp.value;
+  if (v.toLowerCase().includes('5★')) {
+    studioState.hotel = '5';
+    document.querySelectorAll('#stHotelPills [data-hotel]').forEach(x => x.classList.toggle('active', x.dataset.hotel === '5'));
+  }
+  syncStudioUI();
+  drawPoster();
+});
 const hash = location.hash.replace('#','');
 if (hash) setView(hash);
 </script>
