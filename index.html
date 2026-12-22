@@ -590,6 +590,7 @@
       <div class="fmt-row">
         <button class="fmt-btn active" data-fmt="story" type="button">9:16 Story</button>
         <button class="fmt-btn" data-fmt="post" type="button">1:1 Post</button>
+        <button class="fmt-btn" data-fmt="card" type="button">💬 WhatsApp Card</button>
       </div>
     </div>
     <div class="optA-right">
@@ -641,7 +642,8 @@
           <textarea id="stWishInput" placeholder="Tell us any custom detail before sharing…"></textarea>
         </div>
       </div>
-      <button class="A-primary" id="stShareNative" type="button">📲 Share poster to IG Story / WA Status / TikTok</button>
+      <button class="A-primary" id="stSendWaCard" type="button">💬 Send WhatsApp Poster / Sticker Card</button>
+      <button class="A-primary" id="stShareNative" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.22)" type="button">📲 Share 9:16 Story to IG / WA Status / TikTok</button>
       <div class="A-secondary-row">
         <a class="A-sec-btn" id="stWaCompany" target="_blank" rel="noopener" style="border-color:rgba(37,211,102,.5)">💬 WhatsApp</a>
         <a class="A-sec-btn" id="stGmailCompany" target="_blank" rel="noopener" style="border-color:rgba(234,67,53,.5)">✉ Gmail</a>
@@ -724,9 +726,10 @@ function fmtMoney(tzsAmount){
 }
 function fmtDual(tzsAmount){
   const usd = Math.round(tzsAmount / 2620);
-  if (currentCurrency === 'TZS') return 'TZS ' + Math.round(tzsAmount).toLocaleString('en-US') + ' (≈ $' + usd.toLocaleString() + ')';
-  if (currentCurrency === 'USD') return '$' + usd.toLocaleString() + ' (TZS ' + Math.round(tzsAmount).toLocaleString() + ')';
-  return '€' + Math.round(tzsAmount / 2850).toLocaleString() + ' (TZS ' + Math.round(tzsAmount).toLocaleString() + ')';
+  const eur = Math.round(tzsAmount / 2850);
+  if (currentCurrency === 'TZS') return 'TZS ' + Math.round(tzsAmount).toLocaleString('en-US') + ' · ≈ $' + usd.toLocaleString('en-US');
+  if (currentCurrency === 'USD') return '$' + usd.toLocaleString('en-US') + ' · TZS ' + Math.round(tzsAmount).toLocaleString('en-US');
+  return '€' + eur.toLocaleString('en-US') + ' · TZS ' + Math.round(tzsAmount).toLocaleString('en-US');
 }
 function applyCurrency(){
   document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('active', b.dataset.curr === currentCurrency));
@@ -792,7 +795,7 @@ function calcPkg(pkg, s){
   return { ...s, totalUSD, perUSD, totalTZS: totalUSD * 2620, perTZS: perUSD * 2620 };
 }
 function hotelLabel(k){ return k==='none'?'Stay flexible':(k==='3'?'3★ Beach hotel':k==='4'?'4★ Beachfront':'5★ Suite / Villa'); }
-function transferLabel(k){ return k==='none'?'Transfer on request':(k==='airport'?'Airport transfer':'Private car'); }
+function transferLabel(k){ return k==='none'?'No transfer':(k==='airport'?'Airport pickup':'Private car'); }
 /* ================= NAVIGATION ================= */
 function setView(name, tab){
   const valid = ['home','tourism','research','projects','about','contact','admin','journey'];
@@ -984,11 +987,11 @@ function displayStay(){
   return hotelLabel(studioState.hotel);
 }
 function buildGroupMsg(pkg, c){
-  const extra = studioState.wish.trim() ? `\n• Custom wish: ${studioState.wish.trim()}` : '';
-  return `Hello First Gen 👋\n\nPackage enquiry: ${pkg.name}\n` +
-    `• Days: ${c.days}\n• Guests: ${c.guests}\n• Stay: ${displayStay()}\n• Transfer: ${transferLabel(c.transfer)}${extra}\n` +
-    `• Estimated total: ${fmtMoney(c.totalTZS)} (${fmtDual(c.totalTZS)} · ${fmtMoney(c.perTZS)} / pp)\n\n` +
-    `Live link: ${SITE_BASE}?pkg=${pkg.id}&days=${c.days}&guests=${c.guests}#ready-packages`;
+  const stay = displayStay();
+  const tr = c.transfer && c.transfer !== 'none' ? ' · ' + transferLabel(c.transfer) : '';
+  const wish = studioState.wish && studioState.wish.trim() ? `\n📝 Note: ${studioState.wish.trim()}` : '';
+  const link = SITE_BASE + 'packages/' + pkg.id + '.html';
+  return `Hello First Gen 👋\n\n✨ ${pkg.name}\n${c.days} Days · ${c.guests} Guests · ${stay}${tr}\n${fmtMoney(c.totalTZS)} (${fmtDual(c.totalTZS)})\n\n🌅 ${pkg.activities.join(' · ')}${wish}\n\nPlease check availability for our dates.\n🔗 ${link}`;
 }
 function syncStudioUI(){
   const c = calcPkg(studioPkg, studioState);
@@ -1408,6 +1411,121 @@ recalcBuilder();
 calcEstimator();
 applyCurrency();
 setTimeout(()=>{ scrollTo(2); restoreFromUrl(); }, 180);
+/* ================= COMPACT WHATSAPP CARD / STICKER RENDERER ================= */
+function drawWhatsAppCard(){
+  const W = 1080, H = 1350; // 4:5 WhatsApp-friendly poster card
+  canvas.width = W; canvas.height = H;
+  const c = calcPkg(studioPkg, studioState);
+  const finish = (img) => {
+    // Rounded card frame background
+    ctx.clearRect(0,0,W,H);
+    roundRect(ctx, 0, 0, W, H, 48);
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = '#041815'; ctx.fillRect(0,0,W,H);
+    if (img){
+      const sc = Math.max(W / img.width, (H * 0.66) / img.height);
+      const iw = img.width * sc, ih = img.height * sc;
+      ctx.drawImage(img, (W - iw)/2, 0, iw, ih);
+    }
+    // Soft gradient
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0,'rgba(4,24,21,.18)');
+    g.addColorStop(.42,'rgba(4,24,21,.38)');
+    g.addColorStop(.68,'rgba(4,24,21,.94)');
+    g.addColorStop(1,'#041815');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    // Top brand bar
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 30px "Space Grotesk",sans-serif';
+    ctx.fillText('FIRST GEN · ZANZIBAR', 54, 78);
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 22px "Space Grotesk",sans-serif';
+    ctx.fillText('TOURISM MEETS INTELLIGENCE', 54, 112);
+    // Badge
+    ctx.fillStyle = 'rgba(5,32,28,.78)';
+    roundRect(ctx, W - 280, 54, 226, 48, 24); ctx.fill();
+    ctx.strokeStyle = 'rgba(45,212,191,.75)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#a9fff3'; ctx.font = '700 22px "Space Grotesk",sans-serif';
+    ctx.fillText(studioPkg.badge.toUpperCase(), W - 260, 85);
+    // Main title
+    const ty = H - 520;
+    ctx.fillStyle = '#fff'; ctx.font = '700 80px "Fraunces", Georgia, serif';
+    ctx.fillText(studioPkg.name, 54, ty);
+    ctx.fillStyle = '#cdeee9'; ctx.font = '500 28px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(studioPkg.tagline, 54, ty + 44);
+    // Pills
+    const pills = [`${c.days} Days`, `${c.guests} Guests`, displayStay()];
+    if (studioState.transfer !== 'none') pills.push(transferLabel(studioState.transfer));
+    let px = 54, py = ty + 78;
+    ctx.font = '700 24px "Space Grotesk",sans-serif';
+    pills.forEach(t => {
+      const w = ctx.measureText(t).width + 34;
+      if (px + w > W - 40){ px = 54; py += 56; }
+      ctx.fillStyle = 'rgba(255,255,255,.14)';
+      roundRect(ctx, px, py, w, 44, 22); ctx.fill();
+      ctx.fillStyle = '#eafffb'; ctx.fillText(t, px + 17, py + 30);
+      px += w + 10;
+    });
+    // Activities
+    ctx.fillStyle = '#9cf2e6'; ctx.font = '600 24px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(studioPkg.activities.join(' · '), 54, py + 76);
+    if (studioState.wish && studioState.wish.trim()){
+      ctx.fillStyle = '#e9b96e'; ctx.font = '600 24px "Plus Jakarta Sans",sans-serif';
+      ctx.fillText('✨ ' + studioState.wish.trim().slice(0, 68), 54, py + 114);
+    }
+    // Price row
+    ctx.fillStyle = '#2dd4bf'; ctx.font = '700 60px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtMoney(c.totalTZS), 54, H - 150);
+    ctx.fillStyle = '#e9b96e'; ctx.font = '700 28px "Space Grotesk",sans-serif';
+    ctx.fillText(fmtDual(c.totalTZS) + ' · per person ' + fmtMoney(c.perTZS), 54, H - 106);
+    // WhatsApp hello footer
+    ctx.fillStyle = '#f9734b';
+    roundRect(ctx, 54, H - 78, W - 108, 50, 25); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 24px "Space Grotesk",sans-serif';
+    ctx.fillText('Hello First Gen 👋 WhatsApp +255 743 303 781 · firstgenhub.com', 76, H - 45);
+    ctx.restore();
+  };
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => finish(img);
+  img.onerror = () => finish(null);
+  img.src = localPhoto(studioPkg.imgCat);
+}
+/* Override drawPoster to route card mode */
+const _origDrawPoster = drawPoster;
+drawPoster = function(){
+  if (studioState.fmt === 'card'){
+    drawWhatsAppCard();
+  } else {
+    _origDrawPoster();
+  }
+};
+/* Send Compact WhatsApp Card / Sticker via native share or download */
+document.getElementById('stSendWaCard')?.addEventListener('click', async () => {
+  const prevFmt = studioState.fmt;
+  studioState.fmt = 'card';
+  drawWhatsAppCard();
+  const msg = buildGroupMsg(studioPkg, calcPkg(studioPkg, studioState));
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.94));
+  const file = blob ? new File([blob], 'firstgen-' + studioPkg.id + '-card.png', { type:'image/png' }) : null;
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+    try {
+      await navigator.share({ files: [file], title: studioPkg.name, text: msg });
+      studioState.fmt = prevFmt;
+      return;
+    } catch(e){}
+  }
+  // Desktop fallback: download card + copy caption + open WhatsApp with clean hello
+  if (blob){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'firstgen-' + studioPkg.id + '-whatsapp-card.png';
+    a.click();
+  }
+  try { await navigator.clipboard.writeText(msg); } catch(e){}
+  window.open('https://wa.me/255743303781?text=' + encodeURIComponent(msg), '_blank');
+  studioState.fmt = prevFmt;
+});
+/* Refresh studio when currency changes */
+const _origApplyCurrency = applyCurrency;
+applyCurrency = function(){ _origApplyCurrency(); syncStudioUI(); if (studioState.fmt==='card') drawWhatsAppCard(); };
 const hash = location.hash.replace('#','');
 if (hash) setView(hash);
 </script>
