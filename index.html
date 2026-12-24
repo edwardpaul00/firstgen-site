@@ -30,7 +30,7 @@
   /* Indian Ocean tokens. One accent only: --aqua carries active scroll state,
      the live ring panel and primary CTA focus, and is used nowhere else. */
   --ink-bg:#071A24;  --surface:#EAF2F1;
-  --blue:#0a4d8c; --blue-d:#071A24; --blue-l:#2b7cc4; --wash:#EAF2F1;
+  --blue:#0a4d8c; --blue-d:#071A24; --blue-l:#0d5a8f; --wash:#EAF2F1;
   --green:#12866a; --green-l:#1aa585; --gwash:#e4efec;
   --yellow:#f5b82e; --ywash:#fdf4e1;
   --aqua:#00B4A6;
@@ -955,6 +955,35 @@ body.navopen .fl{opacity:0;pointer-events:none}
 .trust a{color:var(--blue);text-underline-offset:3px}
 .trust a:hover{color:var(--aqua)}
 
+/* ---------- add-an-activity strip ----------
+   This replaced the ring. The ring showed the thirteen tours; so does this,
+   but tapping one puts it INTO the package in the middle of the deck and the
+   total moves while you watch. Browsing became building. */
+.gpxs{display:flex;gap:11px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.gpxs::-webkit-scrollbar{display:none}
+.gpxt{flex:0 0 164px;border-radius:13px;overflow:hidden;cursor:pointer;
+  background:var(--glass);border:1px solid var(--line);text-align:left;padding:0;
+  display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
+.gpxt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--aqua)}
+.gpxt .im{height:84px;background-size:cover;background-position:center;position:relative}
+.gpxt .im:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(4,22,36,.55),rgba(4,22,36,0) 70%)}
+.gpxt .tx{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.gpxt b{font:700 12.5px/1.25 var(--f);color:var(--ink)}
+.gpxt .mt{font:500 10.5px/1 var(--f);color:var(--mute);letter-spacing:.04em}
+.gpxt .rw{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:auto;padding-top:7px}
+.gpxt .pp{font:700 14px/1 var(--d);color:var(--ink)}
+.gpxt .ad{font:600 11px/1 var(--f);color:var(--ink);background:rgba(0,180,166,.14);
+  border:1px solid rgba(0,180,166,.4);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.gpxt.on{border-color:var(--aqua)}
+.gpxt.on .ad{background:var(--aqua);border-color:var(--aqua);color:#042029}
+/* an activity the visitor added is removable; the ones the package ships with are not */
+.gpacts .ex{background:rgba(245,184,46,.18);border-color:rgba(245,184,46,.55);padding-right:5px}
+.gpacts .ex button{font:700 12px/1 var(--f);color:var(--body);background:none;border:0;
+  cursor:pointer;margin-left:5px;padding:0 3px}
+.gpacts .ex button:hover{color:#a3410f}
+
 /* ---------- the glass deck ----------
    The director's note: a package must be a plate you can read, not a
    photograph with a price on it. So each card carries the badge, the
@@ -966,13 +995,21 @@ body.navopen .fl{opacity:0;pointer-events:none}
    needs to be able to reach a dropdown without the card moving away.
    The ring still exists below for browsing; this is for deciding. */
 .gpcdeck{position:relative;margin-top:18px}
-.gpcrail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;
-  scroll-snap-type:x mandatory;scrollbar-width:thin;
-  scrollbar-color:var(--aqua) transparent}
+.gpcrail{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;
+  /* side padding so the FIRST and LAST plate can still reach dead centre.
+     max() keeps it sane when the column is narrower than one plate. */
+  padding:34px max(2px, calc(50% - var(--gpkW)/2)) 30px;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  transform-style:preserve-3d;scrollbar-width:none}
+.gpcrail::-webkit-scrollbar{display:none}
 .gpcrail::-webkit-scrollbar{height:8px}
 .gpcrail::-webkit-scrollbar-thumb{background:var(--aqua);border-radius:8px}
 .gpcrail::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:8px}
-.gpk{flex:0 0 310px;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;
+.gpk{flex:0 0 var(--gpkW);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;
+  transform-origin:50% 50%;will-change:transform,opacity;
+  /* no transition on transform: the rAF loop rewrites it every frame and a
+     transition would lag a frame behind the finger */
+  transition:border-color .3s ease,box-shadow .3s ease;
   background:var(--glass);border:1px solid var(--line);
   -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
   display:flex;flex-direction:column}
@@ -1015,7 +1052,41 @@ body.navopen .fl{opacity:0;pointer-events:none}
 .gpbar .t{font:600 13px/1 var(--f);color:#fff}
 .gpbar .x{font:500 12px/1 var(--f);color:rgba(255,255,255,.75);
   background:none;border:0;cursor:pointer;text-decoration:underline}
-@media(max-width:620px){ .gpk{flex:0 0 84vw} }
+/* ---- the 3D deck ----
+   The plate itself is untouched. All of this is about where the plate sits
+   in space and how it moves. Three things happen:
+     1. scroll bends and shrinks the plates either side of centre
+     2. the off-centre plates drift, slowly and out of phase, so the deck
+        looks alive rather than parked
+     3. the centre plate stops dead and lights up, because that is the one
+        somebody is about to read and tap
+   The centre plate never drifts: a dropdown that floats while you are
+   choosing from it is a bad dropdown. */
+:root{--gpkW:310px}
+.gpk.mid{border-color:rgba(0,180,166,.85);
+  box-shadow:0 0 0 1px rgba(0,180,166,.4),
+             0 20px 54px -14px rgba(0,180,166,.42),
+             0 0 76px -26px rgba(0,180,166,.55)}
+/* a plate off to the side is scenery: tapping it brings it in rather than
+   quietly changing a package nobody is looking at */
+.gpk:not(.mid) .gpbd,.gpk:not(.mid) .gpcmp{pointer-events:none}
+.gpk:not(.mid){cursor:pointer}
+.gpcnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.gpcbtn{width:42px;height:42px;border-radius:50%;cursor:pointer;flex:0 0 auto;
+  display:grid;place-items:center;font-size:15px;color:var(--ink);
+  background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.gpcbtn:hover:not(:disabled){background:var(--aqua);border-color:var(--aqua);color:#042029}
+.gpcbtn:disabled{opacity:.3;cursor:default}
+.gpcdots{display:flex;gap:7px;align-items:center}
+.gpcdot{width:8px;height:8px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(11,31,42,.22);transition:all .3s ease}
+.gpcdot.on{background:var(--aqua);width:24px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){
+  .gpcrail{scroll-behavior:auto}
+  .gpk{transform:none !important;opacity:1 !important}
+  .gpk:not(.mid) .gpbd{pointer-events:auto}
+}
+@media(max-width:620px){ :root{--gpkW:84vw} }
 
 /* ---------- scroll-driven 3D ring ----------
    One ring, every tour on it, turned by the page scroll. The track is a tall
@@ -1233,10 +1304,16 @@ body{background:transparent;text-rendering:optimizeLegibility;
   font-feature-settings:"kern","liga"}
 .scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .scene i{position:absolute;inset:-40px;background-size:cover;background-position:center 58%;
-  filter:blur(7px) saturate(1.3);transform:scale(1.05)}
+  filter:blur(4px) saturate(1.5);transform:scale(1.06)}
 .scene:after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(244,247,246,.76),rgba(234,242,241,.86) 45%,
-    rgba(228,240,237,.9))}
+  /* The photograph was there all along, under a white scrim so heavy it read
+     as a grey smudge. Now the water lives in the top eighth of the screen,
+     behind the ribbon and the menu, and the page has already turned to sand
+     by the time it reaches a heading. Atmosphere where it costs nothing,
+     paper where the words are - and something for the glass to refract. */
+  background:linear-gradient(180deg,rgba(6,52,68,.34) 0%,rgba(18,110,128,.26) 7%,
+    rgba(120,196,198,.5) 13%,rgba(214,238,234,.84) 20%,rgba(236,245,241,.93) 30%,
+    rgba(240,247,243,.95) 100%)}
 body>header{background:rgba(255,255,255,.6)}
 .card,.tc,.sv,.st,.pr2,.rcard,.feat,table{background:rgba(255,255,255,.64);
   -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
@@ -1251,7 +1328,7 @@ th{background:rgba(244,247,246,.72)}
   border:1px solid rgba(255,255,255,.7)}
 .fld input,.fld select,.fld textarea{background:rgba(255,255,255,.82)}
 /* type: steadier on glass */
-.lede{color:#4d5f70}
+.lede{color:#3c4f5e}
 p,li{text-wrap:pretty}
 .brand i{font-size:9.5px}
 .tc h3,.card h3,.sv h3{letter-spacing:-.015em}
@@ -2533,12 +2610,15 @@ function tourById(id){
 }
 function deckInit(){
   PACKS.forEach(function(p){
-    if(!DECK[p.k]) DECK[p.k]={days:p.def,guests:2,stay:"none",trans:"none"};
+    if(!DECK[p.k]) DECK[p.k]={days:p.def,guests:2,stay:"none",trans:"none",extra:[]};
+    if(!DECK[p.k].extra) DECK[p.k].extra=[];
   });
 }
 function deckCalc(p){
   var st=DECK[p.k], per=0;
   p.gpacts.forEach(function(id){ var t=tourById(id); if(t) per+=t.p; });
+  /* anything the visitor added is priced exactly the same way */
+  (st.extra||[]).forEach(function(id){ var t=tourById(id); if(t) per+=t.p; });
   var acts=per*st.guests, nights=Math.max(0,st.days-1), room=0, tr=0;
   STAYR.forEach(function(x){ if(x.k===st.stay) room=x.v*nights*st.guests; });
   TRANSR.forEach(function(x){ if(x.k===st.trans) tr=x.v; });
@@ -2564,7 +2644,12 @@ function sel(pk,attr,items,cur){
 function pkBody(p){
   var st=DECK[p.k], c=deckCalc(p);
   return '<div class="gpacts">'+p.gpacts.map(function(id){
-      var t=tourById(id); return t?'<span>'+t.n+'</span>':''; }).join("")+'</div>'
+      var t=tourById(id); return t?'<span>'+t.n+'</span>':''; }).join("")
+   +(st.extra||[]).map(function(id){
+      var t=tourById(id); if(!t) return '';
+      return '<span class="ex">'+t.n+'<button type="button" data-rmx="'+id+'" data-pk="'
+        +p.k+'" aria-label="Remove '+plain(t.n)+'">&times;</button></span>'; }).join("")
+   +'</div>'
    +'<div class="gpctl"><span class="gplb">Days</span>'+sel(p.k,"days",p.days,st.days)+'</div>'
    +'<div class="gpctl"><span class="gplb">Guests</span>'
    +sel(p.k,"guests",[1,2,3,4,5,6,8,10,12].map(function(g){
@@ -2584,7 +2669,7 @@ function deckHtml(){
   +'Packages, priced as you change them</h2>'
   +'<p class="lede">Scroll the glass deck. Tick &ldquo;Compare&rdquo; on packages to '
   +'shortlist for group discussion, or tap Share / Book.</p>'
-  +'<div class="gpcdeck"><div class="gpcrail" id="gpcrail">'
+  +'<div class="gpcdeck"><div class="gpcrail" id="gpcrail" tabindex="0" role="list">'
   +PACKS.map(function(p){
      return '<article class="gpk" id="gpk-'+p.k+'" data-k="'+p.k+'">'
       +'<div class="gph" '+bg(p.ph)+'>'
@@ -2594,6 +2679,11 @@ function deckHtml(){
       +'<div class="gpbd" id="gpbd-'+p.k+'">'+pkBody(p)+'</div></article>';
    }).join("")
   +'</div>'
+  +'<div class="gpcnav"><button class="gpcbtn" id="gpcprev" type="button" aria-label="Previous package">&#10094;</button>'
+  +'<div class="gpcdots" id="gpcdots">'+PACKS.map(function(p,i){
+      return '<button class="gpcdot" type="button" data-di="'+i+'" aria-label="'+plain(p.n)+'"></button>';
+    }).join("")
+  +'</div><button class="gpcbtn" id="gpcnext" type="button" aria-label="Next package">&#10095;</button></div>'
   +'<div class="gpbar" id="gpbar"><span class="t" id="cmpt"></span>'
   +'<button class="b y sm" id="cmpgo">Send the shortlist</button>'
   +'<button class="x" id="cmpclr">Clear</button></div>'
@@ -2673,15 +2763,207 @@ function ringHtml(){
   +'</div></div></section>';
 }
 
+function stripHtml(){
+  return '<section class="s" style="padding-top:4px">'
+  +'<span class="eye g">Make it yours</span>'
+  +'<h2 class="dsp" style="font-size:clamp(24px,3.4vw,36px);margin:8px 0 8px">'
+  +'Add anything else you fancy</h2>'
+  +'<p class="lede" id="gpxlede">Tap an activity and it joins the package in the '
+  +'middle of the deck above. The price moves while you watch.</p>'
+  +'<div class="gpxs" id="gpxs">'
+  +TOURS.map(function(t){
+     return '<button class="gpxt" type="button" data-addx="'+t.id+'">'
+      +'<span class="im" '+bg(t.ph)+'></span>'
+      +'<span class="tx"><b>'+t.n+'</b>'
+      +'<span class="mt">'+plain(t.w).toUpperCase()+' &middot; '+plain(t.d)+'</span>'
+      +'<span class="rw"><span class="pp">$'+t.p+'</span>'
+      +'<span class="ad">+ Add</span></span></span></button>';
+   }).join("")
+  +'</div></section>';
+}
+
+/* The strip must agree with whichever plate is centred, so it repaints when
+   the centre changes as well as when something is added or taken off. */
+function stripSync(){
+  var wrap=document.getElementById("gpxs");
+  if(!wrap) return;
+  var i=(typeof D3!=="undefined"&&D3.mid>=0)?D3.mid:0;
+  var p=PACKS[i]; if(!p) return;
+  var ex=(DECK[p.k]&&DECK[p.k].extra)||[];
+  var lede=document.getElementById("gpxlede");
+  if(lede) lede.innerHTML='Tap an activity and it joins <b>'+p.n+'</b>, the package '
+    +'in the middle of the deck. The price moves while you watch.';
+  [].slice.call(wrap.querySelectorAll(".gpxt")).forEach(function(b){
+    var id=b.getAttribute("data-addx");
+    var inPack=p.gpacts.indexOf(id)>=0, added=ex.indexOf(id)>=0;
+    var lab=b.querySelector(".ad");
+    b.classList.toggle("on", added||inPack);
+    b.disabled=inPack;
+    b.style.opacity=inPack?"0.55":"1";
+    if(lab) lab.innerHTML=inPack?"Included":(added?"\u2713 Added":"+ Add");
+  });
+}
+
+function wireStrip(){
+  var wrap=document.getElementById("gpxs");
+  if(!wrap) return;
+  wrap.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-addx]"):null;
+    if(!b||b.disabled) return;
+    var i=(typeof D3!=="undefined"&&D3.mid>=0)?D3.mid:0;
+    var p=PACKS[i]; if(!p) return;
+    var id=b.getAttribute("data-addx");
+    var ex=DECK[p.k].extra, at=ex.indexOf(id);
+    if(at<0) ex.push(id); else ex.splice(at,1);
+    deckRepaint(p.k); stripSync();
+  });
+  stripSync();
+}
+
+/* ---------------- the 3D deck motion ----------------
+   One rAF loop, started only while the deck is on screen and stopped the
+   moment it leaves, so a visitor reading the research pages is not paying
+   for animation they cannot see.
+
+   For each plate:
+     dist = how far its centre is from the rail's centre, in pixels
+     norm = that distance mapped to [-1,1] against half the rail
+   then the bend, the shrink, the push back into the screen, and a slow
+   out-of-phase drift for everything that is not the centre plate. */
+var D3={raf:0,io:null,mid:-1,t0:0,wake:0};
+/* how long the deck keeps dancing after you touch it, and how long it takes
+   to come to rest. It settles on purpose: a plate that drifts forever is a
+   moving target for somebody trying to read a price or hit a dropdown, and
+   it keeps a phone's GPU awake for no reason. Scroll it and it wakes up. */
+var D3HOLD=5200, D3FADE=1400;
+
+function deck3Dstop(){
+  if(D3.raf) cancelAnimationFrame(D3.raf);
+  D3.raf=0;
+  if(D3.io){ D3.io.disconnect(); D3.io=null; }
+}
+
+function deckCentre(i,smooth){
+  var rail=document.getElementById("gpcrail");
+  if(!rail) return;
+  var cards=rail.querySelectorAll(".gpk");
+  if(!cards.length) return;
+  i=Math.max(0,Math.min(cards.length-1,i));
+  var rb=rail.getBoundingClientRect(), cb=cards[i].getBoundingClientRect();
+  var to=rail.scrollLeft+(cb.left+cb.width/2)-(rb.left+rb.width/2);
+  if(rail.scrollTo) rail.scrollTo({left:to,behavior:smooth===false?"auto":"smooth"});
+  else rail.scrollLeft=to;
+}
+
+function wireDeck3D(){
+  deck3Dstop();
+  var rail=document.getElementById("gpcrail");
+  if(!rail) return;
+  var cards=[].slice.call(rail.querySelectorAll(".gpk"));
+  var dots=[].slice.call(document.querySelectorAll(".gpcdot"));
+  var prev=document.getElementById("gpcprev"), next=document.getElementById("gpcnext");
+  var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function mark(i){
+    D3.mid=i;
+    for(var a=0;a<cards.length;a++) cards[a].classList.toggle("mid",a===i);
+    for(var b=0;b<dots.length;b++)  dots[b].classList.toggle("on",b===i);
+    if(prev) prev.disabled=(i<=0);
+    if(next) next.disabled=(i>=cards.length-1);
+    if(typeof stripSync==="function") stripSync();
+  }
+
+  if(still){ mark(0); return; }
+
+  D3.t0=Date.now();
+  function frame(){
+    var rb=rail.getBoundingClientRect();
+    var mid=rb.left+rb.width/2, half=(rb.width/2)||1;
+    var best=0,bestD=Infinity;
+    var now=Date.now(), t=(now-D3.t0)/1000;
+    /* 1 while awake, easing to 0 once it has been left alone */
+    var age=now-D3.wake, amp=1;
+    if(age>D3HOLD) amp=Math.max(0,1-(age-D3HOLD)/D3FADE);
+    amp=amp*amp*(3-2*amp);          /* smoothstep, so it stops softly */
+
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], r=c.getBoundingClientRect();
+      var dist=(r.left+r.width/2)-mid, abs=Math.abs(dist);
+      var norm=Math.max(-1,Math.min(1,dist/half));
+      var away=Math.abs(norm);
+
+      /* the drift: zero at the centre, growing outwards, each plate on its
+         own phase so they never move as one block */
+      var drift = away<0.08 ? 0 : Math.sin(t*0.9 + i*1.7) * away * 5 * amp;
+      var tilt  = away<0.08 ? 0 : Math.sin(t*0.7 + i*2.3) * away * 1.6 * amp;
+
+      c.style.transform=
+        "perspective(1200px) "
+        +"rotateY("+(norm*-20+tilt).toFixed(3)+"deg) "
+        +"scale("+(1-Math.min(0.15,abs/1500)).toFixed(4)+") "
+        +"translateZ("+(-away*80).toFixed(2)+"px) "
+        +"translateY("+drift.toFixed(2)+"px)";
+      c.style.opacity=(1-Math.min(0.5,away*0.7)).toFixed(3);
+      c.style.zIndex=String(100-Math.round(abs));
+
+      if(abs<bestD){ bestD=abs; best=i; }
+    }
+    if(best!==D3.mid) mark(best);
+    /* come to a complete stop once the dance has faded out; the scroll
+       listener below starts it again the moment anyone moves the deck */
+    if(amp<=0){ D3.raf=0; return; }
+    D3.raf=requestAnimationFrame(frame);
+  }
+
+  function wake(){
+    D3.wake=Date.now();
+    if(!D3.raf) D3.raf=requestAnimationFrame(frame);
+  }
+  rail.addEventListener("scroll",wake,{passive:true});
+  rail.addEventListener("pointerenter",wake);
+  rail.addEventListener("focusin",wake);
+  window.addEventListener("resize",wake);
+
+  /* tap a plate that is off to the side and it comes to the middle */
+  cards.forEach(function(c,i){
+    c.addEventListener("click",function(e){
+      if(i!==D3.mid){ e.preventDefault(); deckCentre(i); }
+    });
+  });
+  dots.forEach(function(d){
+    d.addEventListener("click",function(){ deckCentre(parseInt(d.dataset.di,10)); });
+  });
+  if(prev) prev.onclick=function(){ deckCentre(D3.mid-1); };
+  if(next) next.onclick=function(){ deckCentre(D3.mid+1); };
+  rail.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"&&e.target===rail){ e.preventDefault(); deckCentre(D3.mid+1); }
+    if(e.key==="ArrowLeft" &&e.target===rail){ e.preventDefault(); deckCentre(D3.mid-1); }
+  });
+
+  D3.io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ wake(); }
+      else if(D3.raf){ cancelAnimationFrame(D3.raf); D3.raf=0; }
+    });
+  },{threshold:0.01});
+  D3.io.observe(rail);
+
+  mark(0);
+  deckCentre(0,false);
+  wake();
+}
+
+function deckRepaint(k){
+  var p=null; PACKS.forEach(function(x){ if(x.k===k) p=x; });
+  var box=document.getElementById("gpbd-"+k);
+  if(p&&box) box.innerHTML=pkBody(p);
+}
+
 function wireDeck(){
   var rail=document.getElementById("gpcrail");
   if(!rail) return;
   CMP=[];
-  function repaint(k){
-    var p=null; PACKS.forEach(function(x){ if(x.k===k) p=x; });
-    var box=document.getElementById("gpbd-"+k);
-    if(p&&box) box.innerHTML=pkBody(p);
-  }
+  var repaint=deckRepaint;
   function bar(){
     var b=document.getElementById("gpbar"), t=document.getElementById("cmpt");
     if(!b||!t) return;
@@ -2720,6 +3002,13 @@ function wireDeck(){
     if(bk){ deckSend([bk.getAttribute("data-dbook")],"book"); return; }
     var sh=t.closest?t.closest("[data-dshare]"):null;
     if(sh){ deckSend([sh.getAttribute("data-dshare")],"share"); return; }
+    var rm=t.closest?t.closest("[data-rmx]"):null;
+    if(rm){
+      var pk=rm.getAttribute("data-pk"), rid=rm.getAttribute("data-rmx");
+      var arr=DECK[pk].extra, at=arr.indexOf(rid);
+      if(at>=0) arr.splice(at,1);
+      deckRepaint(pk); if(typeof stripSync==="function") stripSync(); bar(); return;
+    }
   });
   var go=document.getElementById("cmpgo"), clr=document.getElementById("cmpclr");
   if(go) go.onclick=function(){ if(CMP.length) deckSend(CMP.slice(),"share"); };
@@ -2749,6 +3038,12 @@ function deckText(keys){
       p.gpacts.forEach(function(id){
         var t=tourById(id);
         if(t) out.push("  - "+plain(t.n)+"  $"+t.p+" per person");
+      });
+      /* whatever they added themselves has to appear in the quote too, marked
+         as theirs, or the total will not add up for whoever receives it */
+      (st.extra||[]).forEach(function(id){
+        var t=tourById(id);
+        if(t) out.push("  + "+plain(t.n)+"  $"+t.p+" per person  (added)");
       });
       var sn=""; STAYR.forEach(function(x){ if(x.k===st.stay) sn=x.n; });
       var tn=""; TRANSR.forEach(function(x){ if(x.k===st.trans) tn=x.n; });
@@ -3426,10 +3721,7 @@ tours:function(){return ''
 
 packages:function(){return ''
 +deckHtml()
-+'<section class="s" style="padding-top:0"><span class="eye g">Browse</span>'
-+'<h2 class="dsp" style="font-size:clamp(24px,3.4vw,34px);margin:8px 0 2px">'
-+'Or turn the ring</h2></section>'
-+ringHtml()
++stripHtml()
 +'<section class="s"><span class="eye">Tourism &amp; Experiences</span>'
 +'<h1 class="dsp" style="font-size:clamp(32px,5vw,54px);margin:9px 0 12px">Packages</h1>'
 +'<p class="lede">Ready-made packages, or build your own in seven steps.</p>'
@@ -3861,7 +4153,7 @@ function go(v){
   window.scrollTo({top:0,behavior:"instant"});
   wire(); reveal();
   ringStop();                       /* the old ring's loop dies with its view */
-  if(v==="packages"){ wireDeck(); wireRing(); }
+  if(v==="packages"){ wireDeck(); wireDeck3D(); wireStrip(); } else { deck3Dstop(); }
   if(v==="free") wireFree();
   if(v==="lab") wireLab();
   if(tour) wireBooking(tour);
