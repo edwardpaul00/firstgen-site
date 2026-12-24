@@ -92,6 +92,11 @@ body>header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.82);
   color:var(--mute);font-weight:700;display:block;text-align:left}
 .menu{display:flex;align-items:center;gap:1px;margin-left:auto}
 .mi{position:relative}
+/* The drawer needs its own "Plan your trip" row, but on desktop the header
+   already carries the Plan your visit button, and the bar is 104px too narrow
+   to hold both - which is exactly this item's width, so it was landing on top
+   of Contact. Shown in the drawer only. */
+@media(min-width:1141px){.miplan{display:none}}
 .mi>button{background:none;border:0;cursor:pointer;color:var(--ink);font-size:13.5px;
   font-weight:600;padding:9px 9px;border-radius:10px;white-space:nowrap;
   display:inline-flex;align-items:center;gap:4px;min-height:40px}
@@ -176,7 +181,12 @@ body>header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.82);
 /* ---------- layout ---------- */
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:28px;align-items:start;
   padding-block:24px}
-@media(max-width:1020px){.cols{grid-template-columns:1fr;gap:0}.rail{display:none}}
+/* minmax(0,1fr), never a bare 1fr: a bare 1fr is minmax(auto,1fr), and an
+   auto minimum lets a wide child (the package deck) stretch the column
+   instead of scrolling inside it, which drags the whole page sideways. */
+@media(max-width:1020px){.cols{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}}
+#main{min-width:0}
 .rail{position:sticky;top:80px;display:grid;gap:14px}
 .rcard{border:1px solid var(--line);border-radius:var(--r);padding:17px;
   background:linear-gradient(170deg,var(--wash),#fff)}
@@ -944,6 +954,68 @@ body.navopen .fl{opacity:0;pointer-events:none}
 .hook b{font-family:var(--d);font-weight:700;letter-spacing:-.02em}
 .trust a{color:var(--blue);text-underline-offset:3px}
 .trust a:hover{color:var(--aqua)}
+
+/* ---------- the glass deck ----------
+   The director's note: a package must be a plate you can read, not a
+   photograph with a price on it. So each card carries the badge, the
+   itinerary, the controls that move the price, and the two things a
+   visitor actually does next - shortlist it, or send it.
+
+   It scrolls sideways with snap points rather than turning in 3D: a
+   person comparing four packages needs them still, side by side, and
+   needs to be able to reach a dropdown without the card moving away.
+   The ring still exists below for browsing; this is for deciding. */
+.gpcdeck{position:relative;margin-top:18px}
+.gpcrail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;
+  scroll-snap-type:x mandatory;scrollbar-width:thin;
+  scrollbar-color:var(--aqua) transparent}
+.gpcrail::-webkit-scrollbar{height:8px}
+.gpcrail::-webkit-scrollbar-thumb{background:var(--aqua);border-radius:8px}
+.gpcrail::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:8px}
+.gpk{flex:0 0 310px;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  display:flex;flex-direction:column}
+.gpk.on{border-color:var(--aqua)}
+.gpk>.gph{position:relative;flex:0 0 168px;height:168px;background-size:cover;background-position:center}
+.gpk>.gph:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(4,22,36,.88) 0%,rgba(4,22,36,.3) 52%,rgba(4,22,36,.05) 100%)}
+.gpk .gpbadge{position:absolute;top:10px;left:10px;z-index:2;
+  font:600 10.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:rgba(6,26,42,.6);border:1px solid rgba(255,255,255,.3);
+  padding:6px 9px;border-radius:999px}
+.gpk .gpcmp{position:absolute;top:8px;right:8px;z-index:2;cursor:pointer;
+  font:600 11.5px/1 var(--f);color:#fff;background:rgba(6,26,42,.55);
+  border:1px solid rgba(255,255,255,.34);padding:7px 10px;border-radius:999px}
+.gpk .gpcmp[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#042029}
+.gpk .gpcap{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}
+.gpk .gpcap h3{color:#fff;font-size:18px;margin:0}
+.gpk .gpcap p{color:rgba(255,255,255,.84);font-size:12.5px;margin:4px 0 0;line-height:1.35}
+.gpk .gpbd{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gpk .gpacts{display:flex;flex-wrap:wrap;gap:5px}
+.gpk .gpacts span{font:500 11px/1 var(--f);color:var(--body);
+  background:rgba(0,180,166,.1);border:1px solid rgba(0,180,166,.26);
+  padding:5px 8px;border-radius:999px}
+.gpk .gpctl{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:8px}
+.gpk .gplb{font:600 10px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gpk select{width:100%;font:500 13px/1 var(--f);color:var(--ink);padding:7px 8px;
+  border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.76)}
+.gpk select:focus{outline:2px solid var(--aqua);outline-offset:1px}
+.gpk .gptot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.gpk .gpbig{font:700 21px/1 var(--d);color:var(--ink);display:block}
+.gpk .gpsub{font:500 11.5px/1.4 var(--f);color:var(--mute);display:block;margin-top:4px}
+.gpk .gpact2{display:flex;gap:7px;margin-top:10px}
+.gpk .gpact2 button{flex:1}
+.gpchint{font:500 13px/1.5 var(--f);color:var(--mute);margin:10px 0 0}
+.gpbar{position:sticky;bottom:12px;z-index:5;margin-top:12px;
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  background:rgba(7,28,44,.92);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:9px 12px}
+.gpbar.on{display:flex}
+.gpbar .t{font:600 13px/1 var(--f);color:#fff}
+.gpbar .x{font:500 12px/1 var(--f);color:rgba(255,255,255,.75);
+  background:none;border:0;cursor:pointer;text-decoration:underline}
+@media(max-width:620px){ .gpk{flex:0 0 84vw} }
 
 /* ---------- scroll-driven 3D ring ----------
    One ring, every tour on it, turned by the page scroll. The track is a tall
@@ -2415,6 +2487,121 @@ function pdfFromJpeg(dataUrl,wPt,hPt,iw,ih){
   return arr;
 }
 
+/* ---------------- the glass deck ----------------
+   Seven ready-made shapes of trip. Every activity below is a real tour on
+   this site and carries that tour's real published price, so a total here
+   and a total on the tour page can never disagree.
+
+   STAYR and TRANSR are the only invented numbers in this block. They are
+   marked, and they are the two things to confirm with the directors before
+   anyone quotes from this. Everything else is already public. */
+var PACKS=[
+ {k:"couple",badge:"Two of you",n:"Couple Getaway",ph:"sandbank",
+  tag:"Sandbank, sunset dhow, the old town on foot.",
+  gpacts:["nakupenda","nungwi","spice"],days:[3,5,7],def:5},
+ {k:"honeymoon",badge:"Just married",n:"Honeymoon Escape",ph:"island",
+  tag:"Quiet water, a private boat, dinner on the sand.",
+  gpacts:["safari-blue","mnemba-dolphin","nungwi","prison"],days:[5,7],def:7},
+ {k:"diving",badge:"Under water",n:"Diving &amp; Reef",ph:"dolphin",
+  tag:"Mnemba twice, and a reef you will remember.",
+  gpacts:["mnemba-dive","mnemba-dolphin","kayak"],days:[3,5,7],def:5},
+ {k:"family",badge:"With children",n:"Family Island Days",ph:"coast",
+  tag:"Short days, shallow water, tortoises.",
+  gpacts:["prison","nakupenda","jozani"],days:[3,5,7],def:5},
+ {k:"culture",badge:"On foot",n:"Culture &amp; Spice",ph:"stonetown",
+  tag:"The old town, the farms, the cave.",
+  gpacts:["spice","jozani","salaam"],days:[2,3,5],def:3},
+ {k:"newyear",badge:"30 Dec \u2013 2 Jan",n:"New Year on the Water",ph:"dhow",
+  tag:"The last sunset of the year, from a dhow.",
+  gpacts:["nakupenda","nungwi","spice"],days:[3,4],def:4},
+ {k:"drone",badge:"Filmed",n:"Drone &amp; Adrenaline",ph:"people",
+  tag:"Jetski, clear kayak, the whole day cut and handed over.",
+  gpacts:["jetski","kayak","vanishing"],days:[2,3,5],def:3}
+];
+/* PLACEHOLDER, per person per night - CONFIRM BEFORE QUOTING */
+var STAYR=[{k:"none",n:"No room",v:0},{k:"3",n:"3 star",v:55},
+           {k:"4",n:"4 star",v:95},{k:"5",n:"5 star",v:175}];
+/* PLACEHOLDER, whole booking - CONFIRM BEFORE QUOTING */
+var TRANSR=[{k:"none",n:"No transfer",v:0},{k:"airport",n:"Airport",v:35},
+            {k:"private",n:"Private car",v:120}];
+var DECK={};   /* per-package state: days, guests, stay, trans */
+var CMP=[];    /* the shortlist */
+
+function tourById(id){
+  for(var i=0;i<TOURS.length;i++) if(TOURS[i].id===id) return TOURS[i];
+  return null;
+}
+function deckInit(){
+  PACKS.forEach(function(p){
+    if(!DECK[p.k]) DECK[p.k]={days:p.def,guests:2,stay:"none",trans:"none"};
+  });
+}
+function deckCalc(p){
+  var st=DECK[p.k], per=0;
+  p.gpacts.forEach(function(id){ var t=tourById(id); if(t) per+=t.p; });
+  var acts=per*st.guests, nights=Math.max(0,st.days-1), room=0, tr=0;
+  STAYR.forEach(function(x){ if(x.k===st.stay) room=x.v*nights*st.guests; });
+  TRANSR.forEach(function(x){ if(x.k===st.trans) tr=x.v; });
+  var total=acts+room+tr;
+  return {per:per,acts:acts,room:room,tr:tr,nights:nights,total:total,
+          head:st.guests?Math.round(total/st.guests):total};
+}
+function money(n){
+  return "$"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function tzs(n){
+  /* the site's own seven-night tiers imply this rate; six and seven figure
+     numbers are rounded to the nearest thousand so they can be read */
+  var v=Math.round(n*2630/1000)*1000;
+  return "TZS "+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function sel(pk,attr,items,cur){
+  return '<select data-dk="'+pk+'" data-at="'+attr+'">'+items.map(function(it){
+    var k=(it.k!==undefined)?it.k:it, n=(it.n!==undefined)?it.n:(it+" days");
+    return '<option value="'+k+'"'+(String(k)===String(cur)?' selected':'')+'>'+n+'</option>';
+  }).join("")+'</select>';
+}
+function pkBody(p){
+  var st=DECK[p.k], c=deckCalc(p);
+  return '<div class="gpacts">'+p.gpacts.map(function(id){
+      var t=tourById(id); return t?'<span>'+t.n+'</span>':''; }).join("")+'</div>'
+   +'<div class="gpctl"><span class="gplb">Days</span>'+sel(p.k,"days",p.days,st.days)+'</div>'
+   +'<div class="gpctl"><span class="gplb">Guests</span>'
+   +sel(p.k,"guests",[1,2,3,4,5,6,8,10,12].map(function(g){
+        return {k:g,n:g+(g===1?" guest":" guests")};}),st.guests)+'</div>'
+   +'<div class="gpctl"><span class="gplb">Stay</span>'+sel(p.k,"stay",STAYR,st.stay)+'</div>'
+   +'<div class="gpctl"><span class="gplb">Transfer</span>'+sel(p.k,"trans",TRANSR,st.trans)+'</div>'
+   +'<div class="gptot"><b class="gpbig">'+money(c.total)+'</b>'
+   +'<span class="gpsub">'+tzs(c.total)+' &middot; '+st.days+' days &middot; '
+   +st.guests+' guests &middot; '+money(c.head)+' per person</span>'
+   +'<div class="gpact2"><button class="b y sm" data-dbook="'+p.k+'">Book</button>'
+   +'<button class="b o sm" data-dshare="'+p.k+'">Share</button></div></div>';
+}
+function deckHtml(){
+  deckInit();
+  return '<section class="s"><span class="eye">Tourism &amp; Experiences</span>'
+  +'<h2 class="dsp" style="font-size:clamp(28px,4.4vw,46px);margin:9px 0 10px">'
+  +'Packages, priced as you change them</h2>'
+  +'<p class="lede">Scroll the glass deck. Tick &ldquo;Compare&rdquo; on packages to '
+  +'shortlist for group discussion, or tap Share / Book.</p>'
+  +'<div class="gpcdeck"><div class="gpcrail" id="gpcrail">'
+  +PACKS.map(function(p){
+     return '<article class="gpk" id="gpk-'+p.k+'" data-k="'+p.k+'">'
+      +'<div class="gph" '+bg(p.ph)+'>'
+      +'<span class="gpbadge">'+p.badge+'</span>'
+      +'<button class="gpcmp" data-cmp="'+p.k+'" aria-pressed="false">+ Compare</button>'
+      +'<span class="gpcap"><h3>'+p.n+'</h3><p>'+p.tag+'</p></span></div>'
+      +'<div class="gpbd" id="gpbd-'+p.k+'">'+pkBody(p)+'</div></article>';
+   }).join("")
+  +'</div>'
+  +'<div class="gpbar" id="gpbar"><span class="t" id="cmpt"></span>'
+  +'<button class="b y sm" id="cmpgo">Send the shortlist</button>'
+  +'<button class="x" id="cmpclr">Clear</button></div>'
+  +'<p class="gpchint">Room and transfer rates are provisional and marked in '
+  +'the code. Activity prices are the published ones.</p>'
+  +'</div></section>';
+}
+
 /* ---------------- the 3D ring ----------------
    Geometry, for any number of panels rather than a fixed twelve, so adding or
    retiring a tour keeps the ring closed instead of leaving a gap:
@@ -2484,6 +2671,110 @@ function ringHtml(){
    }).join("")
   +'</div>'
   +'</div></div></section>';
+}
+
+function wireDeck(){
+  var rail=document.getElementById("gpcrail");
+  if(!rail) return;
+  CMP=[];
+  function repaint(k){
+    var p=null; PACKS.forEach(function(x){ if(x.k===k) p=x; });
+    var box=document.getElementById("gpbd-"+k);
+    if(p&&box) box.innerHTML=pkBody(p);
+  }
+  function bar(){
+    var b=document.getElementById("gpbar"), t=document.getElementById("cmpt");
+    if(!b||!t) return;
+    if(!CMP.length){ b.classList.remove("on"); return; }
+    b.classList.add("on");
+    var sum=0;
+    CMP.forEach(function(k){ PACKS.forEach(function(p){
+      if(p.k===k) sum+=deckCalc(p).total; }); });
+    t.textContent=CMP.length+(CMP.length===1?" package":" packages")
+      +" shortlisted \u00b7 "+money(sum);
+  }
+  /* One listener on the rail rather than one per control: the card bodies are
+     rebuilt on every change, and handlers bound to them would die with them. */
+  rail.addEventListener("change",function(e){
+    var el=e.target.closest ? e.target.closest("select[data-dk]") : null;
+    if(!el) return;
+    var k=el.getAttribute("data-dk"), at=el.getAttribute("data-at");
+    var v=el.value;
+    DECK[k][at]=(at==="days"||at==="guests")?parseInt(v,10):v;
+    repaint(k); bar();
+  });
+  rail.addEventListener("click",function(e){
+    var t=e.target;
+    var c=t.closest?t.closest("[data-cmp]"):null;
+    if(c){
+      var k=c.getAttribute("data-cmp"), i=CMP.indexOf(k);
+      if(i<0){ CMP.push(k); c.setAttribute("aria-pressed","true");
+               c.textContent="\u2713 Compared";
+               document.getElementById("gpk-"+k).classList.add("on"); }
+      else   { CMP.splice(i,1); c.setAttribute("aria-pressed","false");
+               c.textContent="+ Compare";
+               document.getElementById("gpk-"+k).classList.remove("on"); }
+      bar(); return;
+    }
+    var bk=t.closest?t.closest("[data-dbook]"):null;
+    if(bk){ deckSend([bk.getAttribute("data-dbook")],"book"); return; }
+    var sh=t.closest?t.closest("[data-dshare]"):null;
+    if(sh){ deckSend([sh.getAttribute("data-dshare")],"share"); return; }
+  });
+  var go=document.getElementById("cmpgo"), clr=document.getElementById("cmpclr");
+  if(go) go.onclick=function(){ if(CMP.length) deckSend(CMP.slice(),"share"); };
+  if(clr) clr.onclick=function(){
+    CMP.slice().forEach(function(k){
+      var b=rail.querySelector('[data-cmp="'+k+'"]');
+      if(b){ b.setAttribute("aria-pressed","false"); b.textContent="+ Compare"; }
+      var card=document.getElementById("gpk-"+k);
+      if(card) card.classList.remove("on");
+    });
+    CMP=[]; bar();
+  };
+  bar();
+}
+
+/* Plain text, because it has to survive WhatsApp, Instagram, a Gmail body and
+   an SMS without any of them mangling it. The send sheet already on this site
+   takes it from here. */
+function deckText(keys){
+  var out=["First Gen Company Limited \u2014 Zanzibar",""], grand=0;
+  keys.forEach(function(k){
+    PACKS.forEach(function(p){
+      if(p.k!==k) return;
+      var st=DECK[k], c=deckCalc(p);
+      out.push(plain(p.n));
+      out.push("  "+st.days+" days, "+st.guests+" guests");
+      p.gpacts.forEach(function(id){
+        var t=tourById(id);
+        if(t) out.push("  - "+plain(t.n)+"  $"+t.p+" per person");
+      });
+      var sn=""; STAYR.forEach(function(x){ if(x.k===st.stay) sn=x.n; });
+      var tn=""; TRANSR.forEach(function(x){ if(x.k===st.trans) tn=x.n; });
+      if(c.room) out.push("  Accommodation ("+sn+", "+c.nights+" nights)  "+money(c.room));
+      if(c.tr)   out.push("  Transfer ("+tn+")  "+money(c.tr));
+      out.push("  TOTAL "+money(c.total)+"  /  "+tzs(c.total));
+      out.push("  "+money(c.head)+" per person");
+      out.push("");
+      grand+=c.total;
+    });
+  });
+  if(keys.length>1){ out.push("ALL "+keys.length+" PACKAGES: "+money(grand)); out.push(""); }
+  out.push("Room and transfer rates are provisional.");
+  out.push("Money goes to the company account only. If anyone asks you to send");
+  out.push("it to a personal mobile money number, it is not us.");
+  out.push("firstgenhub.com");
+  return out.join("\n");
+}
+function deckSend(keys,mode){
+  var txt=deckText(keys);
+  if(mode==="book"&&typeof openSend==="function"){ openSend(txt); return; }
+  if(typeof openSend==="function"){ openSend(txt); return; }
+  if(navigator.share){ navigator.share({title:"First Gen packages",text:txt}); return; }
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt);
+    alert("Copied. Paste it into WhatsApp, Instagram or an email."); return; }
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
 }
 
 function ringStop(){
@@ -3134,6 +3425,10 @@ tours:function(){return ''
 },
 
 packages:function(){return ''
++deckHtml()
++'<section class="s" style="padding-top:0"><span class="eye g">Browse</span>'
++'<h2 class="dsp" style="font-size:clamp(24px,3.4vw,34px);margin:8px 0 2px">'
++'Or turn the ring</h2></section>'
 +ringHtml()
 +'<section class="s"><span class="eye">Tourism &amp; Experiences</span>'
 +'<h1 class="dsp" style="font-size:clamp(32px,5vw,54px);margin:9px 0 12px">Packages</h1>'
@@ -3488,7 +3783,7 @@ menu.innerHTML=NAV.map(function(n){
   return '<div class="mi" data-mi="'+n.id+'"><button class="nv" data-dd="'+n.id+'">'+n.t
    +'<span class="cv">&#9660;</span></button><div class="dd'+(n.wide?' wide':'')+'">'
    +ddInner(n.sub)+'</div></div>';}).join("")
- +'<div class="mi"><button class="nv" data-go="plan">'+L("plan")+'</button></div>';
+ +'<div class="mi miplan"><button class="nv" data-go="plan">'+L("plan")+'</button></div>';
   menu.querySelectorAll(".nv").forEach(function(b){
     var id=b.dataset.go||b.dataset.dd;
     if(id&&id!=="plan"){
@@ -3566,7 +3861,7 @@ function go(v){
   window.scrollTo({top:0,behavior:"instant"});
   wire(); reveal();
   ringStop();                       /* the old ring's loop dies with its view */
-  if(v==="packages") wireRing();
+  if(v==="packages"){ wireDeck(); wireRing(); }
   if(v==="free") wireFree();
   if(v==="lab") wireLab();
   if(tour) wireBooking(tour);
@@ -4214,6 +4509,6 @@ document.getElementById("revForm").addEventListener("submit",async function(e){
   }catch(e){}
 })();
 </script>
-<!-- fg-build 2026-12-22 -->
+<!-- fg-build 2026-12-24 -->
 </body>
 </html>
