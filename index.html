@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- was noindex,nofollow - which told Google to ignore the whole site -->
+<!-- indexing was previously switched off here; it is on now -->
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://firstgenhub.com/">
 <title>First Gen &mdash; Tourism Meets Intelligence | Zanzibar</title>
@@ -1100,6 +1100,39 @@ body.pkopen .fl{display:none}
   border:0;font-weight:700}
 .gpact2 .b:hover{filter:brightness(1.06)}
 
+/* ---------- the seven steps, as a grid ----------
+   Seven stacked rows read as a form to be endured. The same seven as small
+   tiles read as "that is all?" - which is the honest message, because each
+   step really is one question. The eighth tile is the way in. */
+.facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.facts span{font:600 12px/1 var(--f);color:var(--body);padding:8px 12px;
+  border-radius:999px;background:rgba(0,180,166,.1);
+  border:1px solid rgba(0,180,166,.3)}
+.facts span:before{content:"\2713";color:var(--aqua);font-weight:800;margin-right:6px}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.sx{position:relative;text-align:left;padding:17px 15px 16px;border-radius:var(--r);
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .2s ease,border-color .2s ease}
+.sx:hover{transform:translateY(-2px);border-color:var(--aqua)}
+.sx .n{position:absolute;top:13px;right:14px;font:700 13px/1 var(--d);
+  color:var(--mute)}
+.sx .g{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+  background:rgba(0,180,166,.14);color:#0a6f69;margin-bottom:11px}
+.sx .g svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.sx b{display:block;font:700 14.5px/1.25 var(--f);color:var(--ink)}
+.sx em{display:block;font:500 12.5px/1.4 var(--f);color:var(--mute);font-style:normal;
+  margin-top:4px}
+.sx.go2{cursor:pointer;background:linear-gradient(150deg,#0b7f77,#065f63);
+  border-color:rgba(0,180,166,.6)}
+.sx.go2 .g{background:rgba(255,255,255,.16);color:#fff}
+.sx.go2 b{color:#fff}
+.sx.go2 em{color:rgba(234,246,246,.78)}
+.sx.go2:hover{filter:brightness(1.08)}
+@media(max-width:980px){.stg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.stg{grid-template-columns:repeat(2,1fr)}}
+
 /* ---------- add-an-activity strip ----------
    This replaced the ring. The ring showed the thirteen tours; so does this,
    but tapping one puts it INTO the package in the middle of the deck and the
@@ -1849,15 +1882,26 @@ var TEAM=[
  {n:"Ibrahim E. Mgata",r:"Tourism Manager",q:"MSc Marine Biology &middot; UDSM-IMS"},
  {n:"Edward K. Paul",r:"Financial &amp; Administration Officer",q:"MSc Marine Sciences &middot; UDSM-IMS"}
 ];
+/* Title, four words, and the glyph. The long sentences moved into the
+   builder itself, where they are actually needed. */
 var STEPS=[
- ["Travel dates and visitors","When you arrive, when you leave, how many of you."],
- ["Accommodation","Where on the island you want to be, and what standard of room."],
- ["Tours and activities","Pick from the catalogue, or describe the kind of day you want."],
- ["Transport","Airport transfers, a car with a driver, or a boat."],
- ["Additional services","Dietary needs, accessibility, a photographer, anything else."],
- ["Budget range","Optional, but it lets us build something real."],
- ["Review and submit","You see the selections and the estimate before anything is sent."]
+ ["Dates and visitors","Arrive, leave, how many","cal"],
+ ["Accommodation","Where, and what standard","bed"],
+ ["Tours and activities","From the catalogue, or describe it","sun"],
+ ["Transport","Transfers, a car, a boat","car"],
+ ["Extras","Diet, access, a photographer","star"],
+ ["Budget","Optional, but it helps","tag"],
+ ["Review","See it all before you send","check"]
 ];
+var STIC={
+ cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+ bed:'<path d="M3 18v-9M3 13h18v5M3 13a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4M21 18v2M3 20v-2"/><circle cx="8" cy="11" r="1.6"/>',
+ sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>',
+ car:'<path d="M4 16.5h16M5.5 16.5v2M18.5 16.5v2M3.5 16.5l1.6-5.6A2 2 0 0 1 7 9.5h10a2 2 0 0 1 1.9 1.4l1.6 5.6"/><circle cx="7.5" cy="13.6" r="1.1"/><circle cx="16.5" cy="13.6" r="1.1"/>',
+ star:'<path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/>',
+ tag:'<path d="M3 11.5V4.5a1.5 1.5 0 0 1 1.5-1.5h7l9 9-8.5 8.5z"/><circle cx="7.8" cy="7.8" r="1.4"/>',
+ check:'<path d="M20 7L10 17l-5-5"/>'
+};
 var GALLERY=[
  {ph:"stonetown", c:"Stone Town",  t:"The old town from the air", g:"Culture"},
  {ph:"dolphin",   c:"Mnemba",      t:"Swimming with wild dolphins", g:"Marine life"},
@@ -4289,9 +4333,18 @@ packages:function(){return ''
 +'<section class="s"><div class="sh rv"><div><span class="eye g">Custom</span>'
 +'<h2 class="dsp">The seven steps</h2></div><p class="lede">One long form puts people off. '
 +'This asks a little at a time and shows the estimate at the end.</p></div>'
-+'<div class="steps">'+STEPS.map(function(s){
-  return '<div class="st rv"><div><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div></div>';}).join("")
-+'</div><p style="margin-top:16px"><button class="b p" data-go="plan">Build my trip</button></p>'
++'<div class="facts"><span>No account</span><span>No deposit</span>'
++'<span>An estimate at the end</span><span>About two minutes</span></div>'
++'<div class="stg">'+STEPS.map(function(s,i){
+  return '<div class="sx"><span class="n">'+(i+1)+'</span>'
+   +'<span class="g"><svg viewBox="0 0 24 24">'+(STIC[s[2]]||"")+'</svg></span>'
+   +'<b>'+s[0]+'</b><em>'+s[1]+'</em></div>';}).join("")
+/* the eighth cell is the door, so the grid finishes on an action rather
+   than trailing off after the seventh explanation */
++'<button class="sx go2" data-go="plan"><span class="g"><svg viewBox="0 0 24 24">'
++'<path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'
++'<b>Start now</b><em>Your estimate in two minutes</em></button>'
++'</div>'
 +'</section>';
 },
 
