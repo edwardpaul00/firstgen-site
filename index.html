@@ -955,6 +955,90 @@ body.navopen .fl{opacity:0;pointer-events:none}
 .trust a{color:var(--blue);text-underline-offset:3px}
 .trust a:hover{color:var(--aqua)}
 
+/* ---------- the one-button sheet ----------
+   Deep water, not white paper. A sheet that opens over a tourism site should
+   feel like the place, and a dark panel also stops the page behind it
+   competing for attention. The channels are tiles with their own colour and
+   a plain glyph each - never a brand's actual logo, which is theirs. */
+.pksw{position:fixed;inset:0;z-index:1200;display:none;align-items:flex-end;
+  justify-content:center;background:rgba(2,12,20,.62);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.pksw.open{display:flex}
+body.pkopen .fl{display:none}
+.pks{position:relative;width:min(560px,100%);max-height:94vh;overflow:auto;
+  color:#eaf6f6;border-radius:26px 26px 0 0;scrollbar-width:none;
+  background:linear-gradient(175deg,#0c3345 0%,#072736 42%,#04161f 100%);
+  border:1px solid rgba(255,255,255,.1);border-bottom:0;
+  animation:pkup .3s cubic-bezier(.22,.9,.3,1)}
+.pks::-webkit-scrollbar{display:none}
+@keyframes pkup{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:720px){ .pksw{align-items:center}
+  .pks{border-radius:24px;max-height:90vh;border-bottom:1px solid rgba(255,255,255,.1)} }
+.pks>.x{position:absolute;top:13px;right:13px;z-index:4;width:38px;height:38px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.3);cursor:pointer;
+  background:rgba(4,18,28,.5);color:#fff;font-size:19px;line-height:1;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pks .hd{position:relative;height:200px;background-size:cover;background-position:center}
+.pks .hd:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,
+  #0c3345 1%,rgba(12,51,69,.72) 34%,rgba(12,51,69,.12) 74%,rgba(12,51,69,0))}
+.pks .bg2{position:absolute;top:14px;left:15px;z-index:2;font:600 10.5px/1 var(--f);
+  letter-spacing:.13em;text-transform:uppercase;color:#fff;padding:7px 11px;
+  border-radius:999px;background:rgba(4,18,28,.5);border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pks .tt{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;display:block}
+.pks .tt h3{color:#fff;font-size:27px;margin:0 0 6px;letter-spacing:-.02em}
+.pks .pz{display:block;font:700 30px/1 var(--d);
+  background:linear-gradient(97deg,#ffd27a,#f6964b 62%,#ef7f55);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.pks .pz i{display:block;font:500 12px/1.4 var(--f);color:rgba(234,246,246,.76);
+  font-style:normal;margin-top:6px;-webkit-text-fill-color:rgba(234,246,246,.76)}
+.pks .bdy{padding:18px 17px 24px}
+.pks .eye{color:#7fd4cd}
+.pks .sub{font-size:13px;color:rgba(234,246,246,.68);margin:5px 0 10px;line-height:1.5}
+.rowz{display:grid;gap:9px;margin-top:9px}
+.rowz.two{grid-template-columns:1fr 1fr}
+/* two columns is one too many once the label has to wrap */
+@media(max-width:480px){.rowz.two{grid-template-columns:1fr}}
+.pkb{display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  padding:13px 14px;border-radius:15px;color:#eaf6f6;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.pkb:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);
+  transform:translateY(-1px)}
+.pkb .ic{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08)}
+.pkb .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.pkb .lb2{min-width:0}
+.pkb b{display:block;font:700 14.5px/1.2 var(--f);color:#fff}
+.pkb em{display:block;font:500 11.5px/1.35 var(--f);color:rgba(234,246,246,.6);
+  font-style:normal;margin-top:3px}
+/* the one warm thing on the panel, so the eye lands on it */
+.pkb.hot{background:linear-gradient(97deg,#ffcf72,#f2924d 58%,#ec7f57);
+  border-color:rgba(255,214,140,.65)}
+.pkb.hot b,.pkb.hot em{color:#2a1403}
+.pkb.hot em{color:rgba(42,20,3,.72)}
+.pkb.hot .ic{background:rgba(42,20,3,.14);color:#2a1403}
+.pkb.aq .ic{background:rgba(0,180,166,.2);color:#6fe0d4}
+.pkb.gr .ic{background:rgba(37,211,102,.18);color:#56e08c}
+.shp{display:flex;gap:7px;margin-top:8px}
+.shp button{flex:1;cursor:pointer;padding:9px 6px;border-radius:10px;
+  font:600 11.5px/1 var(--f);color:rgba(234,246,246,.7);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13)}
+.shp button.on{color:#042029;background:var(--aqua);border-color:var(--aqua)}
+.mini2{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.12)}
+.mini2 span{font:500 11.5px/1 var(--f);color:rgba(234,246,246,.78);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  border-radius:999px;padding:6px 9px}
+.mini2 b{color:#fff}
+.pks .note2{font-size:11.5px;color:rgba(234,246,246,.52);margin-top:14px;line-height:1.5}
+/* the plate's single action: one warm pill, like the reference */
+.gpact2 .b{width:100%;justify-content:center;
+  background:linear-gradient(97deg,#ffcf72,#f2924d 58%,#ec7f57);color:#2a1403;
+  border:0;font-weight:700}
+.gpact2 .b:hover{filter:brightness(1.06)}
+
 /* ---------- add-an-activity strip ----------
    This replaced the ring. The ring showed the thirteen tours; so does this,
    but tapping one puts it INTO the package in the middle of the deck and the
@@ -1878,6 +1962,11 @@ function sendWays(msg,subject){
     go:function(){copyText(msg);window.open("https://instagram.com/"+IGNAME,"_blank");}},
    {k:"tg",  n:"Telegram",  d:"If WhatsApp is blocked where you are",
     go:function(){window.open("https://t.me/"+TGNAME,"_blank");}},
+   /* TikTok has no share-a-link endpoint at all, so pretending otherwise
+      would just fail silently. We copy the words and open the app; the
+      poster image below is the thing people actually post. */
+   {k:"tt",  n:"TikTok",    d:"We copy the caption, you post the poster",
+    go:function(){copyText(msg);window.open("https://www.tiktok.com/upload","_blank");}},
    {k:"tel", n:"Call us",   d:TEL,
     go:function(){window.location.href="tel:"+TEL;}},
    {k:"copy",n:"Copy the message", d:"Paste it wherever you like",
@@ -2659,8 +2748,8 @@ function pkBody(p){
    +'<div class="gptot"><b class="gpbig">'+money(c.total)+'</b>'
    +'<span class="gpsub">'+tzs(c.total)+' &middot; '+st.days+' days &middot; '
    +st.guests+' guests &middot; '+money(c.head)+' per person</span>'
-   +'<div class="gpact2"><button class="b y sm" data-dbook="'+p.k+'">Book</button>'
-   +'<button class="b o sm" data-dshare="'+p.k+'">Share</button></div></div>';
+   +'<div class="gpact2"><button class="b y" data-dgo="'+p.k+'">'
+   +'Book or share this</button></div></div>';
 }
 function deckHtml(){
   deckInit();
@@ -2998,10 +3087,8 @@ function wireDeck(){
                document.getElementById("gpk-"+k).classList.remove("on"); }
       bar(); return;
     }
-    var bk=t.closest?t.closest("[data-dbook]"):null;
-    if(bk){ deckSend([bk.getAttribute("data-dbook")],"book"); return; }
-    var sh=t.closest?t.closest("[data-dshare]"):null;
-    if(sh){ deckSend([sh.getAttribute("data-dshare")],"share"); return; }
+    var gobtn=t.closest?t.closest("[data-dgo]"):null;
+    if(gobtn){ openPackSheet(gobtn.getAttribute("data-dgo")); return; }
     var rm=t.closest?t.closest("[data-rmx]"):null;
     if(rm){
       var pk=rm.getAttribute("data-pk"), rid=rm.getAttribute("data-rmx");
@@ -3022,6 +3109,385 @@ function wireDeck(){
     CMP=[]; bar();
   };
   bar();
+}
+
+/* A package expressed in the shape drawPlan() already knows how to draw, so
+   the poster, the PDF and the trip card all come off one piece of artwork
+   instead of three that drift apart. */
+function packJob(p){
+  var st=DECK[p.k]||{}, c=deckCalc(p);
+  var ids=p.gpacts.concat(st.extra||[]);
+  var sn=""; STAYR.forEach(function(x){ if(x.k===st.stay) sn=x.n; });
+  var tn=""; TRANSR.forEach(function(x){ if(x.k===st.trans) tn=x.n; });
+  var ex=[];
+  if(c.room) ex.push(sn+", "+c.nights+" night"+(c.nights===1?"":"s"));
+  if(c.tr)   ex.push(tn+" transfer");
+  return {
+    ref:"PK-"+p.k.toUpperCase().slice(0,4)+"-"+String(c.total),
+    total:money(c.total),
+    when:st.days+" days \u00b7 "+st.guests+" guest"+(st.guests===1?"":"s")
+         +" \u00b7 "+money(c.head)+" per person",
+    days:ids.map(function(id){
+      var t=tourById(id);
+      return t?{n:plain(t.n),p:"$"+t.p+" per person"}:null;
+    }).filter(Boolean),
+    stops:ids.map(function(id){
+      var st2=(typeof stopsOf==="function")?stopsOf(id):[];
+      return st2.length?st2[st2.length-1]:null;
+    }).filter(Boolean),
+    extra:ex.join(". ")
+  };
+}
+
+/* ================= the social poster =================
+   A quote sheet and a story poster are not the same object. The quote has to
+   be complete; the poster has to be read at arm's length in two seconds while
+   somebody's thumb is already moving. So this is its own artwork: one photo,
+   one number, three lines, and the handle. Nothing else.
+
+   Three shapes, because the platforms are not the same either:
+     story 1080x1920  Instagram and TikTok stories, WhatsApp status
+     post  1080x1350  the Instagram feed
+     wide  1200x675   X, Facebook, a link preview
+   =================================================================== */
+function rr(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+}
+function wrapLines(c,txt,maxw){
+  var words=String(txt).split(" "), lines=[], line="";
+  for(var i=0;i<words.length;i++){
+    var t=line?line+" "+words[i]:words[i];
+    if(c.measureText(t).width>maxw && line){ lines.push(line); line=words[i]; }
+    else line=t;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+/* shrink until it fits the box, rather than letting a long name run off */
+function fitFont(c,txt,maxw,maxLines,start,weight,fam){
+  var sz=start;
+  for(;;){
+    c.font=weight+" "+Math.round(sz)+"px "+fam;
+    var ls=wrapLines(c,txt,maxw);
+    if(ls.length<=maxLines || sz<start*0.52) return {size:sz,lines:ls};
+    sz*=0.94;
+  }
+}
+
+async function drawSocial(cv,p,shape){
+  var W=cv.width,H=cv.height,c=cv.getContext("2d");
+  var wide=(shape==="wide");
+  var D="'Space Grotesk','DM Sans',system-ui,sans-serif";
+  var U="'DM Sans',system-ui,sans-serif";
+  var st=DECK[p.k]||{}, calc=deckCalc(p);
+  var ids=p.gpacts.concat(st.extra||[]);
+  var M=Math.round(W*(wide?0.055:0.078));
+
+  c.fillStyle="#04161f"; c.fillRect(0,0,W,H);
+
+  /* ---- the photograph ---- */
+  var imgW=wide?Math.round(W*0.52):W, imgH=wide?H:Math.round(H*0.70);
+  try{
+    var im=await loadImg(PH[p.ph]);
+    var sc=Math.max(imgW/im.width,imgH/im.height);
+    var dw=im.width*sc, dh=im.height*sc;
+    c.save(); c.beginPath(); c.rect(0,0,imgW,imgH); c.clip();
+    c.drawImage(im,(imgW-dw)/2,(imgH-dh)*0.42,dw,dh);
+    c.restore();
+  }catch(e){
+    var sg=c.createLinearGradient(0,0,0,imgH);
+    sg.addColorStop(0,"#17849a"); sg.addColorStop(1,"#0b4a5c");
+    c.fillStyle=sg; c.fillRect(0,0,imgW,imgH);
+  }
+  if(wide){
+    var fg=c.createLinearGradient(0,0,imgW,0);
+    fg.addColorStop(0,"rgba(4,22,31,0)"); fg.addColorStop(.6,"rgba(4,22,31,.6)");
+    fg.addColorStop(1,"#04161f"); c.fillStyle=fg; c.fillRect(0,0,imgW,H);
+  } else {
+    /* the long fade that carries the picture into the type */
+    var fg2=c.createLinearGradient(0,imgH*0.34,0,imgH);
+    fg2.addColorStop(0,"rgba(4,22,31,0)"); fg2.addColorStop(.45,"rgba(4,22,31,.6)");
+    fg2.addColorStop(1,"#04161f"); c.fillStyle=fg2;
+    c.fillRect(0,imgH*0.34,W,imgH*0.66+2);
+    /* and a short one at the top so the masthead never sits on bright sky */
+    var tg=c.createLinearGradient(0,0,0,H*0.16);
+    tg.addColorStop(0,"rgba(4,22,31,.62)"); tg.addColorStop(1,"rgba(4,22,31,0)");
+    c.fillStyle=tg; c.fillRect(0,0,W,H*0.16);
+  }
+
+  /* ---- masthead ---- */
+  var mx=wide?Math.round(W*0.55):M;
+  var mastY=M;
+  c.fillStyle="#fff"; c.font="700 "+Math.round(W*0.034)+"px "+D;
+  c.fillText("FIRST GEN",mx,mastY+W*0.028);
+  c.fillStyle="rgba(234,246,246,.74)"; c.font="500 "+Math.round(W*0.0145)+"px "+U;
+  c.fillText("ZANZIBAR  \u00b7  TOURISM MEETS INTELLIGENCE",mx,mastY+W*0.052);
+
+  c.font="700 "+Math.round(W*0.0165)+"px "+U;
+  var bt=plain(p.badge).toUpperCase(), bw=c.measureText(bt).width+W*0.046;
+  var bh=Math.round(W*0.047), bx=wide?M:(W-M-bw);
+  c.fillStyle="rgba(4,22,31,.5)"; rr(c,bx,M,bw,bh,bh/2); c.fill();
+  c.strokeStyle="rgba(255,255,255,.42)"; c.lineWidth=Math.max(1,W*0.0014); c.stroke();
+  c.fillStyle="#fff"; c.textAlign="center"; c.fillText(bt,bx+bw/2,M+bh*0.66);
+  c.textAlign="left";
+
+  /* ================= laid out from the BOTTOM up =================
+     A poster that flows from the top leaves a hole at the bottom on a 9:16
+     frame. Measuring the blocks first and stacking them upwards from the
+     footer means the frame is always filled, whatever the name's length. */
+  var colW=wide?(W-mx-M):(W-M*2);
+  var fy=H-M-W*(wide?0.016:0.022);                 /* footer baseline */
+  var gapL=W*(wide?0.030:0.040);
+
+  /* price block */
+  var priceSz=Math.round(W*(wide?0.068:0.122));
+  var metaSz=Math.round(W*(wide?0.0165:0.023));
+  var priceH=priceSz+metaSz*2.0;
+
+  /* pills */
+  var pillSz=Math.round(W*(wide?0.0155:0.0205));
+  var ph2=Math.round(W*(wide?0.040:0.054));
+  c.font="600 "+pillSz+"px "+U;
+  var rows=[[]], cw=0, maxRows=wide?1:3;
+  for(var i=0;i<ids.length;i++){
+    var t=tourById(ids[i]); if(!t) continue;
+    var lbl=plain(t.n), pw=c.measureText(lbl).width+W*0.042;
+    if(cw+pw>colW && rows[rows.length-1].length){
+      if(rows.length>=maxRows) break;
+      rows.push([]); cw=0;
+    }
+    rows[rows.length-1].push({l:lbl,w:pw}); cw+=pw+W*0.012;
+  }
+  var pillsH=rows.length*ph2+(rows.length-1)*W*0.012;
+
+  /* tagline + name */
+  var tagSz=Math.round(W*(wide?0.019:0.0255));
+  c.font="500 "+tagSz+"px "+U;
+  var tagLines=wrapLines(c,plain(p.tag),colW).slice(0,wide?1:2);
+  var tagH=tagLines.length*tagSz*1.35;
+  var f=fitFont(c,plain(p.n),colW,wide?2:3,W*(wide?0.056:0.093),"700",D);
+  var nameH=f.lines.length*f.size*1.04;
+
+  var yPrice,yPills,yTag,yName;
+  if(wide){
+    yName  = mastY + W*0.068;
+    yTag   = yName + nameH + W*0.008;
+    yPills = yTag + tagH + gapL*0.55;
+    yPrice = yPills + pillsH + gapL*0.55;
+  } else {
+    yPrice = fy - W*0.064 - priceH;
+    yPills = yPrice - gapL - pillsH;
+    yTag   = yPills - gapL*0.84 - tagH;
+    yName  = yTag - W*0.016 - nameH;
+  }
+
+  /* name */
+  c.fillStyle="#fff";
+  f.lines.forEach(function(l,i){ c.font="700 "+Math.round(f.size)+"px "+D;
+    c.fillText(l,mx,yName+f.size*1.04*(i+1)-f.size*0.22); });
+  /* tagline */
+  c.font="500 "+tagSz+"px "+U; c.fillStyle="rgba(234,246,246,.84)";
+  tagLines.forEach(function(l,i){ c.fillText(l,mx,yTag+tagSz*1.35*(i+1)-tagSz*0.3); });
+  /* pills */
+  c.font="600 "+pillSz+"px "+U;
+  rows.forEach(function(row,ri){
+    var x=mx, yy=yPills+ri*(ph2+W*0.012);
+    row.forEach(function(it){
+      c.fillStyle="rgba(0,180,166,.15)"; rr(c,x,yy,it.w,ph2,ph2/2); c.fill();
+      c.strokeStyle="rgba(0,180,166,.52)"; c.lineWidth=Math.max(1,W*0.0013); c.stroke();
+      c.fillStyle="#bdf0ea"; c.fillText(it.l,x+W*0.021,yy+ph2*0.66);
+      x+=it.w+W*0.012;
+    });
+  });
+  /* the number */
+  var glow=c.createRadialGradient(mx+W*0.11,yPrice+priceSz*0.55,0,
+                                  mx+W*0.11,yPrice+priceSz*0.55,W*0.34);
+  glow.addColorStop(0,"rgba(242,146,77,.26)"); glow.addColorStop(1,"rgba(242,146,77,0)");
+  c.fillStyle=glow; c.fillRect(0,yPrice-W*0.14,W,priceH+W*0.3);
+  var pg=c.createLinearGradient(mx,yPrice,mx+W*0.56,yPrice);
+  pg.addColorStop(0,"#ffd27a"); pg.addColorStop(.6,"#f6964b"); pg.addColorStop(1,"#ef7f55");
+  c.fillStyle=pg; c.font="700 "+priceSz+"px "+D;
+  c.fillText(money(calc.total),mx,yPrice+priceSz*0.84);
+  c.fillStyle="rgba(234,246,246,.76)"; c.font="500 "+metaSz+"px "+U;
+  c.fillText(st.days+" days  \u00b7  "+st.guests+" guests  \u00b7  "+money(calc.head)+" each",
+             mx,yPrice+priceSz*0.84+metaSz*1.75);
+
+  /* footer */
+  c.strokeStyle="rgba(255,255,255,.16)"; c.lineWidth=Math.max(1,W*0.0013);
+  c.beginPath(); c.moveTo(mx,fy-W*(wide?0.030:0.040));
+  c.lineTo(W-M,fy-W*(wide?0.030:0.040)); c.stroke();
+  var hSz=Math.round(W*(wide?0.020:0.028)), rSz=Math.round(W*(wide?0.0155:0.0215));
+  c.font="700 "+hSz+"px "+U; var hW=c.measureText("@"+IGNAME).width;
+  c.font="500 "+rSz+"px "+U;
+  var right="DM to book  \u00b7  firstgenhub.com";
+  /* if the two would touch in a narrow column, the domain alone is enough */
+  if(hW+c.measureText(right).width+W*0.03>(W-M-mx)) right="firstgenhub.com";
+  c.fillStyle="#00B4A6"; c.font="700 "+hSz+"px "+U; c.fillText("@"+IGNAME,mx,fy);
+  c.fillStyle="rgba(234,246,246,.62)"; c.font="500 "+rSz+"px "+U;
+  c.textAlign="right"; c.fillText(right,W-M,fy); c.textAlign="left";
+}
+
+/* draw to a canvas of the right shape */
+async function posterCanvas(p,shape){
+  var sz={story:[1080,1920],post:[1080,1350],wide:[1200,675]}[shape]||[1080,1920];
+  var cv=document.createElement("canvas");
+  cv.width=sz[0]; cv.height=sz[1];
+  await drawSocial(cv,p,shape);
+  return cv;
+}
+
+/* The only route that genuinely reaches Instagram and TikTok from a web page
+   is the operating system's own share sheet, and only when it is handed a
+   FILE. Text alone gets refused by both. So: draw the poster, hand over the
+   image, and let the phone offer every app that accepts a picture. */
+async function sharePoster(p,btn,shape){
+  var lab=btn?(btn.querySelector("b")||btn):null;
+  var was=lab?lab.textContent:"";
+  if(lab){ lab.textContent="Making the poster\u2026"; }
+  try{
+    var cv=await posterCanvas(p,shape||"story");
+    var blob=await new Promise(function(res){ cv.toBlob(res,"image/png"); });
+    if(!blob) throw new Error("no blob");
+    var file=new File([blob],"FirstGen-"+plain(p.n).replace(/\W+/g,"-")+"-"+(shape||"story")+".png",
+                      {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:plain(p.n),text:deckText([p.k])});
+      if(lab) lab.textContent=was;
+      return true;
+    }
+    /* no native sheet (most desktops): save it, and say plainly what to do */
+    var url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download=file.name; document.body.appendChild(a); a.click();
+    a.remove(); setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    copyText(deckText([p.k]));
+    if(lab) lab.textContent="Saved \u00b7 caption copied";
+    setTimeout(function(){ if(lab) lab.textContent=was; },2600);
+    return true;
+  }catch(e){
+    if(lab){ lab.textContent="Could not make it"; setTimeout(function(){lab.textContent=was;},1800); }
+    return false;
+  }
+}
+
+/* One button, one sheet. Booking and sharing are the same decision seen from
+   two sides - somebody who loves a package either sends it to us or sends it
+   to a friend - so making them two buttons made people choose before they
+   had decided. The sheet leads with booking and keeps sharing one tap away. */
+/* Plain glyphs, drawn here. Not one of them is a company's logo: a logo is
+   that company's property and putting Instagram's real mark on our button
+   would be using their brand, not describing a choice. */
+var PKIC={
+ wa:'<path d="M3 21l1.6-4.3A8.4 8.4 0 1 1 7.9 20L3 21z"/>',
+ mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/>',
+ call:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>',
+ post:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 15l5-4 4 3 3-3 6 5"/><circle cx="9" cy="8.5" r="1.4"/>',
+ tg:'<path d="M21 4L3 11l5 2 2 6 3-4 5 4 3-15z"/>',
+ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5h-9a2 2 0 0 0-2 2v9"/>'
+};
+function pkIcon(k){ return '<span class="ic"><svg viewBox="0 0 24 24">'+(PKIC[k]||"")+'</svg></span>'; }
+function pkRow(act,cls,icon,title,sub){
+  return '<button class="pkb '+cls+'" data-pact="'+act+'">'+pkIcon(icon)
+   +'<span class="lb2"><b>'+title+'</b><em>'+sub+'</em></span></button>';
+}
+
+var PKSHEET=null, PKCUR=null, PKSHAPE="story";
+
+function closePackSheet(){
+  if(PKSHEET) PKSHEET.classList.remove("open");
+  document.body.classList.remove("pkopen");
+  document.body.style.overflow="";
+}
+
+function openPackSheet(k){
+  var p=null; PACKS.forEach(function(x){ if(x.k===k) p=x; });
+  if(!p) return;
+  PKCUR=p;
+  if(!PKSHEET){
+    PKSHEET=document.createElement("div");
+    PKSHEET.className="pksw"; PKSHEET.setAttribute("role","dialog");
+    PKSHEET.setAttribute("aria-modal","true");
+    document.body.appendChild(PKSHEET);
+    PKSHEET.addEventListener("click",function(e){
+      if(e.target===PKSHEET) closePackSheet();
+    });
+    addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&PKSHEET.classList.contains("open")) closePackSheet();
+    });
+  }
+  var c=deckCalc(p), st=DECK[p.k], txt=deckText([p.k]);
+  var ids=p.gpacts.concat(st.extra||[]);
+  PKSHEET.innerHTML='<div class="pks">'
+   +'<button class="x" aria-label="Close">&times;</button>'
+   +'<div class="hd" '+bg(p.ph)+'><span class="bg2">'+p.badge+'</span>'
+   +'<span class="tt"><h3>'+p.n+'</h3>'
+   +'<span class="pz">'+money(c.total)+' <i>'+st.days+' days \u00b7 '+st.guests
+   +' guests \u00b7 '+money(c.head)+' each</i></span></span></div>'
+   +'<div class="bdy">'
+   +'<span class="eye">Book it with us</span>'
+   +'<div class="rowz">'
+   +pkRow("wa","hot","wa","WhatsApp us","We answer on this number, same day")
+   +'</div>'
+   +'<div class="rowz two" style="margin-top:9px">'
+   +pkRow("mail","","mail","Email",MAILTO)
+   +pkRow("call","","call","Call",TEL)
+   +'</div>'
+   +'<span class="eye" style="margin-top:18px;display:block">Or send it on</span>'
+   +'<p class="sub">Post it and we both win \u2014 your friends see the trip, '
+   +'and people find us.</p>'
+   +'<div class="rowz">'
+   +pkRow("poster","aq","post","Share the poster",
+          "Instagram, TikTok, status \u00b7 picture and caption together")
+   +'<div class="shp"><button data-shape="story" class="on">Story 9:16</button>'
+   +'<button data-shape="post">Post 4:5</button>'
+   +'<button data-shape="wide">Wide 16:9</button></div>'
+   +pkRow("swa","gr","wa","Send to a friend on WhatsApp","The whole plan as text")
+   +'</div>'
+   +'<div class="rowz two" style="margin-top:9px">'
+   +pkRow("tg","","tg","Telegram","Where WhatsApp is blocked")
+   +pkRow("copy","","copy","Copy the plan","Paste it anywhere")
+   +'</div>'
+   +'<div class="mini2">'+ids.map(function(id){
+       var t=tourById(id); return t?'<span>'+t.n+' <b>$'+t.p+'</b></span>':''; }).join("")
+   +'</div>'
+   +'<p class="note2">Money goes to the company account only. If anyone asks you '
+   +'to send it to a personal mobile money number, it is not us.</p>'
+   +'</div></div>';
+
+  PKSHEET.querySelector(".x").onclick=closePackSheet;
+  PKSHEET.addEventListener("click",function(e){
+    var sh=e.target.closest?e.target.closest("[data-shape]"):null;
+    if(sh){
+      PKSHAPE=sh.getAttribute("data-shape");
+      [].slice.call(PKSHEET.querySelectorAll("[data-shape]")).forEach(function(x){
+        x.classList.toggle("on",x===sh); });
+      return;
+    }
+    var b=e.target.closest?e.target.closest("[data-pact]"):null;
+    if(!b) return;
+    var a=b.getAttribute("data-pact");
+    if(a==="wa")      window.open(wa(txt),"_blank");
+    else if(a==="mail")  window.location.href="mailto:"+MAILTO
+       +"?subject="+encodeURIComponent("Booking: "+plain(p.n))
+       +"&body="+encodeURIComponent(txt);
+    else if(a==="call")  window.location.href="tel:"+TEL;
+    else if(a==="poster"){ sharePoster(p,b,PKSHAPE); return; }
+    else if(a==="swa")   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+    else if(a==="tg")    window.open("https://t.me/share/url?url="
+       +encodeURIComponent("https://firstgenhub.com")+"&text="+encodeURIComponent(txt),"_blank");
+    else if(a==="smail") window.location.href="mailto:?subject="
+       +encodeURIComponent(plain(p.n)+" in Zanzibar")+"&body="+encodeURIComponent(txt);
+    else if(a==="copy"){ copyText(txt);
+      var lb=b.querySelector("b"), w=lb.textContent;
+      lb.textContent="Copied"; setTimeout(function(){lb.textContent=w;},1500); return; }
+    closePackSheet();
+  });
+  PKSHEET.classList.add("open");
+  document.body.classList.add("pkopen");
+  document.body.style.overflow="hidden";
 }
 
 /* Plain text, because it has to survive WhatsApp, Instagram, a Gmail body and
