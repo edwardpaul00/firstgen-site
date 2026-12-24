@@ -3,14 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<!-- was noindex,nofollow - which told Google to ignore the whole site -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://firstgenhub.com/">
 <title>First Gen &mdash; Tourism Meets Intelligence | Zanzibar</title>
 <meta name="description" content="First Gen Company Limited, Zanzibar. Tourism Meets Intelligence.">
 <meta name="theme-color" content="#071A24">
+<!-- a tab icon, drawn inline so it costs no request -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3A4A'/%3E%3Cpath d='M8 44c7-6 13-6 20 0s13 6 20 0 8-4 8-4' stroke='%2300B4A6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23F5B82E'/%3E%3C/svg%3E">
+<!-- what WhatsApp, Instagram, Facebook and X show when the link is shared -->
+<meta property="og:url" content="https://firstgenhub.com/">
 <meta property="og:title" content="First Gen &mdash; Tourism Meets Intelligence">
 <meta property="og:description" content="First Gen Company Limited, Zanzibar. Tourism Meets Intelligence.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="First Gen Company Limited">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://firstgenhub.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Zanzibar sandbank at low tide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First Gen &mdash; Tourism Meets Intelligence">
+<meta name="twitter:description" content="First Gen Company Limited, Zanzibar. Tourism Meets Intelligence.">
+<meta name="twitter:image" content="https://firstgenhub.com/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TravelAgency",
+"name":"First Gen Company Limited","url":"https://firstgenhub.com/",
+"image":"https://firstgenhub.com/og.jpg",
+"description":"First Gen Company Limited, Zanzibar. Tourism Meets Intelligence.",
+"telephone":"+255743303781",
+"areaServed":{"@type":"Place","name":"Zanzibar, Tanzania"},
+"address":{"@type":"PostalAddress","addressLocality":"Zanzibar","addressCountry":"TZ"},
+"knowsLanguage":["en","sw","fr","es"],
+"makesOffer":{"@type":"Offer","name":"Zanzibar tours and packages",
+"priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification",
+"minPrice":"20","priceCurrency":"USD"}}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -1021,11 +1049,44 @@ body.pkopen .fl{display:none}
 .pkb.hot .ic{background:rgba(42,20,3,.14);color:#2a1403}
 .pkb.aq .ic{background:rgba(0,180,166,.2);color:#6fe0d4}
 .pkb.gr .ic{background:rgba(37,211,102,.18);color:#56e08c}
-.shp{display:flex;gap:7px;margin-top:8px}
-.shp button{flex:1;cursor:pointer;padding:9px 6px;border-radius:10px;
-  font:600 11.5px/1 var(--f);color:rgba(234,246,246,.7);
+/* ---- the poster, shown rather than described ---- */
+.pvw{display:flex;gap:14px;margin-top:9px;padding:13px;border-radius:17px;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13)}
+.pvi{position:relative;flex:0 0 auto}
+.pvi canvas{display:block;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:#04161f}
+.pvl{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+  font:600 8.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(234,246,246,.42)}
+.pvr{flex:1;min-width:0;display:flex;flex-direction:column}
+.pvr>b{font:700 15px/1.2 var(--f);color:#fff}
+.pvr>em{font:500 12px/1.4 var(--f);color:rgba(234,246,246,.6);font-style:normal;
+  margin-top:4px}
+.pvr .shp{margin-top:14px}
+.pkb.pv1{margin-top:9px;padding:12px 14px;justify-content:center}
+.pkb.pv1 .lb2{text-align:center}
+.shp{display:flex;gap:6px}
+.shp button{flex:1;cursor:pointer;padding:8px 4px;border-radius:9px;
+  font:600 11px/1 var(--f);color:rgba(234,246,246,.68);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
 .shp button.on{color:#042029;background:var(--aqua);border-color:var(--aqua)}
+
+/* ---- the other channels, as a grid of four rather than four more rows ---- */
+.grd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;
+  padding:13px 5px;border-radius:14px;color:#eaf6f6;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.tl:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);
+  transform:translateY(-1px)}
+.tl .ic{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08)}
+.tl .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.tl.gr .ic{background:rgba(37,211,102,.18);color:#56e08c}
+.tl span{font:600 11.5px/1 var(--f)}
+@media(max-width:420px){ .pvw{flex-direction:column;align-items:center;text-align:center}
+  .pvr{align-items:center} .pvr .shp{width:100%} }
 .mini2{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px;padding-top:14px;
   border-top:1px solid rgba(255,255,255,.12)}
 .mini2 span{font:500 11.5px/1 var(--f);color:rgba(234,246,246,.78);
@@ -3389,12 +3450,29 @@ var PKIC={
  copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5h-9a2 2 0 0 0-2 2v9"/>'
 };
 function pkIcon(k){ return '<span class="ic"><svg viewBox="0 0 24 24">'+(PKIC[k]||"")+'</svg></span>'; }
+function pkTile(act,cls,icon,title){
+  return '<button class="tl '+cls+'" data-pact="'+act+'">'+pkIcon(icon)
+   +'<span>'+title+'</span></button>';
+}
 function pkRow(act,cls,icon,title,sub){
   return '<button class="pkb '+cls+'" data-pact="'+act+'">'+pkIcon(icon)
    +'<span class="lb2"><b>'+title+'</b><em>'+sub+'</em></span></button>';
 }
 
 var PKSHEET=null, PKCUR=null, PKSHAPE="story";
+
+/* The preview is the real artwork drawn small, not a mock-up of it. If the
+   poster changes, this changes, because it is the same function. */
+async function pvDraw(){
+  var cv=document.getElementById("pvc");
+  if(!cv||!PKCUR) return;
+  var sz={story:[324,576],post:[324,405],wide:[324,182]}[PKSHAPE]||[324,576];
+  cv.width=sz[0]; cv.height=sz[1];
+  var shown=(PKSHAPE==="story")?132:(PKSHAPE==="post"?150:168);
+  cv.style.width=shown+"px";
+  cv.style.height=Math.round(shown*sz[1]/sz[0])+"px";
+  try{ await drawSocial(cv,PKCUR,PKSHAPE); }catch(e){}
+}
 
 function closePackSheet(){
   if(PKSHEET) PKSHEET.classList.remove("open");
@@ -3435,21 +3513,28 @@ function openPackSheet(k){
    +pkRow("mail","","mail","Email",MAILTO)
    +pkRow("call","","call","Call",TEL)
    +'</div>'
-   +'<span class="eye" style="margin-top:18px;display:block">Or send it on</span>'
-   +'<p class="sub">Post it and we both win \u2014 your friends see the trip, '
-   +'and people find us.</p>'
-   +'<div class="rowz">'
-   +pkRow("poster","aq","post","Share the poster",
-          "Instagram, TikTok, status \u00b7 picture and caption together")
-   +'<div class="shp"><button data-shape="story" class="on">Story 9:16</button>'
-   +'<button data-shape="post">Post 4:5</button>'
-   +'<button data-shape="wide">Wide 16:9</button></div>'
-   +pkRow("swa","gr","wa","Send to a friend on WhatsApp","The whole plan as text")
+   /* The poster is the thing being shared, so it is shown, not described.
+      Nobody shares a picture they have not seen. */
+   +'<span class="eye" style="margin-top:20px;display:block">Share it</span>'
+   +'<div class="pvw"><div class="pvi"><canvas id="pvc"></canvas>'
+   +'<span class="pvl">preview</span></div>'
+   +'<div class="pvr">'
+   +'<b>Your poster</b>'
+   +'<em>Price, plan and your handle, ready for a story.</em>'
+   +'<div class="shp"><button data-shape="story" class="on">9:16</button>'
+   +'<button data-shape="post">4:5</button>'
+   +'<button data-shape="wide">16:9</button></div>'
+   +'<button class="pkb hot pv1" data-pact="poster">'
+   +'<span class="lb2"><b>Share the poster</b>'
+   +'<em>Instagram \u00b7 TikTok \u00b7 status</em></span></button>'
+   +'</div></div>'
+   +'<div class="grd">'
+   +pkTile("swa","gr","wa","WhatsApp")
+   +pkTile("tg","","tg","Telegram")
+   +pkTile("smail","","mail","Email")
+   +pkTile("copy","","copy","Copy")
    +'</div>'
-   +'<div class="rowz two" style="margin-top:9px">'
-   +pkRow("tg","","tg","Telegram","Where WhatsApp is blocked")
-   +pkRow("copy","","copy","Copy the plan","Paste it anywhere")
-   +'</div>'
+   +'<span class="eye" style="margin-top:20px;display:block">What is in it</span>'
    +'<div class="mini2">'+ids.map(function(id){
        var t=tourById(id); return t?'<span>'+t.n+' <b>$'+t.p+'</b></span>':''; }).join("")
    +'</div>'
@@ -3464,6 +3549,7 @@ function openPackSheet(k){
       PKSHAPE=sh.getAttribute("data-shape");
       [].slice.call(PKSHEET.querySelectorAll("[data-shape]")).forEach(function(x){
         x.classList.toggle("on",x===sh); });
+      pvDraw();
       return;
     }
     var b=e.target.closest?e.target.closest("[data-pact]"):null;
@@ -3485,6 +3571,7 @@ function openPackSheet(k){
       lb.textContent="Copied"; setTimeout(function(){lb.textContent=w;},1500); return; }
     closePackSheet();
   });
+  pvDraw();
   PKSHEET.classList.add("open");
   document.body.classList.add("pkopen");
   document.body.style.overflow="hidden";
