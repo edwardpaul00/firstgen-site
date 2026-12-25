@@ -2168,7 +2168,6 @@ var NAV=[
    /* whatever is running now is added to this menu below, and drops back out
       of it on its own once the dates have passed */},
  {id:"research",t:"Research",sub:null},
- {id:"ocean",t:"Ocean data"},
  {id:"projects",t:"Projects"},
  {id:"gallery",t:"Gallery"},
  {id:"about",t:"About us"},
@@ -2189,7 +2188,14 @@ var NAV=[
     sub.push({h:g});
     groups[g].forEach(function(s){ sub.push(["svc:"+s.k, s.n, s.one]); });
   });
+  /* The data room gets its own heading rather than being buried among the
+     service lines: somebody who came for a temperature record is not
+     shopping for consultancy, and should see it at a glance. */
+  sub.push({h:"Open data"});
+  sub.push(["ocean","Zanzibar ocean data",
+            "Sea temperature since 1993, free to download"]);
   sub.push({f:[["research","All "+SERVICES.length+" services",false],
+               ["ocean","Ocean data",false],
                ["rquote","Request a quotation",true]]});
   NAV[2].sub=sub;
   NAV[2].wide=true;
