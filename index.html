@@ -983,6 +983,30 @@ body.navopen .fl{opacity:0;pointer-events:none}
 .trust a{color:var(--blue);text-underline-offset:3px}
 .trust a:hover{color:var(--aqua)}
 
+/* ---------- find us ----------
+   A row of named doors in the footer. Bare glyphs look tidy and tell a
+   stranger nothing; the handle itself is the thing they want to see, so it
+   is written out. */
+.fsoc{display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.fsl{font:600 10.5px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;
+  color:#7fb0c9;margin-right:4px}
+.sob{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;
+  border-radius:999px;text-decoration:none;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.sob:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.36);
+  transform:translateY(-1px)}
+.sob svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sob b{font:600 13px/1 var(--f);color:#eaf6f6}
+.sob.ig{color:#f49ac1}
+.sob.ig:hover{background:rgba(226,88,160,.2);border-color:rgba(226,88,160,.5)}
+.sob.wa{color:#56e08c}
+.sob.wa:hover{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.5)}
+.sob.tel{color:#8fd8ff}
+@media(max-width:560px){ .sob{flex:1 1 calc(50% - 9px);justify-content:center} }
+
 /* ---------- the one-button sheet ----------
    Deep water, not white paper. A sheet that opens over a tourism site should
    feel like the place, and a dark panel also stops the page behind it
@@ -1513,6 +1537,24 @@ p,li{text-wrap:pretty}
 .dsp{text-wrap:balance}
 /* a viewer who asked for less motion gets a still, unblurred backdrop */
 @media(prefers-reduced-motion:reduce){.scene i{filter:none}}
+
+/* ---------- finger-sized targets ----------
+   Measured on a 390px phone: the Compare pill was 28px, the dropdowns 35px
+   and the sheet's close button 25px. Apple asks for 44pt and Android for
+   48dp. pointer:coarse means a finger, so mice keep the tighter layout. */
+@media (pointer:coarse){
+  .gpk select{min-height:44px;padding:11px 10px}
+  .gpk .gpcmp{padding:12px 15px}
+  .pks>.x{width:44px;height:44px}
+  .gpcdot{width:12px;height:12px}
+  .gpcdot.on{width:30px}
+  .gpcbtn{width:48px;height:48px}
+  .shp button{padding:12px 6px}
+  .gpacts .ex button{padding:5px 9px;font-size:15px}
+  .tl{padding:15px 5px}
+  .sob{padding:12px 16px}
+}
+
 </style>
 
 <div class="scene" aria-hidden="true"><i id="sceneImg"></i></div>
@@ -1563,7 +1605,25 @@ p,li{text-wrap:pretty}
     <div><h4>Company</h4><a href="#" data-go="about">About us</a>
       <a href="#" data-go="contact">Contact</a>
       <a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp +255 743 303 781</a>
-      <a href="mailto:info@firstgen-website.com">info@firstgen-website.com</a></div>
+      <a href="mailto:firstgencompany4@gmail.com">firstgencompany4@gmail.com</a></div>
+  </div>
+  <!-- One row, four doors. Named rather than left as bare glyphs: a stranger
+       deciding whether to trust a tour operator wants to see the handle. -->
+  <div class="fsoc">
+    <span class="fsl">Find us</span>
+    <a class="sob ig" href="https://instagram.com/the.first_gen" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <b>@the.first_gen</b></a>
+    <a class="sob wa" id="fWa2" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.3A8.4 8.4 0 1 1 7.9 20L3 21z"/></svg>
+      <b>WhatsApp</b></a>
+    <a class="sob" href="mailto:firstgencompany4@gmail.com">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+      <path d="M3 7l9 6 9-6"/></svg><b>Email us</b></a>
+    <a class="sob tel" href="tel:+255743303781">
+      <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+      <b>+255 743 303 781</b></a>
   </div>
   <div class="fbot"><span>&copy; First Gen. Ethical Tours &amp; Marine Research.</span>
     <!-- the only door to the lab that is visible at all -->
@@ -2038,8 +2098,10 @@ function wa(m){return "https://wa.me/"+WA+"?text="+encodeURIComponent(m);}
    of North America and corporate Europe. A site that can only be answered on
    WhatsApp quietly loses those enquiries, so every send offers the choice and
    remembers which one this visitor used last. */
-var MAILTO="info@firstgen-website.com", IGNAME="firstgenzanzibar",
-    TGNAME="firstgenzanzibar", TEL="+255743303781";
+/* The real ones. firstgen-website.com was a placeholder domain that received
+   no mail, and the Instagram handle was a guess; every poster printed it. */
+var MAILTO="firstgencompany4@gmail.com", IGNAME="the.first_gen",
+    TGNAME="", TEL="+255743303781";
 
 /* What goes with the message. A trip is easier to show than to describe, so
    the same request can leave as plain text, as a printable PDF, or as an
@@ -2065,8 +2127,9 @@ function sendWays(msg,subject){
     go:function(){window.location.href="mailto:"+MAILTO+"?subject="+subj+"&body="+body;}},
    {k:"ig",  n:"Instagram", d:"@"+IGNAME+" \u00b7 we copy the message for you",
     go:function(){copyText(msg);window.open("https://instagram.com/"+IGNAME,"_blank");}},
-   {k:"tg",  n:"Telegram",  d:"If WhatsApp is blocked where you are",
-    go:function(){window.open("https://t.me/"+TGNAME,"_blank");}},
+   {k:"tg",  n:"Telegram",  d:"Share the plan to any Telegram chat",
+    go:function(){window.open("https://t.me/share/url?url="
+      +encodeURIComponent("https://firstgenhub.com")+"&text="+body,"_blank");}},
    /* TikTok has no share-a-link endpoint at all, so pretending otherwise
       would just fail silently. We copy the words and open the app; the
       poster image below is the thing people actually post. */
@@ -4568,8 +4631,8 @@ contact:function(){return ''
 +'<div class="card"><h3>Direct</h3><div class="tscroll"><table style="border:0;margin-top:9px">'
 +'<tr><td style="padding-left:0"><b>WhatsApp</b></td><td><a id="cWa" href="#" target="_blank" '
 +'rel="noopener" style="color:var(--green);font-weight:700">+255 743 303 781</a></td></tr>'
-+'<tr><td style="padding-left:0"><b>Email</b></td><td><a href="mailto:info@firstgen-website.com" '
-+'style="color:var(--green);font-weight:700">info@firstgen-website.com</a></td></tr>'
++'<tr><td style="padding-left:0"><b>Email</b></td><td><a href="mailto:firstgencompany4@gmail.com" '
++'style="color:var(--green);font-weight:700">firstgencompany4@gmail.com</a></td></tr>'
 +'<tr><td style="padding-left:0"><b>Web</b></td><td><a href="https://firstgenhub.com" '
 +'target="_blank" rel="noopener" style="color:var(--green);font-weight:700">firstgenhub.com</a>'
 +'</td></tr><tr><td style="padding-left:0"><b>Hours</b></td><td>Open daily, 24/7</td></tr>'
@@ -5256,6 +5319,7 @@ function tick(ts){
 document.getElementById("sceneImg").style.backgroundImage="url("+PH.sandbank+")";
 document.getElementById("waBtn").href=wa("Hello First Gen.");
 document.getElementById("fWa").href=wa("Hello First Gen.");
+var fWa2=document.getElementById("fWa2"); if(fWa2) fWa2.href=wa("Hello First Gen.");
 document.getElementById("hWa").onclick=function(){
   openSend("Hello First Gen.","First Gen enquiry","Get in touch");};
 document.getElementById("rWa").onclick=function(){
@@ -5287,7 +5351,7 @@ var FACTS="FIRST GEN COMPANY LIMITED, Zanzibar. Tourism Meets Intelligence. Two 
  +"report, then +10 and +20 per cent.\nFounded by four friends from the first BSc Marine "
  +"Sciences cohort at the University of Dar es Salaam; they came to Zanzibar in 2019 and "
  +"finished in 2022. All four hold a master's degree. Two are assistant marine scientists at "
- +"UDSM-IMS.\nWhatsApp +255 743 303 781. info@firstgen-website.com. firstgenhub.com. "
+ +"UDSM-IMS.\nWhatsApp +255 743 303 781. firstgencompany4@gmail.com. firstgenhub.com. "
  +"A booking request is never a confirmed reservation until availability is checked.";
 
 function say(role,text,meta){
@@ -5407,6 +5471,6 @@ document.getElementById("revForm").addEventListener("submit",async function(e){
   }catch(e){}
 })();
 </script>
-<!-- fg-build 2026-12-24 -->
+<!-- fg-build 2026-12-25 -->
 </body>
 </html>
