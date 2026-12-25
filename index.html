@@ -381,9 +381,10 @@ section.s{padding-block:clamp(30px,5.5vw,56px)}
   .svh .pl{grid-column:2;justify-self:end;margin-top:8px}}
 
 
+
 /* ---------- 3D island ---------- */
 .island{position:relative;border-radius:20px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(170deg,#eaf3fa,#dceaf4 60%,#cfe3f0);
+  background:linear-gradient(168deg,#0a3f52,#07314a 46%,#04202f);
   padding:clamp(20px,3.5vw,34px);display:grid;gap:18px;
   grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
 @media(max-width:900px){.island{grid-template-columns:1fr}}
@@ -410,7 +411,8 @@ section.s{padding-block:clamp(30px,5.5vw,56px)}
   transform-origin:bottom center;transform:rotateX(-90deg)}
 .pin .head{position:absolute;left:0;bottom:0;
   transform:translate3d(var(--anch,-50%),0,var(--h,34px))
-    rotateZ(calc(-1 * var(--spin,-20deg))) rotateX(calc(-1 * var(--tilt,56deg)));
+    rotateZ(calc(-1 * var(--spin,-20deg))) rotateX(calc(-1 * var(--tilt,56deg)))
+    translateY(var(--dy,0px));
   transform-origin:var(--org,50%) 100%}
 .pin button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
   border:1px solid var(--line);background:rgba(255,255,255,.92);
@@ -1526,7 +1528,7 @@ body>header{background:rgba(255,255,255,.6)}
   -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 th{background:rgba(244,247,246,.72)}
 .fb{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.island{background:linear-gradient(170deg,rgba(234,242,241,.74),rgba(203,224,221,.64));
+.island{background:linear-gradient(168deg,#0a3f52 0%,#07314a 46%,#04202f 100%);
   border:1px solid rgba(255,255,255,.7)}
 .fld input,.fld select,.fld textarea{background:rgba(255,255,255,.82)}
 /* type: steadier on glass */
@@ -1537,6 +1539,134 @@ p,li{text-wrap:pretty}
 .dsp{text-wrap:balance}
 /* a viewer who asked for less motion gets a still, unblurred backdrop */
 @media(prefers-reduced-motion:reduce){.scene i{filter:none}}
+
+/* ---------- the ocean data room ----------
+   This lives on its own page, not on the home page. A visitor arriving to
+   book a sandbank trip and a researcher arriving for a temperature record
+   want opposite things, and a page that tries to serve both serves neither.
+   Giving the data its own address also makes it linkable and citable, which
+   is the whole point of publishing it. */
+.odhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;
+  align-items:end}
+@media(max-width:860px){.odhead{grid-template-columns:1fr}}
+.odask{padding:17px;border-radius:var(--r);background:var(--glass);
+  border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.odask label{display:block;font:600 10.5px/1 var(--f);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.odask input{width:100%;font:500 14.5px/1.3 var(--f);color:var(--ink);padding:13px 14px;
+  border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.86)}
+.odask input:focus{outline:2px solid var(--aqua);outline-offset:1px}
+.odhint{font:500 12px/1.5 var(--f);color:var(--mute);margin-top:8px}
+.odrow{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
+.odrow button{cursor:pointer;font:600 12.5px/1 var(--f);color:var(--body);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+.odrow button.on{background:var(--aqua);border-color:var(--aqua);color:#042029}
+.odwrap{margin-top:18px;border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(168deg,#0a3f52,#06283a 60%,#04202f);
+  border:1px solid rgba(255,255,255,.13)}
+.odtop{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
+  padding:17px 18px 0}
+.odtop .big3{font:700 34px/1 var(--d);color:#fff}
+.odtop .u{font:500 12px/1.4 var(--f);color:rgba(234,246,246,.66)}
+.odstat{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.odstat div{text-align:right}
+.odstat b{display:block;font:700 17px/1 var(--d);color:var(--yellow)}
+.odstat span{font:500 10.5px/1 var(--f);letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(234,246,246,.55)}
+#odcv{display:block;width:100%;height:auto}
+.odfoot{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:0 18px 17px}
+.odfoot .sp2{margin-left:auto;font:500 11px/1.5 var(--f);color:rgba(234,246,246,.5);
+  text-align:right;max-width:34rem}
+.odb{cursor:pointer;font:700 12.5px/1 var(--f);padding:11px 15px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eaf6f6}
+.odb.hot2{background:var(--aqua);border-color:var(--aqua);color:#042029}
+.odmsg{padding:30px 20px;text-align:center;font:500 13.5px/1.7 var(--f);
+  color:rgba(234,246,246,.7)}
+.odlead{margin-top:18px;padding:18px;border-radius:var(--r);
+  background:rgba(245,184,46,.12);border:1px solid rgba(245,184,46,.45);display:none}
+.odlead.on{display:block}
+.odlead b{display:block;font:700 15px/1.3 var(--f);color:var(--ink);margin-bottom:5px}
+.odlead p{font:500 13.5px/1.55 var(--f);color:var(--body);margin:0 0 11px}
+@media (pointer:coarse){ .odrow button{padding:13px 16px} .odb{padding:14px 16px} }
+
+/* ---------- satellite view ----------
+   Leaflet's own stylesheet is inlined below so the map has no second
+   request to wait for. The library itself is fetched only when somebody
+   actually taps Satellite, because most visitors never will and it is
+   147 KB. If it fails to arrive the illustration stays and says so. */
+.mtog{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin-bottom:12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.mtog button{cursor:pointer;border:0;background:none;color:rgba(234,246,246,.72);
+  font:600 12px/1 var(--f);padding:9px 15px;border-radius:999px}
+.mtog button.on{background:var(--aqua);color:#042029}
+.satwrap{position:relative;display:none;height:clamp(320px,52vh,470px);
+  border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.satwrap.on{display:block}
+#sat{position:absolute;inset:0;background:#07222e}
+.satmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;
+  text-align:center;font:500 13.5px/1.6 var(--f);color:rgba(234,246,246,.72);z-index:500}
+.satpin{background:none;border:0}
+.satpin span{display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;
+  padding:6px 10px;border-radius:999px;font:700 11.5px/1 var(--f);color:#06202b;
+  background:rgba(255,255,255,.93);border:1px solid rgba(0,180,166,.5);
+  box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.satpin span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--aqua)}
+.satpin.sel span{background:var(--aqua);color:#042029;border-color:#fff}
+/* the card that slides in when a place is tapped */
+.satcard{position:absolute;left:12px;right:12px;bottom:12px;z-index:600;display:none;
+  border-radius:16px;overflow:hidden;color:#eaf6f6;
+  background:linear-gradient(170deg,rgba(9,45,60,.96),rgba(4,22,31,.97));
+  border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.satcard.on{display:flex}
+@media(max-width:620px){.satcard{flex-direction:column}}
+.satcard .sp{flex:0 0 136px;min-height:126px;background-size:cover;background-position:center}
+@media(max-width:620px){.satcard .sp{flex:0 0 96px;min-height:96px}}
+.satcard .sb{flex:1;min-width:0;padding:13px 14px;display:flex;flex-direction:column;gap:3px}
+.satcard h4{color:#fff;font:700 16px/1.2 var(--f);margin:0}
+.satcard .mt2{font:500 11px/1 var(--f);color:rgba(234,246,246,.6);letter-spacing:.05em;
+  text-transform:uppercase}
+.satcard p{font:500 12.5px/1.45 var(--f);color:rgba(234,246,246,.76);margin:3px 0 0}
+.satcard .pr3{font:700 20px/1 var(--d);color:var(--yellow);margin-top:auto;padding-top:7px}
+.satcard .acts3{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.satcard .acts3 button{flex:1 1 0;min-width:86px;cursor:pointer;border-radius:10px;
+  padding:10px 8px;font:700 12px/1 var(--f);border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);color:#eaf6f6}
+.satcard .acts3 button.go3{background:linear-gradient(97deg,#ffcf72,#f2924d 60%,#ec7f57);
+  color:#2a1403;border:0}
+.satcard .x2{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
+  cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(4,18,28,.6);
+  color:#fff;font-size:16px;line-height:1}
+.satcred{position:absolute;left:0;right:0;bottom:0;z-index:400;padding:3px 8px;
+  font:500 9.5px/1.3 var(--f);color:rgba(255,255,255,.72);
+  background:rgba(4,18,28,.55);text-align:right}
+@media (pointer:coarse){ .satcard .acts3 button{padding:13px 8px} .satcard .x2{width:40px;height:40px} }
+
+/* ---- Leaflet 1.9.4, MIT, inlined ---- */
+.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .lvml { behavior: url(#default#VML); display: inline-block; position: absolute; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-control-layers-toggle { background-image: url(images/layers.png); width: 36px; height: 36px; } .leaflet-retina .leaflet-control-layers-toggle { background-image: url(images/layers-2x.png); background-size: 26px 26px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-default-icon-path { background-image: url(images/marker-icon.png); } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ---------- the island, on water ----------
+   It used to sit on pale blue and read as a diagram. A dark panel, a lagoon
+   glow under the land and a colour ramp that starts at deep water make the
+   same geometry read as an island seen from the air. */
+.island{border:1px solid rgba(255,255,255,.12)}
+.island .eye{color:#7fd4cd}
+.island h2,.island h2.dsp{color:#fff}
+.island .lede{color:rgba(234,246,246,.76)}
+.island:before{content:"";position:absolute;right:-6%;top:-14%;width:78%;height:116%;
+  background:radial-gradient(closest-side,rgba(39,196,190,.34),rgba(16,120,140,.14) 52%,transparent 76%);
+  pointer-events:none}
+/* the shadow the land casts on the water */
+.stage:after{content:"";position:absolute;left:50%;top:62%;width:58%;height:22%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(2,18,26,.55),transparent 72%);
+  filter:blur(14px);pointer-events:none;z-index:-1}
+.hint{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#eaf6f6;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hint:hover{background:rgba(0,180,166,.26);border-color:rgba(0,180,166,.6)}
+/* the labels were running off the right edge of the panel */
+.isle{width:min(60%,290px)}
+@media(max-width:900px){.isle{width:min(72%,300px)}}
 
 /* ---------- finger-sized targets ----------
    Measured on a 390px phone: the Compare pill was 28px, the dropdowns 35px
@@ -1629,7 +1759,7 @@ p,li{text-wrap:pretty}
     <!-- the only door to the lab that is visible at all -->
     <button class="labdot" data-go="lab" aria-label="Spatial lab"
       title="Spatial lab">&#9671;</button>
-    <span style="margin-left:auto">Draft for review, not yet live.</span></div>
+    <span style="margin-left:auto">Zanzibar, Tanzania</span></div>
 </div></footer>
 
 <button class="fl flRev" id="revBtn">Review</button>
@@ -1934,7 +2064,12 @@ var PROJECTS=[
  {c:"Conservation &amp; sustainability",n:"Dolphin monitoring, Menai Bay",ph:"dolphin",y:"Photo-identification and behaviour sampling on a repeat schedule."},
  {c:"Marine &amp; coastal research",n:"Benthic habitat mapping",ph:"bank2",y:"Per-site habitat packages for island groups off the coast."},
  {c:"Fisheries &amp; aquaculture",n:"Octopus closure monitoring",ph:"dhow",y:"Catch and effort around periodic closures on the Tanga coast."},
- {c:"Training &amp; capacity building",n:"GIS field school",ph:"people",y:"Practical remote sensing training for marine science students."}
+ {c:"Training &amp; capacity building",n:"GIS field school",ph:"people",y:"Practical remote sensing training for marine science students."},
+ /* Both of these are on the research service list but were missing from the
+    project wall. Wording kept to what the company can stand behind: the work
+    it runs, not claims about results it has not published. */
+ {c:"Fisheries &amp; aquaculture",n:"Sponge farming",ph:"bank2",y:"Site selection and grow-out trials for farmed sponge on the Unguja coast."},
+ {c:"Production &amp; circular economy",n:"Black soldier fly production",ph:"coast",y:"Insect protein from organic waste: farm layout, feed trials and unit economics."}
 ];
 var TEAM=[
  {n:"Mustara M. Milanzi",r:"Managing Director",q:"MSc Marine Biology"},
@@ -2033,6 +2168,7 @@ var NAV=[
    /* whatever is running now is added to this menu below, and drops back out
       of it on its own once the dates have passed */},
  {id:"research",t:"Research",sub:null},
+ {id:"ocean",t:"Ocean data"},
  {id:"projects",t:"Projects"},
  {id:"gallery",t:"Gallery"},
  {id:"about",t:"About us"},
@@ -4283,11 +4419,19 @@ home:function(){return ''
 +'<h2 class="dsp" style="margin:8px 0 10px">Turn it. Pick your day.</h2>'
 +'<p class="lede" style="font-size:16px">This is the real coastline of Unguja, standing up. '
 +'Drag it round and tap a place to see what we run there and what it costs.</p>'
-+'<span class="hint" id="hintTxt">Drag to explore</span></div>'
-+'<div class="stage" id="stage" tabindex="0" aria-label="Interactive 3D map of Unguja">'
++'<span class="hint" id="hintTxt">Drag to explore</span>'
++'<div class="mtog" role="group" aria-label="Map style">'
++'<button id="mIll" class="on" type="button">Illustration</button>'
++'<button id="mSat" type="button">Satellite</button></div></div>'
++'<div><div class="stage" id="stage" tabindex="0" aria-label="Interactive 3D map of Unguja">'
 +'<div class="isle" id="isle"><svg width="0" height="0" aria-hidden="true" '
 +'style="position:absolute"><defs><path id="isleEdge" d="'+ISLE.d+'"/></defs></svg>'
-+'<div id="layers"></div><div id="pins"></div></div></div></div></section>'
++'<div id="layers"></div><div id="pins"></div></div></div>'
++'<div class="satwrap" id="satwrap"><div id="sat"></div>'
++'<div class="satmsg" id="satmsg">Loading the satellite view&hellip;</div>'
++'<div class="satcard" id="satcard"></div>'
++'<div class="satcred">Imagery: Esri, Maxar, Earthstar Geographics</div></div>'
++'</div></div></section>'
 
 +'<section class="s"><div class="sh rv"><div><span class="eye">'+L("feat")+'</span>'
 +'<h2 class="dsp">'+L("six")+'</h2></div>'
@@ -4379,6 +4523,26 @@ tours:function(){return ''
 +'<div class="grid g3" id="tourGrid">'+TOURS.map(tcard).join("")+'</div></section>';
 },
 
+ocean:function(){return ''
++'<section class="s"><div class="odhead">'
++'<div><span class="eye g">Open data</span>'
++'<h1 class="dsp" style="font-size:clamp(30px,4.6vw,50px);margin:9px 0 12px">'
++'Zanzibar ocean data</h1>'
++'<p class="lede">Sea surface temperature for the waters we work in, taken '
++'from Copernicus satellites and processed here. Free to read, free to '
++'download, free to cite. Ask for what you want in plain words.</p></div>'
++'<div class="odask">'
++'<label for="odq">What do you need?</label>'
++'<input id="odq" type="text" autocomplete="off" '
++'placeholder="temperature at Mnemba 2015 to 2020">'
++'<p class="odhint">Try a place and a period. If we have not published it, '
++'we will offer to extract it for you.</p></div></div>'
++'<div class="odrow" id="odsites"></div>'
++'<div class="odwrap" id="odwrap"><div class="odmsg" id="odmsg">'
++'Loading the record&hellip;</div></div>'
++'<div class="odlead" id="odlead"></div>'
++'</section>';
+},
 packages:function(){return ''
 +deckHtml()
 +stripHtml()
@@ -4778,7 +4942,7 @@ lang.addEventListener("click",function(e){
   go((location.hash||"#home").slice(1));
 });
 
-var GROUP={tours:"tourism",packages:"tourism",stays:"tourism",fleet:"tourism",
+var GROUP={tours:"tourism",packages:"tourism",stays:"tourism",fleet:"tourism",ocean:"research",
            research:"research",rquote:"research",offer:"tourism",afcon:"tourism",
            free:"research",lab:"research"};
 var notes=[];
@@ -4823,11 +4987,12 @@ function go(v){
   wire(); reveal();
   ringStop();                       /* the old ring's loop dies with its view */
   if(v==="packages"){ wireDeck(); wireDeck3D(); wireStrip(); } else { deck3Dstop(); }
+  if(v==="ocean") oceanInit();
   if(v==="free") wireFree();
   if(v==="lab") wireLab();
   if(tour) wireBooking(tour);
   if(v==="plan") wirePlan();
-  if(!tour&&v==="home") island();
+  if(!tour&&v==="home"){ island(); wireMapToggle(); }
 }
 
 document.addEventListener("click",function(e){
@@ -5203,6 +5368,338 @@ addEventListener("keydown",function(e){
   if(e.key==="ArrowRight") stepLb(1);
 });
 
+/* ---------------- the ocean data room ----------------
+   The page is static, so the data is a file in the repo rather than a live
+   query. That is why it draws instantly and costs nothing to serve. The
+   question box is a parser, not a language model: with nine place names and
+   a date range there is nothing to guess at, and a parser cannot invent a
+   number, which for a data page is the only thing that matters. */
+var OD=null, ODSITE=null, ODFROM=null, ODTO=null;
+
+function oceanInit(){
+  var wrap=document.getElementById("odwrap"); if(!wrap) return;
+  var q=document.getElementById("odq");
+  if(q){ q.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ e.preventDefault(); odAsk(q.value); } }); }
+  if(OD){ odSites(); odDraw(); return; }
+  fetch("data/sst.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok) throw new Error("no file"); return r.json();
+  }).then(function(j){
+    OD=j; ODSITE=(j.sites[0]||{}).id; odSites(); odDraw();
+  }).catch(function(){
+    document.getElementById("odmsg").innerHTML=
+      "The record is not published yet.<br>"
+      +"<a href=\"mailto:"+MAILTO+"?subject=Ocean%20data\" style=\"color:#6fe0d4\">"
+      +"Write to us</a> and we will send what you need.";
+  });
+}
+
+function odSites(){
+  var row=document.getElementById("odsites"); if(!row||!OD) return;
+  row.innerHTML=OD.sites.map(function(s){
+    return '<button type="button" data-od="'+s.id+'"'
+      +(s.id===ODSITE?' class="on"':'')+'>'+s.name+'</button>'; }).join("");
+  row.onclick=function(e){
+    var b=e.target.closest?e.target.closest("[data-od]"):null;
+    if(!b) return;
+    ODSITE=b.getAttribute("data-od"); ODFROM=ODTO=null;
+    [].forEach.call(row.children,function(x){ x.classList.toggle("on",x===b); });
+    odDraw();
+  };
+}
+
+function odSite(){
+  if(!OD) return null;
+  for(var i=0;i<OD.sites.length;i++) if(OD.sites[i].id===ODSITE) return OD.sites[i];
+  return OD.sites[0];
+}
+
+function odDraw(){
+  var s=odSite(), wrap=document.getElementById("odwrap");
+  if(!s||!wrap) return;
+  var rows=s.monthly.slice();
+  if(ODFROM) rows=rows.filter(function(r){ return r.t>=ODFROM; });
+  if(ODTO)   rows=rows.filter(function(r){ return r.t<=ODTO; });
+  if(!rows.length){ rows=s.monthly.slice(); ODFROM=ODTO=null; }
+
+  var tr=s.trend||{}, dec=tr.significant?tr.slope_c_per_decade:null;
+  var out=(s.outlook||[])[0];
+  wrap.innerHTML='<div class="odtop">'
+   +'<div><span class="big3">'+s.mean_c.toFixed(2)+' &deg;C</span>'
+   +'<span class="u">mean, '+rows[0].t+' to '+rows[rows.length-1].t
+   +' &middot; '+rows.length+' months shown, '
+   +s.n_days.toLocaleString()+' days in the full record</span></div>'
+   +'<div class="odstat">'
+   +'<div><b>'+(dec!==null?(dec>0?"+":"")+dec.toFixed(2)+" \u00b0C":"none")+'</b>'
+   +'<span>per decade</span></div>'
+   +'<div><b>'+s.max_c.toFixed(1)+' &deg;C</b><span>warmest day</span></div>'
+   +'<div><b>'+MONTH3[s.warmest_month-1]+'</b><span>warmest month</span></div>'
+   +(out?'<div><b>'+out.c.toFixed(1)+' &deg;C</b><span>'+out.t+' estimate</span></div>':'')
+   +'</div></div>'
+   +'<canvas id="odcv" width="1600" height="560"></canvas>'
+   +'<div class="odfoot">'
+   +'<button class="odb hot2" id="odcsv">Download CSV</button>'
+   +'<button class="odb" id="odjson">JSON</button>'
+   +'<button class="odb" id="odcite">Copy citation</button>'
+   +'<span class="sp2">'+OD.source.attribution+'<br>'
+   +OD.source.resolution+'. '+OD.source.note+'</span></div>';
+
+  odChart(rows,s);
+  document.getElementById("odcsv").onclick=function(){ odCsv(s,rows); };
+  document.getElementById("odjson").onclick=function(){
+    window.open("data/sst.json","_blank"); };
+  document.getElementById("odcite").onclick=function(b){
+    var y=new Date().getFullYear();
+    copyText("First Gen Company Limited ("+y+"). Zanzibar coastal sea surface "
+      +"temperature, "+OD.range.start.slice(0,4)+"-"+OD.range.end.slice(0,4)
+      +", derived from Copernicus Marine OSTIA. firstgenhub.com. "
+      +OD.source.attribution);
+    var el=document.getElementById("odcite");
+    el.textContent="Copied"; setTimeout(function(){el.textContent="Copy citation";},1500);
+  };
+}
+var MONTH3=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function odChart(rows,s){
+  var cv=document.getElementById("odcv"); if(!cv) return;
+  var W=cv.width,H=cv.height,c=cv.getContext("2d");
+  var L=72,R=26,T=26,B=46;
+  var out=(s.outlook||[]);
+  var all=rows.map(function(r){return r.c;})
+    .concat(out.map(function(o){return o.hi;}))
+    .concat(out.map(function(o){return o.lo;}));
+  var lo=Math.min.apply(null,all)-0.3, hi=Math.max.apply(null,all)+0.3;
+  var n=rows.length+out.length;
+  var X=function(i){ return L+(W-L-R)*(i/(n-1||1)); };
+  var Y=function(v){ return T+(H-T-B)*(1-(v-lo)/(hi-lo||1)); };
+
+  c.clearRect(0,0,W,H);
+  /* gridlines and the scale */
+  c.strokeStyle="rgba(255,255,255,.12)"; c.fillStyle="rgba(234,246,246,.55)";
+  c.font="500 20px 'DM Sans',system-ui,sans-serif"; c.lineWidth=1;
+  for(var g=Math.ceil(lo); g<=hi; g++){
+    var y=Y(g); c.beginPath(); c.moveTo(L,y); c.lineTo(W-R,y); c.stroke();
+    c.fillText(g+"\u00b0", 16, y+7);
+  }
+  /* the outlook band, drawn behind everything so it reads as context */
+  if(out.length){
+    c.beginPath();
+    out.forEach(function(o,i){ var x=X(rows.length+i);
+      if(i===0) c.moveTo(x,Y(o.hi)); else c.lineTo(x,Y(o.hi)); });
+    for(var i=out.length-1;i>=0;i--) c.lineTo(X(rows.length+i),Y(out[i].lo));
+    c.closePath(); c.fillStyle="rgba(245,184,46,.16)"; c.fill();
+  }
+  /* the record */
+  c.beginPath();
+  rows.forEach(function(r,i){ var x=X(i),y=Y(r.c); if(i===0) c.moveTo(x,y); else c.lineTo(x,y); });
+  c.strokeStyle="#4fe3d4"; c.lineWidth=2.2; c.stroke();
+  /* the estimate, dashed, because it has not happened */
+  if(out.length){
+    c.beginPath(); c.setLineDash([9,7]);
+    c.moveTo(X(rows.length-1),Y(rows[rows.length-1].c));
+    out.forEach(function(o,i){ c.lineTo(X(rows.length+i),Y(o.c)); });
+    c.strokeStyle="#f5b82e"; c.lineWidth=2.2; c.stroke(); c.setLineDash([]);
+  }
+  /* years along the foot */
+  c.fillStyle="rgba(234,246,246,.5)"; c.font="500 19px 'DM Sans',system-ui,sans-serif";
+  var seen={}, want=Math.max(1,Math.ceil(rows.length/12/5)*5);
+  rows.forEach(function(r,k){
+    var yr=r.t.slice(0,4);
+    if(seen[yr] || (+yr)%want) return;        /* one label per year, spaced */
+    seen[yr]=1; c.fillText(yr, X(k)-18, H-16);
+  });
+  c.fillStyle="rgba(245,184,46,.85)";
+  if(out.length) c.fillText("estimate \u2192", X(rows.length)-10, T+22);
+}
+
+function odCsv(s,rows){
+  var lines=["# "+s.name+" sea surface temperature, monthly mean",
+             "# "+OD.source.attribution,
+             "# anomaly is against the "+OD.range.start.slice(0,4)+"-"
+               +OD.range.end.slice(0,4)+" monthly mean",
+             "month,sst_c,anomaly_c"];
+  rows.forEach(function(r){ lines.push(r.t+","+r.c+","+r.anom); });
+  var blob=new Blob([lines.join("\n")],{type:"text/csv"});
+  var u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download="firstgen_sst_"+s.id+".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u);},4000);
+}
+
+/* ---- the question box ----
+   Everything it cannot answer is a person telling us exactly what they want,
+   which is worth more than a contact form that says "get in touch". */
+function odAsk(text){
+  var lead=document.getElementById("odlead");
+  var t=String(text||"").toLowerCase().trim();
+  if(!t||!OD) return;
+  var hit=null;
+  OD.sites.forEach(function(s){
+    var key=s.name.toLowerCase().split(/[ ,]/)[0];
+    if(t.indexOf(key)>-1 || t.indexOf(s.id)>-1) hit=s;
+  });
+  var yrs=(t.match(/(19|20)\d\d/g)||[]).map(Number).sort();
+  var known=/(sst|temperature|temp|warm|heat|sea surface)/.test(t);
+  var other=/(chlorophyll|chl|salinity|wave|wind|current|oxygen|ph|turbidity|bleach)/.test(t);
+
+  if(hit && !other){
+    ODSITE=hit.id;
+    if(yrs.length>=2){ ODFROM=yrs[0]+"-01"; ODTO=yrs[yrs.length-1]+"-12"; }
+    else if(yrs.length===1){ ODFROM=yrs[0]+"-01"; ODTO=yrs[0]+"-12"; }
+    else { ODFROM=ODTO=null; }
+    odSites(); odDraw(); lead.classList.remove("on");
+    document.getElementById("odwrap").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  /* no match: this is the valuable branch, not the failure one */
+  var want=text.trim();
+  var body="Please could you extract this for me:\n\n  "+want
+    +"\n\nName:\nOrganisation:\nWhat it is for:\n";
+  lead.innerHTML='<b>We have not published that yet &mdash; but we can extract it.</b>'
+   +'<p>We hold '+(known?"temperature":"this kind of data")+' for the Unguja coast and '
+   +'can pull other variables, other dates and other places to order. '
+   +'Tell us what it is for and we will say what is possible and what it costs.</p>'
+   +'<button class="b y sm" id="odmail">Ask for &ldquo;'+esc(want.slice(0,46))
+   +(want.length>46?'&hellip;':'')+'&rdquo;</button>';
+  lead.classList.add("on");
+  document.getElementById("odmail").onclick=function(){
+    window.location.href="mailto:"+MAILTO+"?subject="
+      +encodeURIComponent("Data request: "+want.slice(0,70))
+      +"&body="+encodeURIComponent(body);
+  };
+  lead.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------------- satellite view ----------------
+   COORDINATES ARE APPROXIMATE. They were written from general knowledge of
+   Unguja, not surveyed, and at high zoom a few hundred metres is visible.
+   Replace them with real ones before anyone navigates by this. */
+var SATPT=[
+ {id:"stonetown", t:"spice",          ll:[-6.1659,39.1917]},
+ {id:"prison",    t:"prison",         ll:[-6.1278,39.1697]},
+ {id:"nakupenda", t:"nakupenda",      ll:[-6.1850,39.1500]},
+ {id:"kendwa",    t:"jetski",         ll:[-5.9300,39.2900]},
+ {id:"nungwi",    t:"nungwi",         ll:[-5.7264,39.2956]},
+ {id:"mnemba",    t:"mnemba-dive",    ll:[-5.8167,39.3833]},
+ {id:"jozani",    t:"jozani",         ll:[-6.2667,39.4167]},
+ {id:"kizimkazi", t:"kizimkazi",      ll:[-6.4333,39.4667]},
+ {id:"kwale",     t:"safari-blue",    ll:[-6.3500,39.2833]}
+];
+var SATMAP=null, SATLOADING=false;
+
+/* This site already owns a global called L - it is the translation helper,
+   L("plan") and so on. Leaflet's bundle also claims window.L, so loading it
+   naively would silently replace every label on the page with undefined.
+   noConflict() hands Leaflet back and restores ours, so both survive. */
+var LF=null;
+function loadLeaflet(){
+  if(LF) return Promise.resolve(LF);
+  if(SATLOADING) return SATLOADING;
+  var mine=window.L;
+  SATLOADING=new Promise(function(res,rej){
+    var sc=document.createElement("script");
+    sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    sc.crossOrigin="";
+    sc.onload=function(){
+      if(window.L&&window.L.noConflict){ LF=window.L.noConflict(); }
+      else { LF=window.L; }
+      if(mine) window.L=mine;          /* our own L back, whatever happened */
+      if(LF&&LF.map) res(LF); else rej(new Error("not leaflet"));
+    };
+    sc.onerror=function(){ if(mine) window.L=mine; rej(new Error("leaflet")); };
+    document.head.appendChild(sc);
+    setTimeout(function(){ if(!LF) rej(new Error("timeout")); },12000);
+  });
+  return SATLOADING;
+}
+
+function satCard(pt){
+  var t=tourById(pt.t);
+  var box=document.getElementById("satcard");
+  if(!box||!t) return;
+  box.innerHTML='<button class="x2" aria-label="Close">&times;</button>'
+   +'<div class="sp" '+bg(t.ph)+'></div>'
+   +'<div class="sb"><span class="mt2">'+t.w+' &middot; '+t.d+'</span>'
+   +'<h4>'+t.n+'</h4><p>'+t.y+'</p>'
+   +'<span class="pr3">$'+t.p+' <small style="font:500 11px/1 var(--f);'
+   +'color:rgba(234,246,246,.6)">per person</small></span>'
+   +'<div class="acts3">'
+   +'<button class="go3" data-sact="book">Book</button>'
+   +'<button data-sact="share">Share</button>'
+   +'<button data-sact="custom">Add to a package</button>'
+   +'</div></div>';
+  box.classList.add("on");
+  box.querySelector(".x2").onclick=function(){ box.classList.remove("on"); };
+  box.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-sact]"):null;
+    if(!b) return;
+    var a=b.getAttribute("data-sact");
+    var msg=plain(t.n)+" \u2014 "+plain(t.w)+", "+plain(t.d)+"\n"
+      +"$"+t.p+" per person\n"+plain(t.y)+"\n\nfirstgenhub.com";
+    if(a==="book")   window.open(wa(msg),"_blank");
+    if(a==="share")  openSend(msg,"A day in Zanzibar","Send this to whoever is coming");
+    if(a==="custom"){
+      /* DECK is built when the packages page first opens. Somebody arriving
+         on the home page and tapping the map has never been there, so the
+         state has to be created before anything is added to it. */
+      deckInit();
+      var pk=PACKS[(typeof D3!=="undefined"&&D3.mid>=0)?D3.mid:0];
+      if(pk&&DECK[pk.k]&&DECK[pk.k].extra.indexOf(t.id)<0) DECK[pk.k].extra.push(t.id);
+      box.classList.remove("on");
+      go("packages");
+    }
+  });
+}
+
+function initSat(){
+  var msg=document.getElementById("satmsg");
+  loadLeaflet().then(function(L){
+    if(SATMAP){ setTimeout(function(){SATMAP.invalidateSize();},60); return; }
+    if(msg) msg.style.display="none";
+    SATMAP=L.map("sat",{zoomControl:true,attributionControl:false,
+      scrollWheelZoom:false, tap:true}).setView([-6.08,39.30],10);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/"
+      +"MapServer/tile/{z}/{y}/{x}",{maxZoom:18,minZoom:8}).addTo(SATMAP);
+    SATPT.forEach(function(pt){
+      var t=tourById(pt.t); if(!t) return;
+      var icon=L.divIcon({className:"satpin",
+        html:'<span>'+plain(t.n).split(",")[0]+' $'+t.p+'</span>',
+        iconSize:null, iconAnchor:[0,0]});
+      var m=L.marker(pt.ll,{icon:icon,title:plain(t.n)}).addTo(SATMAP);
+      m.on("click",function(){
+        document.querySelectorAll(".satpin").forEach(function(e){e.classList.remove("sel");});
+        if(m._icon) m._icon.classList.add("sel");
+        satCard(pt);
+      });
+    });
+    setTimeout(function(){ SATMAP.invalidateSize(); },120);
+  }).catch(function(e){
+    /* .catch after .then also swallows errors thrown INSIDE the then, which
+       made a map bug look like a dead connection. Say which it was. */
+    var net=(e&&/leaflet|timeout|not leaflet/.test(e.message||""));
+    if(msg){ msg.style.display="grid";
+      msg.innerHTML=net
+        ? "The satellite view could not load.<br>Check the connection, or use the illustration instead."
+        : "The satellite view hit a problem.<br>Use the illustration instead."; }
+    if(!net && window.console) console.error("satellite:",e);
+  });
+}
+
+function wireMapToggle(){
+  var ill=document.getElementById("mIll"), sat=document.getElementById("mSat");
+  var stage=document.getElementById("stage"), wrap=document.getElementById("satwrap");
+  if(!ill||!sat||!stage||!wrap) return;
+  ill.onclick=function(){
+    ill.classList.add("on"); sat.classList.remove("on");
+    wrap.classList.remove("on"); stage.style.display="";
+  };
+  sat.onclick=function(){
+    sat.classList.add("on"); ill.classList.remove("on");
+    stage.style.display="none"; wrap.classList.add("on");
+    initSat();
+  };
+}
+
 /* ---------- 3D island ---------- */
 var SL=30,TH=2.0,spin=-20,tilt=56,drag=null,idle=0,touched=false,rafOn=false;
 function island(){
@@ -5211,14 +5708,28 @@ function island(){
   var h="";
   for(var i=0;i<SL;i++){
     var t=i/(SL-1);
-    var r=Math.round(104+140*t*t),g=Math.round(126+128*t*t),b=Math.round(118+112*t*t);
+    /* three stops: deep water, shallow turquoise, then sand. The island is
+       the same shape it always was; it just stops looking like a diagram. */
+    var A=[10,58,74], B=[22,150,146], C=[214,206,176];
+    var r,g,b,u;
+    if(t<0.5){ u=t/0.5;
+      r=Math.round(A[0]+(B[0]-A[0])*u); g=Math.round(A[1]+(B[1]-A[1])*u);
+      b=Math.round(A[2]+(B[2]-A[2])*u);
+    } else { u=(t-0.5)/0.5; u=u*u;
+      r=Math.round(B[0]+(C[0]-B[0])*u); g=Math.round(B[1]+(C[1]-B[1])*u);
+      b=Math.round(B[2]+(C[2]-B[2])*u); }
     h+='<div class="lay" style="transform:translateZ('+(i*TH).toFixed(1)+'px)">'
       +'<svg viewBox="0 0 1000 1560" preserveAspectRatio="xMidYMid meet"><use href="#isleEdge" '
-      +'fill="'+(i===SL-1?"#f7f4ec":"rgb("+r+","+g+","+b+")")+'"'
-      +(i===SL-1?' stroke="#12866a" stroke-width="4" stroke-opacity=".5"':'')+'/></svg></div>';
+      +'fill="'+(i===SL-1?"#f2e9d2":"rgb("+r+","+g+","+b+")")+'"'
+      +(i===SL-1?' stroke="#4fe3d4" stroke-width="5" stroke-opacity=".75"':'')+'/></svg></div>';
   }
   document.getElementById("layers").innerHTML=h;
-  var LIFT={nakupenda:52,kendwa:32,prison:24,kwale:24,jozani:4};
+  /* Hand-picked stalk heights kept colliding whenever a pin moved. Instead:
+     sort every pin north to south and give each one its own height, so the
+     labels fan out like a stack of cards instead of landing on each other. */
+  var ordered=ISLE.pins.slice().sort(function(a,b){ return a.y-b.y; });
+  var LIFT={};
+  ordered.forEach(function(p,i){ LIFT[p.id]=18+i*12; });
   var box=document.getElementById("pins"); box.innerHTML="";
   ISLE.pins.forEach(function(p){
     var t=TOURS.filter(function(x){return x.w.toLowerCase().indexOf(p.n.toLowerCase())>-1
@@ -5228,8 +5739,10 @@ function island(){
     d.dataset.pin=p.id;   /* so the ring can light the matching marker */
     d.style.left=(p.x/1000*100)+"%"; d.style.top=(p.y/1560*100)+"%";
     d.style.transform="translateZ("+((SL-1)*TH).toFixed(1)+"px)";
-    d.dataset.lift=26+(LIFT[p.id]||0);
-    var west=p.x<500;
+    d.dataset.lift=(LIFT[p.id]||26);
+    var rank=0; ordered.forEach(function(q,qi){ if(q.id===p.id) rank=qi; });
+    /* alternate sides down the stack: height alone does not separate them */
+    var west=(rank%2===0);
     d.style.setProperty("--anch",west?"-12%":"-88%");
     d.style.setProperty("--org", west?"12%":"88%");
     d.innerHTML='<span class="stalk"></span><span class="head"></span>';
@@ -5273,6 +5786,46 @@ function sizePins(){
   [].forEach.call(box.children,function(d){
     d.style.setProperty("--h",Math.round(d.dataset.lift*k)+"px");});
 }
+/* ---------------- keeping the labels apart ----------------
+   Stalk height is a 3D quantity and the collisions are a 2D problem: at this
+   tilt a tall pin barely moves on screen, so no amount of hand-tuned heights
+   fixed it. This measures where the labels actually land and pushes the
+   overlapping ones apart vertically, a few passes, then writes the offset
+   back. Throttled, because the island turns slowly and nobody can see a
+   correction arriving a tenth of a second late. */
+var SPREAD_AT=0;
+function spreadPins(force){
+  var now=Date.now();
+  if(!force && now-SPREAD_AT<150) return;
+  SPREAD_AT=now;
+  var box=document.getElementById("pins"); if(!box) return;
+  var heads=[].slice.call(box.querySelectorAll(".head"));
+  if(heads.length<2) return;
+  var items=heads.map(function(h){
+    var r=h.getBoundingClientRect();
+    var dy=parseFloat(h.style.getPropertyValue("--dy"))||0;
+    return {el:h, y:r.top+r.height/2-dy, h:r.height, x:r.left, w:r.width, dy:dy};
+  });
+  for(var pass=0;pass<4;pass++){
+    for(var i=0;i<items.length;i++){
+      for(var j=i+1;j<items.length;j++){
+        var a=items[i], b=items[j];
+        var ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+        if(ox<=6) continue;                       /* no horizontal overlap */
+        var ay=a.y+a.dy, by=b.y+b.dy;
+        var need=(a.h+b.h)/2+5;
+        var gap=Math.abs(ay-by);
+        if(gap>=need) continue;
+        var push=(need-gap)/2;
+        if(ay<=by){ a.dy-=push; b.dy+=push; } else { a.dy+=push; b.dy-=push; }
+      }
+    }
+  }
+  items.forEach(function(it){
+    it.el.style.setProperty("--dy", Math.max(-110,Math.min(40,it.dy)).toFixed(1)+"px");
+  });
+}
+
 function put(){
   var isle=document.getElementById("isle"); if(!isle) return;
   isle.style.setProperty("--spin",spin.toFixed(2)+"deg");
@@ -5280,6 +5833,7 @@ function put(){
   var box=document.getElementById("pins");
   if(box){ box.style.setProperty("--spin",spin.toFixed(2)+"deg");
     box.style.setProperty("--tilt",tilt.toFixed(2)+"deg"); }
+  spreadPins(false);
 }
 function move(e){ if(!drag) return;
   spin=drag.s+(e.clientX-drag.x)*.38;
